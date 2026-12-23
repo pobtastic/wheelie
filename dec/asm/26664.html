@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -101,7 +101,29 @@ Next: <a href="26749.html">26749</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="29623.html">DemoModeInput</a>, <a href="30078.html">GameOver</a>, <a href="30423.html">Handler_GhostRider</a>, <a href="59406.html">InitialiseGame</a>, <a href="60227.html">DisplayChangeControls</a> and <a href="60754.html">DisplayInstructions</a>.
+Used by the routines at <a href="29623.html">DemoModeInput</a>, <a href="30078.html">GameOver</a>, <a href="30423.html">Handler_Objects</a>, <a href="59406.html">InitialiseGame</a>, <a href="60227.html">DisplayChangeControls</a> and <a href="60754.html">DisplayInstructions</a>.
+</div>
+<div class="paragraph">
+Reads the whole keyboard, using each half-row of keys for one direction. These are the standard controls.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">The directions which are being pressed, see <a href="30760.html">PlayerInput</a> (bit 4 is for freeze)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="26664"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">E</span> collects one bit for each half-row, and <span class="register">D</span> counts them. <span class="register">D</span> starts with seven bits set, and one of these is shifted out for each half-row. When a zero comes out instead, all eight have been read, and <span class="register">D</span> has become 0.
 </div>
 </div>
 </td>
@@ -110,13 +132,29 @@ Used by the routines at <a href="29623.html">DemoModeInput</a>, <a href="30078.h
 <td class="asm-label">KeyboardInput</td>
 <td class="address-2"><span id="26664"></span>26664</td>
 <td class="instruction">LD DE,65024</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="64000.html#65024">65024</a>.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">D</span> to 254 and <span class="register">E</span> to 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26667"></span>26667</td>
 <td class="instruction">LD BC,65278</td>
-<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<td class="comment-1" rowspan="1">Start with the first half-row, port 254.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="26670"></span>
+<div class="comments">
+<div class="paragraph">
+Read one half-row of keys.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_ReadRowLoop</td>
+<td class="address-2"><span id="26670"></span>26670</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="1">Read from the keyboard; <table class="default">
 <tr>
 <th colspan="1" rowspan="2">Port Number</th>
 <th colspan="5" rowspan="1">Bit</th>
@@ -136,18 +174,69 @@ Used by the routines at <a href="29623.html">DemoModeInput</a>, <a href="30078.h
 <td class="centre" colspan="1" rowspan="1">C</td>
 <td class="centre" colspan="1" rowspan="1">V</td>
 </tr>
-</table></td>
+<tr>
+<td class="centre" colspan="1" rowspan="1">253</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_0</td>
-<td class="address-2"><span id="26670"></span>26670</td>
-<td class="instruction">IN A,(C)</td>
+<td class="centre" colspan="1" rowspan="1">251</td>
+<td class="centre" colspan="1" rowspan="1">Q</td>
+<td class="centre" colspan="1" rowspan="1">W</td>
+<td class="centre" colspan="1" rowspan="1">E</td>
+<td class="centre" colspan="1" rowspan="1">R</td>
+<td class="centre" colspan="1" rowspan="1">T</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">247</td>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">5</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">239</td>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="centre" colspan="1" rowspan="1">6</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">223</td>
+<td class="centre" colspan="1" rowspan="1">P</td>
+<td class="centre" colspan="1" rowspan="1">O</td>
+<td class="centre" colspan="1" rowspan="1">I</td>
+<td class="centre" colspan="1" rowspan="1">U</td>
+<td class="centre" colspan="1" rowspan="1">Y</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">ENTER</td>
+<td class="centre" colspan="1" rowspan="1">L</td>
+<td class="centre" colspan="1" rowspan="1">K</td>
+<td class="centre" colspan="1" rowspan="1">J</td>
+<td class="centre" colspan="1" rowspan="1">H</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">SPACE</td>
+<td class="centre" colspan="1" rowspan="1">SYM SHIFT</td>
+<td class="centre" colspan="1" rowspan="1">M</td>
+<td class="centre" colspan="1" rowspan="1">N</td>
+<td class="centre" colspan="1" rowspan="1">B</td>
+</tr>
+</table></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26672"></span>26672</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1">Invert the bits in <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Invert the bits, so that a pressed key is a one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -158,200 +247,294 @@ Used by the routines at <a href="29623.html">DemoModeInput</a>, <a href="30078.h
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26675"></span>26675</td>
-<td class="instruction">JR Z,<a href="26664.html#26678">KeyboardInput_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26678">KeyboardInput_1</a> if {} is zero.</td>
+<td class="instruction">JR Z,<a href="26664.html#26678">KeyboardInput_StoreRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26678">KeyboardInput_StoreRow</a> with the carry flag clear if none of these keys are being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26677"></span>26677</td>
 <td class="instruction">SCF</td>
-<td class="comment-1" rowspan="1">Set the carry flag.</td>
+<td class="comment-1" rowspan="1">Set the carry flag, as at least one key is being pressed.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_1</td>
+<td class="routine-comment" colspan="5">
+<span id="26678"></span>
+<div class="comments">
+<div class="paragraph">
+Add the result for this half-row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_StoreRow</td>
 <td class="address-2"><span id="26678"></span>26678</td>
 <td class="instruction">RL E</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">E</span> left.</td>
+<td class="comment-1" rowspan="1">Rotate the carry flag into bit 0 of <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26680"></span>26680</td>
 <td class="instruction">RL D</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">D</span> left.</td>
+<td class="comment-1" rowspan="1">Rotate the counter in <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26682"></span>26682</td>
-<td class="instruction">JR NC,<a href="26664.html#26688">KeyboardInput_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26688">KeyboardInput_2</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26664.html#26688">KeyboardInput_Convert</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26688">KeyboardInput_Convert</a> if all of the half-rows have been read.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26684"></span>26684</td>
 <td class="instruction">RLC B</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">B</span> left (with carry).</td>
+<td class="comment-1" rowspan="1">Rotate <span class="register">B</span> left, for the port of the next half-row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26686"></span>26686</td>
-<td class="instruction">JR <a href="26664.html#26670">KeyboardInput_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26670">KeyboardInput_0</a>.</td>
+<td class="instruction">JR <a href="26664.html#26670">KeyboardInput_ReadRowLoop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26670">KeyboardInput_ReadRowLoop</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_2</td>
+<td class="routine-comment" colspan="5">
+<span id="26688"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">E</span> now holds one bit for each half-row of keys. Convert these into the directions which are described at <a href="30760.html">PlayerInput</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_Convert</td>
 <td class="address-2"><span id="26688"></span>26688</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the bits for the half-rows.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="26689"></span>
+<div class="comments">
+<div class="paragraph">
+"SPACE" to "B" are for right.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26689"></span>26689</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Set bit 0 of <span class="register">D</span> if any of these keys are being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26690"></span>26690</td>
-<td class="instruction">JR NC,<a href="26664.html#26694">KeyboardInput_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26694">KeyboardInput_3</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26664.html#26694">KeyboardInput_TestEnterRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26692"></span>26692</td>
 <td class="instruction">SET 0,D</td>
-<td class="comment-1" rowspan="1">Set bit 0 of <span class="register">D</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_3</td>
+<td class="routine-comment" colspan="5">
+<span id="26694"></span>
+<div class="comments">
+<div class="paragraph">
+"ENTER" to "H" are for down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_TestEnterRow</td>
 <td class="address-2"><span id="26694"></span>26694</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Set bit 2 of <span class="register">D</span> if any of these keys are being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26695"></span>26695</td>
-<td class="instruction">JR NC,<a href="26664.html#26699">KeyboardInput_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26699">KeyboardInput_4</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26664.html#26699">KeyboardInput_TestTopRightRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26697"></span>26697</td>
 <td class="instruction">SET 2,D</td>
-<td class="comment-1" rowspan="1">Set bit 2 of <span class="register">D</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_4</td>
+<td class="routine-comment" colspan="5">
+<span id="26699"></span>
+<div class="comments">
+<div class="paragraph">
+"P" to "Y" are for up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_TestTopRightRow</td>
 <td class="address-2"><span id="26699"></span>26699</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Set bit 3 of <span class="register">D</span> if any of these keys are being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26700"></span>26700</td>
-<td class="instruction">JR NC,<a href="26664.html#26704">KeyboardInput_5</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26704">KeyboardInput_5</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26664.html#26704">KeyboardInput_TestHighNumbers</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26702"></span>26702</td>
 <td class="instruction">SET 3,D</td>
-<td class="comment-1" rowspan="1">Set bit 3 of <span class="register">D</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_5</td>
+<td class="routine-comment" colspan="5">
+<span id="26704"></span>
+<div class="comments">
+<div class="paragraph">
+"0" to "6" are for freeze.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_TestHighNumbers</td>
 <td class="address-2"><span id="26704"></span>26704</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Set bit 4 of <span class="register">D</span> if any of these keys are being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26705"></span>26705</td>
-<td class="instruction">JR NC,<a href="26664.html#26709">KeyboardInput_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26709">KeyboardInput_6</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26664.html#26709">KeyboardInput_TestLowNumbers</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26707"></span>26707</td>
 <td class="instruction">SET 4,D</td>
-<td class="comment-1" rowspan="1">Set bit 4 of <span class="register">D</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_6</td>
+<td class="routine-comment" colspan="5">
+<span id="26709"></span>
+<div class="comments">
+<div class="paragraph">
+"1" to "5" are for freeze.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_TestLowNumbers</td>
 <td class="address-2"><span id="26709"></span>26709</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Set bit 4 of <span class="register">D</span> if any of these keys are being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26710"></span>26710</td>
-<td class="instruction">JR NC,<a href="26664.html#26714">KeyboardInput_7</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26714">KeyboardInput_7</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26664.html#26714">KeyboardInput_TestTopLeftRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26712"></span>26712</td>
 <td class="instruction">SET 4,D</td>
-<td class="comment-1" rowspan="1">Set bit 4 of <span class="register">D</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_7</td>
+<td class="routine-comment" colspan="5">
+<span id="26714"></span>
+<div class="comments">
+<div class="paragraph">
+"Q" to "T" are for up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_TestTopLeftRow</td>
 <td class="address-2"><span id="26714"></span>26714</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Set bit 3 of <span class="register">D</span> if any of these keys are being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26715"></span>26715</td>
-<td class="instruction">JR NC,<a href="26664.html#26719">KeyboardInput_8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26719">KeyboardInput_8</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26664.html#26719">KeyboardInput_TestMiddleLeftRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26717"></span>26717</td>
 <td class="instruction">SET 3,D</td>
-<td class="comment-1" rowspan="1">Set bit 3 of <span class="register">D</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_8</td>
+<td class="routine-comment" colspan="5">
+<span id="26719"></span>
+<div class="comments">
+<div class="paragraph">
+"A" to "G" are for down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_TestMiddleLeftRow</td>
 <td class="address-2"><span id="26719"></span>26719</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Set bit 2 of <span class="register">D</span> if any of these keys are being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26720"></span>26720</td>
-<td class="instruction">JR NC,<a href="26664.html#26724">KeyboardInput_9</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26724">KeyboardInput_9</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26664.html#26724">KeyboardInput_TestCapsShiftRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26722"></span>26722</td>
 <td class="instruction">SET 2,D</td>
-<td class="comment-1" rowspan="1">Set bit 2 of <span class="register">D</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_9</td>
+<td class="routine-comment" colspan="5">
+<span id="26724"></span>
+<div class="comments">
+<div class="paragraph">
+"CAPS SHIFT" to "V" are for left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_TestCapsShiftRow</td>
 <td class="address-2"><span id="26724"></span>26724</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="3">Set bit 1 of <span class="register">D</span> if any of these keys are being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26725"></span>26725</td>
-<td class="instruction">JR NC,<a href="26664.html#26729">KeyboardInput_10</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26729">KeyboardInput_10</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26664.html#26729">KeyboardInput_CancelLeftRight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26727"></span>26727</td>
 <td class="instruction">SET 1,D</td>
-<td class="comment-1" rowspan="1">Set bit 1 of <span class="register">D</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_10</td>
+<td class="routine-comment" colspan="5">
+<span id="26729"></span>
+<div class="comments">
+<div class="paragraph">
+If left and right are both being pressed, ignore them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_CancelLeftRight</td>
 <td class="address-2"><span id="26729"></span>26729</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the directions.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -363,31 +546,39 @@ Used by the routines at <a href="29623.html">DemoModeInput</a>, <a href="30078.h
 <td class="asm-label"></td>
 <td class="address-1"><span id="26732"></span>26732</td>
 <td class="instruction">CP 3</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 3.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="26664.html#26738">KeyboardInput_CancelUpDown</a> unless both of these bits are set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26734"></span>26734</td>
-<td class="instruction">JR NZ,<a href="26664.html#26738">KeyboardInput_11</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26738">KeyboardInput_11</a> if {} is not zero.</td>
+<td class="instruction">JR NZ,<a href="26664.html#26738">KeyboardInput_CancelUpDown</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26736"></span>26736</td>
 <td class="instruction">XOR D</td>
-<td class="comment-1" rowspan="1">Flip the bits according to <span class="register">D</span>.</td>
+<td class="comment-1" rowspan="2">Clear both of these bits in <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26737"></span>26737</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_11</td>
+<td class="routine-comment" colspan="5">
+<span id="26738"></span>
+<div class="comments">
+<div class="paragraph">
+If up and down are both being pressed, ignore them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_CancelUpDown</td>
 <td class="address-2"><span id="26738"></span>26738</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the directions.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -399,31 +590,39 @@ Used by the routines at <a href="29623.html">DemoModeInput</a>, <a href="30078.h
 <td class="asm-label"></td>
 <td class="address-1"><span id="26741"></span>26741</td>
 <td class="instruction">CP 12</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 12.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="26664.html#26747">KeyboardInput_Return</a> unless both of these bits are set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26743"></span>26743</td>
-<td class="instruction">JR NZ,<a href="26664.html#26747">KeyboardInput_12</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26664.html#26747">KeyboardInput_12</a> if {} is not zero.</td>
+<td class="instruction">JR NZ,<a href="26664.html#26747">KeyboardInput_Return</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26745"></span>26745</td>
 <td class="instruction">XOR D</td>
-<td class="comment-1" rowspan="1">Flip the bits according to <span class="register">D</span>.</td>
+<td class="comment-1" rowspan="2">Clear both of these bits in <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26746"></span>26746</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">KeyboardInput_12</td>
+<td class="routine-comment" colspan="5">
+<span id="26747"></span>
+<div class="comments">
+<div class="paragraph">
+All of the keys have been checked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">KeyboardInput_Return</td>
 <td class="address-2"><span id="26747"></span>26747</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">Return the directions in <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -444,8 +643,8 @@ Next: <a href="26749.html">26749</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6828.html">Switch to hexadecimal</a>.</div>

@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,103 +95,168 @@ Next: <a href="26662.html">26662</a>
 </td>
 </tr>
 </table>
-<div class="description">26624: Routine at 6800</div>
+<div class="description">26624: Redraw Playarea</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="27818.html">GameInitialisation</a> and <a href="28184.html">Handler_GameOver</a>.
+Used by the routines at <a href="27818.html">GameInitialisation</a> and <a href="28184.html">Handler_PlayerCrash</a>.
+</div>
+<div class="paragraph">
+Draws the whole playarea by scrolling it into view.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Scroll phase</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Level position of the left-hand side of the playarea</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedrawPlayarea</td>
+<td class="address-2"><span id="26624"></span>26624</td>
+<td class="instruction">LD (30745),A</td>
+<td class="comment-1" rowspan="1">Write the scroll phase to *<a href="30745.html">ScrollPhase_Counter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="26627"></span>
+<div class="comments">
+<div class="paragraph">
+The playarea is 8 terrain blocks wide, so start that far back.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="address-2"><span id="26624"></span>26624</td>
-<td class="instruction">LD (30745),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="30745.html">ScrollPhase_Counter</a>.</td>
-</tr>
-<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26627"></span>26627</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3"><span class="register">L</span>-=8.</td>
+<td class="comment-1" rowspan="3">Move left 8 blocks.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26628"></span>26628</td>
 <td class="instruction">SUB 8</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26630"></span>26630</td>
 <td class="instruction">LD L,A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26631"></span>26631</td>
-<td class="instruction">JR NC,<a href="26624.html#26637">26637</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26624.html#26637">26637</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="26624.html#26637">RedrawPlayarea_StorePointer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="26624.html#26637">RedrawPlayarea_StorePointer</a> if this is still in the same group of 5 rows.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26633"></span>26633</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3"><span class="register">H</span>-=5.</td>
+<td class="comment-1" rowspan="3">Move up to the other group of 5 rows.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26634"></span>26634</td>
 <td class="instruction">SUB 5</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26636"></span>26636</td>
 <td class="instruction">LD H,A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="26637"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the starting position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedrawPlayarea_StorePointer</td>
 <td class="address-2"><span id="26637"></span>26637</td>
 <td class="instruction">LD (30743),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30743.html">Current_ScreenPosition</a>.</td>
+<td class="comment-1" rowspan="1">Write the position to *<a href="30743.html">Current_ScreenPosition</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26640"></span>26640</td>
 <td class="instruction">LD HL,0</td>
-<td class="comment-1" rowspan="2">Write 0000 to *<a href="30740.html">30740</a>.</td>
+<td class="comment-1" rowspan="2">Write 0000 to *<a href="30740.html">ScrollCount</a> and *<a href="30741.html">ScrollDirectionTotal</a>, so that no scrolls have been counted.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26643"></span>26643</td>
 <td class="instruction">LD (30740),HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26646"></span>26646</td>
 <td class="instruction">LD B,32</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=32 (counter; screen columns).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 32 columns.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="26648"></span>
+<div class="comments">
+<div class="paragraph">
+Each scroll is half a column, so scroll twice for each one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RedrawPlayarea_Loop</td>
 <td class="address-2"><span id="26648"></span>26648</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash the screen column counter on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26649"></span>26649</td>
 <td class="instruction">CALL <a href="26012.html">ScrollPlayarea_Left</a></td>
 <td class="comment-1" rowspan="1">Call <a href="26012.html">ScrollPlayarea_Left</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26652"></span>26652</td>
 <td class="instruction">CALL <a href="26012.html">ScrollPlayarea_Left</a></td>
 <td class="comment-1" rowspan="1">Call <a href="26012.html">ScrollPlayarea_Left</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26655"></span>26655</td>
 <td class="instruction">CALL <a href="26601.html">DrawPlayarea</a></td>
 <td class="comment-1" rowspan="1">Call <a href="26601.html">DrawPlayarea</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26658"></span>26658</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore the screen column counter from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the column counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26659"></span>26659</td>
-<td class="instruction">DJNZ <a href="26624.html#26648">26648</a></td>
-<td class="comment-1" rowspan="1">Decrease the screen column counter by one and loop back to <a href="26624.html#26648">26648</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="26624.html#26648">RedrawPlayarea_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="26624.html#26648">RedrawPlayarea_Loop</a> until the whole playarea has been drawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="26661"></span>26661</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -209,8 +274,8 @@ Next: <a href="26662.html">26662</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6800.html">Switch to hexadecimal</a>.</div>

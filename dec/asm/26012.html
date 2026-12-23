@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -101,7 +101,10 @@ Next: <a href="26190.html">26190</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Scrolls the play area horizontally by shifting pixel data left using <code>RLD</code> instructions.
+Used by the routines at <a href="26624.html">RedrawPlayarea</a>, <a href="27308.html">MovePlayerLeft</a>, <a href="27648.html">Game_Loop</a> and <a href="28184.html">Handler_PlayerCrash</a>.
+</div>
+<div class="paragraph">
+Scrolls the playarea 4 pixels to the left using <code>RLD</code> instructions, and draws the new terrain at the right-hand edge.
 </div>
 </div>
 </td>
@@ -110,13 +113,13 @@ Scrolls the play area horizontally by shifting pixel data left using <code>RLD</
 <td class="asm-label">ScrollPlayarea_Left</td>
 <td class="address-2"><span id="26012"></span>26012</td>
 <td class="instruction">LD HL,(30743)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="30743.html">Current_ScreenPosition</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the current position in the level from *<a href="30743.html">Current_ScreenPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26015"></span>26015</td>
 <td class="instruction">LD D,H</td>
-<td class="comment-1" rowspan="2">Copy the screen position pointer into <span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Copy the level position into <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -124,58 +127,68 @@ Scrolls the play area horizontally by shifting pixel data left using <code>RLD</
 <td class="instruction">LD E,L</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="26017"></span>
+<div class="comments">
+<div class="paragraph">
+There are 8 steps to each terrain block, so only move on to the next block when the phase goes back to 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26017"></span>26017</td>
 <td class="instruction">LD A,(30745)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30745.html">ScrollPhase_Counter</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the scroll phase from *<a href="30745.html">ScrollPhase_Counter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26020"></span>26020</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1">Copy the scroll phase counter into <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Keep a copy of the scroll phase in <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26021"></span>26021</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment the scroll phase counter by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next phase.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26022"></span>26022</td>
 <td class="instruction">AND %00000111</td>
-<td class="comment-1" rowspan="1">Ensure the counter is limited to being a number between 0-7.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26024"></span>26024</td>
 <td class="instruction">LD (30745),A</td>
-<td class="comment-1" rowspan="1">Write the scroll phase counter back to *<a href="30745.html">ScrollPhase_Counter</a>.</td>
+<td class="comment-1" rowspan="1">Write the new scroll phase back to *<a href="30745.html">ScrollPhase_Counter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26027"></span>26027</td>
 <td class="instruction">JR NZ,<a href="26012.html#26039">ScrollPlayarea_UpdateColumnPointer</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26012.html#26039">ScrollPlayarea_UpdateColumnPointer</a> if <span class="register">A</span> is not zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="26012.html#26039">ScrollPlayarea_UpdateColumnPointer</a> if this is still the same terrain block.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26029"></span>26029</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move one terrain block to the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26030"></span>26030</td>
 <td class="instruction">JR NZ,<a href="26012.html#26036">ScrollPlayarea_StorePointer</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26012.html#26036">ScrollPlayarea_StorePointer</a> if <span class="register">L</span> is not zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="26012.html#26036">ScrollPlayarea_StorePointer</a> if this is still the same level section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26032"></span>26032</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3"><span class="register">H</span>+=5.</td>
+<td class="comment-1" rowspan="3">Add 5 to <span class="register">H</span> to move to the next level section, as each one is 5 rows of 256 terrain blocks.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -188,6 +201,16 @@ Scrolls the play area horizontally by shifting pixel data left using <code>RLD</
 <td class="instruction">LD H,A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="26036"></span>
+<div class="comments">
+<div class="paragraph">
+Store the new position in the level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">ScrollPlayarea_StorePointer</td>
 <td class="address-2"><span id="26036"></span>26036</td>
 <td class="instruction">LD (30743),HL</td>
@@ -198,7 +221,7 @@ Scrolls the play area horizontally by shifting pixel data left using <code>RLD</
 <span id="26039"></span>
 <div class="comments">
 <div class="paragraph">
-Set up the column data pointer for new graphics data.
+Fetch the column of terrain which is about to appear. The playarea is 8 terrain blocks wide, so it's 8 blocks on from the original position.
 </div>
 </div>
 </td>
@@ -207,7 +230,7 @@ Set up the column data pointer for new graphics data.
 <td class="asm-label">ScrollPlayarea_UpdateColumnPointer</td>
 <td class="address-2"><span id="26039"></span>26039</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3"><span class="register">E</span>+=8.</td>
+<td class="comment-1" rowspan="3">Add 8 to the low byte of the level position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -223,13 +246,13 @@ Set up the column data pointer for new graphics data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26043"></span>26043</td>
 <td class="instruction">JR NC,<a href="26012.html#26049">ScrollPlayarea_SetupScroll</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26012.html#26049">ScrollPlayarea_SetupScroll</a> if {} is higher.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="26012.html#26049">ScrollPlayarea_SetupScroll</a> if this is still the same level section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26045"></span>26045</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="3"><span class="register">D</span>+=5.</td>
+<td class="comment-1" rowspan="3">Add 5 to <span class="register">D</span> to move to the next level section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -242,16 +265,26 @@ Set up the column data pointer for new graphics data.
 <td class="instruction">LD D,A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="26049"></span>
+<div class="comments">
+<div class="paragraph">
+Both of the positions are ready, so fetch the new column of patterns.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">ScrollPlayarea_SetupScroll</td>
 <td class="address-2"><span id="26049"></span>26049</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1">Load the original scroll phase counter value into <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to the original scroll phase, which picks the column within the terrain block.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26050"></span>26050</td>
 <td class="instruction">LD B,1</td>
-<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 1 column to process.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">B</span> to 1, for scrolling left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -264,7 +297,7 @@ Set up the column data pointer for new graphics data.
 <span id="26055"></span>
 <div class="comments">
 <div class="paragraph">
-Start of screen buffer.
+Start from the right-hand edge of the screen, as each byte passes its left half on to the byte before it.
 </div>
 </div>
 </td>
@@ -273,13 +306,13 @@ Start of screen buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26055"></span>26055</td>
 <td class="instruction">LD HL,16415</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=16415 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 16415 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26058"></span>26058</td>
 <td class="instruction">LD D,H</td>
-<td class="comment-1" rowspan="2">Copy the screen position pointer into <span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Copy the screen position into <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -293,34 +326,42 @@ Start of screen buffer.
 <td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="26061"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">DE'</span> points to the new terrain patterns, and <span class="register">B'</span> counts the 16 character rows of the playarea.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">ScrollPlayarea_ProcessRows</td>
 <td class="address-2"><span id="26061"></span>26061</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the pattern number for this character row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26062"></span>26062</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next pattern number.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26063"></span>26063</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL'</span> at the pattern, which is <a href="31744.html">Data_TerrainPatterns</a> plus the pattern number * 4.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26064"></span>26064</td>
 <td class="instruction">LD H,31</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=31.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26066"></span>26066</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="2">Multiply <span class="register">HL</span> by 4.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -331,14 +372,14 @@ Start of screen buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26068"></span>26068</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="26069"></span>
 <div class="comments">
 <div class="paragraph">
-Scroll one character row (32 characters) left by 1 pixel using <code>RLD</code>.
+Scroll one character row. Only every other pixel line is used, so there are 4 lines in each row.
 </div>
 </div>
 </td>
@@ -347,7 +388,7 @@ Scroll one character row (32 characters) left by 1 pixel using <code>RLD</code>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26069"></span>26069</td>
 <td class="instruction">LD B,4</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=4.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 4 pixel lines.</td>
 </tr>
 <tr>
 <td class="asm-label">ScrollCharacterRow_Left</td>
@@ -359,409 +400,347 @@ Scroll one character row (32 characters) left by 1 pixel using <code>RLD</code>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26072"></span>26072</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the new pixels for this line from the pattern.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26073"></span>26073</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next line of the pattern.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26074"></span>26074</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26075"></span>26075</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
+<td class="comment-1" rowspan="63">Shift all 32 bytes of this line 4 pixels to the left, from right to left. Each <code>RLD</code> moves the pixels in <span class="register">A</span> into the byte, and leaves the pixels which fall off the other side in <span class="register">A</span> for the next byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26077"></span>26077</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26078"></span>26078</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26080"></span>26080</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26081"></span>26081</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26083"></span>26083</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26084"></span>26084</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26086"></span>26086</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26087"></span>26087</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26089"></span>26089</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26090"></span>26090</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26092"></span>26092</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26093"></span>26093</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26095"></span>26095</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26096"></span>26096</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26098"></span>26098</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26099"></span>26099</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26101"></span>26101</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26102"></span>26102</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26104"></span>26104</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26105"></span>26105</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26107"></span>26107</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26108"></span>26108</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26110"></span>26110</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26111"></span>26111</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26113"></span>26113</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26114"></span>26114</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26116"></span>26116</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26117"></span>26117</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26119"></span>26119</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26120"></span>26120</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26122"></span>26122</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26123"></span>26123</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26125"></span>26125</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26126"></span>26126</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26128"></span>26128</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26129"></span>26129</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26131"></span>26131</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26132"></span>26132</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26134"></span>26134</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26135"></span>26135</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26137"></span>26137</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26138"></span>26138</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26140"></span>26140</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26141"></span>26141</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26143"></span>26143</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26144"></span>26144</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26146"></span>26146</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26147"></span>26147</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26149"></span>26149</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26150"></span>26150</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26152"></span>26152</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26153"></span>26153</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26155"></span>26155</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26156"></span>26156</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26158"></span>26158</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26159"></span>26159</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26161"></span>26161</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26162"></span>26162</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26164"></span>26164</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26165"></span>26165</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26167"></span>26167</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26168"></span>26168</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26170"></span>26170</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Move back to the right-hand edge of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26171"></span>26171</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">H</span> by two.</td>
+<td class="comment-1" rowspan="2">Move down two pixel lines.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -772,13 +751,13 @@ Scroll one character row (32 characters) left by 1 pixel using <code>RLD</code>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26173"></span>26173</td>
 <td class="instruction">DJNZ <a href="26012.html#26071">ScrollCharacterRow_Left</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="26012.html#26071">ScrollCharacterRow_Left</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="26012.html#26071">ScrollCharacterRow_Left</a> until this character row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26175"></span>26175</td>
 <td class="instruction">LD A,32</td>
-<td class="comment-1" rowspan="3">Move down one character row.</td>
+<td class="comment-1" rowspan="4">Move down one character row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -794,25 +773,34 @@ Scroll one character row (32 characters) left by 1 pixel using <code>RLD</code>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26179"></span>26179</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1">Update the screen pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26180"></span>26180</td>
 <td class="instruction">JR NC,<a href="26012.html#26184">ScrollPlayarea_NextRow</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="26012.html#26184">ScrollPlayarea_NextRow</a> if {} is higher.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="26012.html#26184">ScrollPlayarea_NextRow</a> if this is still the same third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26182"></span>26182</td>
 <td class="instruction">LD D,72</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=72.</td>
+<td class="comment-1" rowspan="1">Move to the middle third of the screen, 72.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="26184"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next character row.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">ScrollPlayarea_NextRow</td>
 <td class="address-2"><span id="26184"></span>26184</td>
 <td class="instruction">LD H,D</td>
-<td class="comment-1" rowspan="1">Update the screen pointer.</td>
+<td class="comment-1" rowspan="1">Update the high byte of the screen position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -824,7 +812,7 @@ Scroll one character row (32 characters) left by 1 pixel using <code>RLD</code>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26186"></span>26186</td>
 <td class="instruction">DJNZ <a href="26012.html#26061">ScrollPlayarea_ProcessRows</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="26012.html#26061">ScrollPlayarea_ProcessRows</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="26012.html#26061">ScrollPlayarea_ProcessRows</a> until the whole playarea has scrolled.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -851,8 +839,8 @@ Next: <a href="26190.html">26190</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/659C.html">Switch to hexadecimal</a>.</div>

@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,35 +95,52 @@ Next: <a href="60469.html">60469</a>
 </td>
 </tr>
 </table>
-<div class="description">60458: Routine at EC2A</div>
+<div class="description">60458: Hit Ghostrider Again</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="30423.html">Handler_GhostRider</a>.
+Used by the routine at <a href="30423.html">Handler_Objects</a>.
+</div>
+<div class="paragraph">
+The player hit the ghostrider after the race had already started. This leaves them with their last life, and then makes them crash.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">HitGhostriderAgain</td>
 <td class="address-2"><span id="60458"></span>60458</td>
 <td class="instruction">LD HL,30777</td>
 <td class="comment-1" rowspan="2">Write 1 to *<a href="30777.html">Lives</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="60461"></span>60461</td>
 <td class="instruction">LD (HL),1</td>
 </tr>
 <tr>
-<td class="address-1"><span id="60463"></span>60463</td>
-<td class="instruction">LD HL,30784</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="30784.html">30784</a>.</td>
+<td class="routine-comment" colspan="5">
+<span id="60463"></span>
+<div class="comments">
+<div class="paragraph">
+The crash marks whatever <span class="register">HL</span> points to as removed. There is no object to remove this time, so use the race flag.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="60463"></span>60463</td>
+<td class="instruction">LD HL,30784</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="30784.html">RaceFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="60466"></span>60466</td>
-<td class="instruction">JP <a href="30423.html#30559">Handler_GhostRider_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="30423.html#30559">Handler_GhostRider_4</a>.</td>
+<td class="instruction">JP <a href="30423.html#30559">Crash</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="30423.html#30559">Crash</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -138,8 +155,8 @@ Next: <a href="60469.html">60469</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/EC2A.html">Switch to hexadecimal</a>.</div>

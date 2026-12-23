@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -131,7 +131,7 @@ The parameters are; <table class="default">
 <td class="centre" colspan="1" rowspan="1">Right</td>
 <td class="centre" colspan="1" rowspan="1">80</td>
 <td class="centre" colspan="1" rowspan="1">96</td>
-<td class="centre" colspan="1" rowspan="1">&gt; 90</td>
+<td class="centre" colspan="1" rowspan="1">&gt;= 90</td>
 </tr>
 </table>
 </div>
@@ -142,13 +142,13 @@ The parameters are; <table class="default">
 <td class="asm-label">Handler_Ice</td>
 <td class="address-2"><span id="6f99"></span>6F99</td>
 <td class="instruction">LD A,($7822)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7822.html">Speed</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the speed from *<a href="7822.html">Speed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f9c"></span>6F9C</td>
 <td class="instruction">CP $90</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6F99.html#6faa">Initialise_CrashIce</a> if <span class="register">A</span> is higher than 90.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6F99.html#6faa">Initialise_CrashIce</a> if the player is moving right too fast (90 or higher).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -159,7 +159,7 @@ The parameters are; <table class="default">
 <td class="asm-label"></td>
 <td class="address-1"><span id="6fa0"></span>6FA0</td>
 <td class="instruction">CP $6F</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6F99.html#6faa">Initialise_CrashIce</a> if <span class="register">A</span> is lower than 6F.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6F99.html#6faa">Initialise_CrashIce</a> if the player is moving left too fast (lower than 6F).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -167,10 +167,20 @@ The parameters are; <table class="default">
 <td class="instruction">JR C,<a href="6F99.html#6faa">Initialise_CrashIce</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6fa4"></span>
+<div class="comments">
+<div class="paragraph">
+The speed is safe, but changing speed on the ice also makes the bike slide.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6fa4"></span>6FA4</td>
 <td class="instruction">LD A,($7828)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7828.html">PlayerInput</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="7828.html">PlayerInput</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -182,7 +192,17 @@ The parameters are; <table class="default">
 <td class="asm-label"></td>
 <td class="address-1"><span id="6fa9"></span>6FA9</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1">Return if the result is zero.</td>
+<td class="comment-1" rowspan="1">Return if neither left nor right is being pressed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6faa"></span>
+<div class="comments">
+<div class="paragraph">
+The bike slides, so start the crash.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Initialise_CrashIce</td>
@@ -199,13 +219,13 @@ The parameters are; <table class="default">
 <td class="asm-label"></td>
 <td class="address-1"><span id="6faf"></span>6FAF</td>
 <td class="instruction">LD HL,$BDB8</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="BDB8.html">BDB8</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="BDB8.html">CrashSequence_Ice_Right</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6fb2"></span>6FB2</td>
 <td class="instruction">LD A,($7822)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="6F99.html#6fbb">CrashIceMovingRight</a> if *<a href="7822.html">Speed</a> is higher than 80 (i.e. moving right).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="6F99.html#6fbb">CrashIceMovingRight</a> if the player is moving right (bit 7 of *<a href="7822.html">Speed</a> is set).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -221,13 +241,23 @@ The parameters are; <table class="default">
 <td class="asm-label"></td>
 <td class="address-1"><span id="6fb9"></span>6FB9</td>
 <td class="instruction">LD L,$C7</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=C7.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="BDB8.html#bdc7">CrashSequence_Ice_Left</a> instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6fbb"></span>
+<div class="comments">
+<div class="paragraph">
+Store the crash sequence for this direction.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">CrashIceMovingRight</td>
 <td class="address-2"><span id="6fbb"></span>6FBB</td>
 <td class="instruction">LD ($783A),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="783A.html">783A</a>.</td>
+<td class="comment-1" rowspan="1">Write the crash sequence to *<a href="783A.html">CrashSequence_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -248,8 +278,8 @@ Next: <a href="6FBF.html">6FBF</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/28569.html">Switch to decimal</a>.</div>

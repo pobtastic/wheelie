@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -100,6 +100,9 @@ Next: <a href="28568.html">28568</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Starts the crash for riding into a hump, unless the player is doing a wheelie.
+</div>
 </div>
 </td>
 </tr>
@@ -107,7 +110,7 @@ Next: <a href="28568.html">28568</a>
 <td class="asm-label">Handler_HitHump</td>
 <td class="address-2"><span id="28541"></span>28541</td>
 <td class="instruction">LD A,(30772)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30772.html">PlayerSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="30772.html">PlayerSpriteID</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -172,13 +175,13 @@ Next: <a href="28568.html">28568</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28544"></span>28544</td>
 <td class="instruction">AND %00000111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, which are the height of the wheelie.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28546"></span>28546</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if the result is not zero.</td>
+<td class="comment-1" rowspan="1">Return if the player is doing a wheelie.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,7 +198,7 @@ Next: <a href="28568.html">28568</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28552"></span>28552</td>
 <td class="instruction">LD A,(30772)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30772.html">PlayerSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="30772.html">PlayerSpriteID</a> again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -207,7 +210,7 @@ Next: <a href="28568.html">28568</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28557"></span>28557</td>
 <td class="instruction">LD HL,48398</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="48398.html">48398</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="48398.html">CrashSequence_HitHump_Right</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,13 +222,23 @@ Next: <a href="28568.html">28568</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28562"></span>28562</td>
 <td class="instruction">LD L,33</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=33.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="48398.html#48417">CrashSequence_HitHump_Left</a> instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28564"></span>
+<div class="comments">
+<div class="paragraph">
+Start the crash.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">HitHumpMovingRight</td>
 <td class="address-2"><span id="28564"></span>28564</td>
 <td class="instruction">LD (30778),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30778.html">30778</a>.</td>
+<td class="comment-1" rowspan="1">Write the crash sequence to *<a href="30778.html">CrashSequence_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -246,8 +259,8 @@ Next: <a href="28568.html">28568</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6F7D.html">Switch to hexadecimal</a>.</div>

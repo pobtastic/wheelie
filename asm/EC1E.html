@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -103,6 +103,9 @@ Next: <a href="EC2A.html">EC2A</a>
 <div class="paragraph">
 Used by the routine at <a href="EB43.html">DisplayChangeControls</a>.
 </div>
+<div class="paragraph">
+Sets the player's keys to the ones which the AGF interface sends.
+</div>
 </div>
 </td>
 </tr>
@@ -110,25 +113,25 @@ Used by the routine at <a href="EB43.html">DisplayChangeControls</a>.
 <td class="asm-label">SetAGFController</td>
 <td class="address-2"><span id="ec1e"></span>EC1E</td>
 <td class="instruction">LD HL,$785B</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="785B.html">AGFInterfaceKeyMap</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="785B.html">AGFInterfaceKeyMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec21"></span>EC21</td>
 <td class="instruction">LD DE,$7853</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="7853.html">UserDefinedKeyMap</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="7853.html">UserDefinedKeyMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec24"></span>EC24</td>
 <td class="instruction">LD BC,$0005</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0005.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">BC</span> of 0005 keys.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec27"></span>EC27</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy 05 bytes of controls data from <a href="785B.html">AGFInterfaceKeyMap</a> to <a href="7853.html">UserDefinedKeyMap</a>.</td>
+<td class="comment-1" rowspan="1">Copy the keys.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -149,8 +152,8 @@ Next: <a href="EC2A.html">EC2A</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/60446.html">Switch to decimal</a>.</div>

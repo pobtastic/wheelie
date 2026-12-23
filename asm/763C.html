@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -103,6 +103,9 @@ Next: <a href="76D3.html">76D3</a>
 <div class="paragraph">
 Used by the routine at <a href="6C00.html">Game_Loop</a>.
 </div>
+<div class="paragraph">
+Uses up the player's fuel, updates the fuel gauge, and ends the player's turn when the tank is empty.
+</div>
 </div>
 </td>
 </tr>
@@ -116,13 +119,13 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="763f"></span>763F</td>
 <td class="instruction">LD HL,($783C)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="783C.html">Fuel</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the fuel level from *<a href="783C.html">Fuel</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7642"></span>7642</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3">Jump to <a href="763C.html#769a">ProcessFuelConsumption</a> if <span class="register">H</span> is lower than 80.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="763C.html#769a">ProcessFuelConsumption</a> if the tank isn't empty (the fuel level goes negative when it is).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -135,34 +138,43 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <td class="instruction">JR C,<a href="763C.html#769a">ProcessFuelConsumption</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="7647"></span>
+<div class="comments">
+<div class="paragraph">
+The tank is empty, but only stop the player once they're somewhere suitable: either block 01, or blocks 2E to 31. Until then, <a href="EBF3.html">WaitForNextFrame</a> waits for the next frame and jumps to the game loop, so these calls never return.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7647"></span>7647</td>
 <td class="instruction">LD HL,($782E)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="782E.html">LevelProgressPointer</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the player's level position from *<a href="782E.html">LevelProgressPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="764a"></span>764A</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the terrain block which the player is on.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="764b"></span>764B</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="763C.html#765c">TriggerOutOfFuel</a> if this is block 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="764c"></span>764C</td>
 <td class="instruction">JR Z,<a href="763C.html#765c">TriggerOutOfFuel</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="763C.html#765c">TriggerOutOfFuel</a> if <span class="register">A</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="764e"></span>764E</td>
 <td class="instruction">CP $31</td>
-<td class="comment-1" rowspan="2">Call <a href="EBF3.html">WaitForNextFrame</a> if <span class="register">A</span> is higher than 31.</td>
+<td class="comment-1" rowspan="2">Call <a href="EBF3.html">WaitForNextFrame</a> if this is block 32 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -173,7 +185,7 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7653"></span>7653</td>
 <td class="instruction">CP $2D</td>
-<td class="comment-1" rowspan="2">Call <a href="EBF3.html">WaitForNextFrame</a> if <span class="register">A</span> is lower than 2D.</td>
+<td class="comment-1" rowspan="2">Call <a href="EBF3.html">WaitForNextFrame</a> if this is lower than block 2E.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -218,10 +230,20 @@ Start the "Out Of Fuel" sequence.
 <td class="comment-1" rowspan="1">Call <a href="68AD.html">RemoveSprites</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="765f"></span>
+<div class="comments">
+<div class="paragraph">
+Show the player stopped, facing the way they were moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="765f"></span>765F</td>
 <td class="instruction">LD A,($7822)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7822.html">Speed</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the player's speed from *<a href="7822.html">Speed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -233,25 +255,35 @@ Start the "Out Of Fuel" sequence.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7664"></span>7664</td>
 <td class="instruction">LD A,$87</td>
-<td class="comment-1" rowspan="1">Load the base player sprite into <span class="register">A</span> (87).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to sprite ID 87, for facing right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7666"></span>7666</td>
 <td class="instruction">JR NZ,<a href="763C.html#766a">SetWheelieSprite</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="763C.html#766a">SetWheelieSprite</a> if the player is moving left.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="763C.html#766a">SetWheelieSprite</a> if the player is moving right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7668"></span>7668</td>
 <td class="instruction">ADD A,$40</td>
-<td class="comment-1" rowspan="1">Modify the player sprite ID for the player moving right (C7).</td>
+<td class="comment-1" rowspan="1">Change this to sprite ID C7, for facing left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="766a"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the player.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">SetWheelieSprite</td>
 <td class="address-2"><span id="766a"></span>766A</td>
 <td class="instruction">LD ($7834),A</td>
-<td class="comment-1" rowspan="1">Write the player sprite ID to *<a href="7834.html">PlayerSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Write the sprite ID to *<a href="7834.html">PlayerSpriteID</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -276,18 +308,13 @@ Print the "OUT OF FUEL" messaging in the footer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7670"></span>7670</td>
 <td class="instruction">LD A,$A9</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=A9 (INK:
-BLUE,
-PAPER:
-CYAN
-
-FLASH: ON).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to INK: BLUE, PAPER: CYAN (FLASH: ON).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7672"></span>7672</td>
 <td class="instruction">LD HL,$BA86</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="BA86.html">Messaging_OutOfFuel</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="BA86.html">Messaging_OutOfFuel</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -314,98 +341,105 @@ Play the "out of fuel" audio.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7678"></span>7678</td>
 <td class="instruction">LD D,$10</td>
-<td class="comment-1" rowspan="1">Set an outer loop count in <span class="register">D</span> for 10 iterations.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">D</span> of 10 notes.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="767a"></span>767A</td>
 <td class="instruction">LD C,$01</td>
-<td class="comment-1" rowspan="1">Set the initial tone value in <span class="register">C</span> to 01.</td>
+<td class="comment-1" rowspan="1">Set the pitch of the first note in <span class="register">C</span> to 01.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="767c"></span>
+<div class="comments">
+<div class="paragraph">
+Play one note. The pitch is a delay, so each note is lower than the last.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">PlayFuelSound_OuterLoop</td>
 <td class="address-2"><span id="767c"></span>767C</td>
 <td class="instruction">LD HL,$1E00</td>
-<td class="comment-1" rowspan="1">Set the tone duration counter in <span class="register">HL</span> to 1E00.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">HL</span> of 1E00 speaker flips.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="767f"></span>767F</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1">Get current tone value.</td>
+<td class="comment-1" rowspan="1">Start the speaker value with the pitch, so that the border colour changes with each note too.</td>
 </tr>
 <tr>
 <td class="asm-label">PlayFuelSound_ToneLoop</td>
 <td class="address-2"><span id="7680"></span>7680</td>
 <td class="instruction">LD B,C</td>
-<td class="comment-1" rowspan="1">Set inner delay counter.</td>
+<td class="comment-1" rowspan="1">Set the delay counter in <span class="register">B</span> to the pitch.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7681"></span>7681</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">Send to the speaker.</td>
+<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker and border (port FE).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7683"></span>7683</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip the speaker bit.</td>
+<td class="comment-1" rowspan="1">Flip the speaker bit (bit 4) for next time.</td>
 </tr>
 <tr>
 <td class="asm-label">PlayFuelSound_InnerDelayLoop</td>
 <td class="address-2"><span id="7685"></span>7685</td>
 <td class="instruction">DJNZ <a href="763C.html#7685">PlayFuelSound_InnerDelayLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the inner delay counter by one and loop back to <a href="763C.html#7685">PlayFuelSound_InnerDelayLoop</a> until the counter is zero.</td>
+<td class="comment-1" rowspan="1">Count the delay down to zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7687"></span>7687</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease the tone duration low byte by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="763C.html#7680">PlayFuelSound_ToneLoop</a> until the low byte of the flip counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7688"></span>7688</td>
 <td class="instruction">JR NZ,<a href="763C.html#7680">PlayFuelSound_ToneLoop</a></td>
-<td class="comment-1" rowspan="1">Jump back to <a href="763C.html#7680">PlayFuelSound_ToneLoop</a> until the tone duration low byte is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="768a"></span>768A</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="1">Decrease the tone duration high byte by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="763C.html#7680">PlayFuelSound_ToneLoop</a> until the high byte of the flip counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="768b"></span>768B</td>
 <td class="instruction">JR NZ,<a href="763C.html#7680">PlayFuelSound_ToneLoop</a></td>
-<td class="comment-1" rowspan="1">Jump back to <a href="763C.html#7680">PlayFuelSound_ToneLoop</a> until the tone duration high byte is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="768d"></span>768D</td>
 <td class="instruction">INC C</td>
-<td class="comment-1" rowspan="1">Increase the tone frequency by one (higher pitch).</td>
+<td class="comment-1" rowspan="1">Make the delay longer, for a lower note.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="768e"></span>768E</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease the outer loop counter by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="763C.html#767c">PlayFuelSound_OuterLoop</a> until all of the notes have been played.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="768f"></span>768F</td>
 <td class="instruction">JR NZ,<a href="763C.html#767c">PlayFuelSound_OuterLoop</a></td>
-<td class="comment-1" rowspan="1">Jump back to <a href="763C.html#767c">PlayFuelSound_OuterLoop</a> until the outer loop counter is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="7691"></span>
 <div class="comments">
 <div class="paragraph">
-Reset the players fuel and restart the game.
+Fill up the tank, and put the player back on the bike.
 </div>
 </div>
 </td>
@@ -432,7 +466,7 @@ Reset the players fuel and restart the game.
 <span id="769a"></span>
 <div class="comments">
 <div class="paragraph">
-Normal fuel consumption processing.
+There's still some fuel left, so use some of it up. The faster the player is moving, the more they use.
 </div>
 </div>
 </td>
@@ -441,7 +475,7 @@ Normal fuel consumption processing.
 <td class="asm-label">ProcessFuelConsumption</td>
 <td class="address-2"><span id="769a"></span>769A</td>
 <td class="instruction">LD A,($7822)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7822.html">Speed</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the player's speed from *<a href="7822.html">Speed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -453,14 +487,14 @@ Normal fuel consumption processing.
 <td class="asm-label"></td>
 <td class="address-1"><span id="769f"></span>769F</td>
 <td class="instruction">JR NZ,<a href="763C.html#76a2">CalculateFuelConsumption</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="763C.html#76a2">CalculateFuelConsumption</a> if the player is moving backwards.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="763C.html#76a2">CalculateFuelConsumption</a> if the player is moving right.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="76a1"></span>
 <div class="comments">
 <div class="paragraph">
-The player is moving forwards.
+The player is moving left.
 </div>
 </div>
 </td>
@@ -469,13 +503,23 @@ The player is moving forwards.
 <td class="asm-label"></td>
 <td class="address-1"><span id="76a1"></span>76A1</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1">Invert the speed for forward movement calculation.</td>
+<td class="comment-1" rowspan="1">Flip the speed, so that a higher number is always faster.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="76a2"></span>
+<div class="comments">
+<div class="paragraph">
+This uses from 01 to 0C units of fuel.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">CalculateFuelConsumption</td>
 <td class="address-2"><span id="76a2"></span>76A2</td>
 <td class="instruction">SUB $7E</td>
-<td class="comment-1" rowspan="4">Calculate the fuel consumption rate in <span class="register">DE</span>; (speed-7E)/02.</td>
+<td class="comment-1" rowspan="4">Set <span class="register">DE</span> to the fuel to use, which is (speed - 7E) / 02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -496,7 +540,7 @@ The player is moving forwards.
 <td class="asm-label"></td>
 <td class="address-1"><span id="76a9"></span>76A9</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Subtract the consumption from the players fuel level.</td>
+<td class="comment-1" rowspan="2">Take this away from the fuel level.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -504,23 +548,33 @@ The player is moving forwards.
 <td class="instruction">SBC HL,DE</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="76ac"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_fuel">Infinite Fuel</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76ac"></span>76AC</td>
 <td class="instruction">LD ($783C),HL</td>
-<td class="comment-1" rowspan="1">Write the updated fuel value back to *<a href="783C.html">Fuel</a>.</td>
+<td class="comment-1" rowspan="1">Write the new fuel level back to *<a href="783C.html">Fuel</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76af"></span>76AF</td>
-<td class="instruction">JR C,<a href="763C.html#76d0">Handler_Fuel_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="763C.html#76d0">Handler_Fuel_0</a> if the fuel value is negative.</td>
+<td class="instruction">JR C,<a href="763C.html#76d0">Handler_Fuel_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="763C.html#76d0">Handler_Fuel_Finish</a> if the tank is now empty (the fuel level went negative).</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="76b1"></span>
 <div class="comments">
 <div class="paragraph">
-Update the fuel gauge display.
+Update the fuel gauge. The high byte of the fuel level / 04 is how much of the gauge to fill in.
 </div>
 </div>
 </td>
@@ -529,7 +583,7 @@ Update the fuel gauge display.
 <td class="asm-label"></td>
 <td class="address-1"><span id="76b1"></span>76B1</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1">Get the fuel high byte.</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the fuel level.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -546,31 +600,29 @@ Update the fuel gauge display.
 <td class="asm-label"></td>
 <td class="address-1"><span id="76b6"></span>76B6</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1">Invert the byte for the gauge display.</td>
+<td class="comment-1" rowspan="3">Take this away from F3, for the low byte of the attributes to copy.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76b7"></span>76B7</td>
 <td class="instruction">SUB $0C</td>
-<td class="comment-1" rowspan="1">Abjust by an offset of 0C bytes for where the gauge displays.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76b9"></span>76B9</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1">Set this value in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76ba"></span>76BA</td>
 <td class="instruction">LD H,$BA</td>
-<td class="comment-1" rowspan="1">Load the high byte in <span class="register">H</span> with BA.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at this position in <a href="BAE6.html">Table_FuelGaugeAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76bc"></span>76BC</td>
 <td class="instruction">LD DE,$5A65</td>
-<td class="comment-1" rowspan="1">Point <span class="register">DE</span> to the gauge position 5A65 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the fuel gauge, 5A65 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -583,7 +635,7 @@ Update the fuel gauge display.
 <span id="76c2"></span>
 <div class="comments">
 <div class="paragraph">
-Handle fuel-related audio effects during gameplay.
+Play the engine sound for the rest of this frame. When the tank is nearly empty (lower than 0400), the sound cuts in and out for every 40 units of fuel. <a href="6D49.html#6d50">PlayEngineSound_TestAction</a> never returns, as it jumps to the game loop on the next frame.
 </div>
 </div>
 </td>
@@ -592,13 +644,13 @@ Handle fuel-related audio effects during gameplay.
 <td class="asm-label"></td>
 <td class="address-1"><span id="76c2"></span>76C2</td>
 <td class="instruction">LD HL,($783C)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="783C.html">Fuel</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the fuel level from *<a href="783C.html">Fuel</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76c5"></span>76C5</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="5">Call <a href="6D49.html#6d50">6D50</a> if the fuel level is 0400 or higher, or for every 40 fuel units (which creates pulses as the fuel decreases).</td>
+<td class="comment-1" rowspan="3">Call <a href="6D49.html#6d50">PlayEngineSound_TestAction</a> if the fuel level is 0400 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -608,20 +660,31 @@ Handle fuel-related audio effects during gameplay.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76c8"></span>76C8</td>
-<td class="instruction">CALL NC,<a href="6D49.html#6d50">$6D50</a></td>
+<td class="instruction">CALL NC,<a href="6D49.html#6d50">PlayEngineSound_TestAction</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76cb"></span>76CB</td>
 <td class="instruction">BIT 6,L</td>
+<td class="comment-1" rowspan="2">Call <a href="6D49.html#6d50">PlayEngineSound_TestAction</a> if bit 6 of the fuel level is set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76cd"></span>76CD</td>
-<td class="instruction">CALL NZ,<a href="6D49.html#6d50">$6D50</a></td>
+<td class="instruction">CALL NZ,<a href="6D49.html#6d50">PlayEngineSound_TestAction</a></td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Fuel_0</td>
+<td class="routine-comment" colspan="5">
+<span id="76d0"></span>
+<div class="comments">
+<div class="paragraph">
+Stay silent for this frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Fuel_Finish</td>
 <td class="address-2"><span id="76d0"></span>76D0</td>
 <td class="instruction">JP <a href="EBF3.html">WaitForNextFrame</a></td>
 <td class="comment-1" rowspan="1">Jump to <a href="EBF3.html">WaitForNextFrame</a>.</td>
@@ -639,8 +702,8 @@ Next: <a href="76D3.html">76D3</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/30268.html">Switch to decimal</a>.</div>

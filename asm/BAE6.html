@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wheelie: Data at BAE6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Wheelie: Data at BAE6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Data at BAE6" />
+<meta property="og:description" content="Wheelie: Data at BAE6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/BAE6.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/asm/BAE6.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Wheelie: Data at BAE6",
+"name": "Wheelie: Data at BAE6",
+"description": "Wheelie: Data at BAE6. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Wheelie",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/BAE6.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Wheelie"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at BAE6"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/BAE6.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../wheelie.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BAC6.html">BAC6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bae6">Map</a></td>
+<td class="next">
+Next: <a href="BB00.html">BB00</a>
+</td>
+</tr>
+</table>
+<div class="description">BAE6: Table: Fuel Gauge Attributes</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+<a href="763C.html">Handler_Fuel</a> copies 0C of these attributes to the fuel gauge. It starts from BAE6 for a full tank, and moves along by one as each part of the tank empties.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_FuelGaugeAttributes</td>
+<td class="address-1"><span id="bae6"></span>BAE6</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bae7"></span>BAE7</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bae8"></span>BAE8</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bae9"></span>BAE9</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baea"></span>BAEA</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baeb"></span>BAEB</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baec"></span>BAEC</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baed"></span>BAED</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baee"></span>BAEE</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baef"></span>BAEF</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf0"></span>BAF0</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf1"></span>BAF1</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf2"></span>BAF2</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">Attribute: INK: CYAN, PAPER: CYAN.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf3"></span>BAF3</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf4"></span>BAF4</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf5"></span>BAF5</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf6"></span>BAF6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf7"></span>BAF7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf8"></span>BAF8</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baf9"></span>BAF9</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bafa"></span>BAFA</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bafb"></span>BAFB</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bafc"></span>BAFC</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bafd"></span>BAFD</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bafe"></span>BAFE</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baff"></span>BAFF</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Attribute: INK: BLACK, PAPER: BLACK.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BAC6.html">BAC6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bae6">Map</a></td>
+<td class="next">
+Next: <a href="BB00.html">BB00</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
+<div><a href="../dec/asm/47846.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

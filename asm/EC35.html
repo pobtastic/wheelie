@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -103,6 +103,9 @@ Next: <a href="EC5E.html">EC5E</a>
 <div class="paragraph">
 Used by the routines at <a href="EC5E.html">Sounds_LevelComplete</a>, <a href="EC63.html">Sounds_TheRaceIsOn</a> and <a href="EC68.html">Sounds_GhostriderFinished</a>.
 </div>
+<div class="paragraph">
+Plays a melody, and changes the border colour for each note. Each note is three bytes: a delay which sets the pitch, and then a two byte length.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -119,19 +122,29 @@ Used by the routines at <a href="EC5E.html">Sounds_LevelComplete</a>, <a href="E
 <td class="asm-label">PlayMelody</td>
 <td class="address-2"><span id="ec35"></span>EC35</td>
 <td class="instruction">DI</td>
-<td class="comment-1" rowspan="1">Disable interrupts.</td>
+<td class="comment-1" rowspan="1">Disable interrupts, so that they don't upset the timing.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec36"></span>EC36</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Start with the speaker off, and the border set to BLACK.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec37"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the next note.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">FetchNote</td>
 <td class="address-2"><span id="ec37"></span>EC37</td>
 <td class="instruction">LD C,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the pitch.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -147,13 +160,12 @@ Check for the terminator (FF).
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec38"></span>EC38</td>
 <td class="instruction">INC C</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EC35.html#ec3d">PlayingMelody</a> if this isn't the terminator.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec39"></span>EC39</td>
 <td class="instruction">JR NZ,<a href="EC35.html#ec3d">PlayingMelody</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EC35.html#ec3d">PlayingMelody</a> if <span class="register">C</span> is not zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -191,79 +203,87 @@ Restore the real value of the note after the terminator check.
 <td class="asm-label">PlayingMelody</td>
 <td class="address-2"><span id="ec3d"></span>EC3D</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Take off the one which was added by the check.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec3e"></span>EC3E</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the music data pointer by one.</td>
+<td class="comment-1" rowspan="1">Move to the length of the note.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec3f"></span>EC3F</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Fetch the length into <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec40"></span>EC40</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the music data pointer by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec41"></span>EC41</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec42"></span>EC42</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the music data pointer by one.</td>
+<td class="comment-1" rowspan="1">Move to the next note.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec43"></span>
+<div class="comments">
+<div class="paragraph">
+Flip the speaker until the note has finished.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">PlayMelody_Speaker</td>
 <td class="address-2"><span id="ec43"></span>EC43</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">OUT FE</td>
+<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker and border (port FE).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec45"></span>EC45</td>
 <td class="instruction">LD B,C</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Set the delay counter in <span class="register">B</span> to the pitch.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec46"></span>EC46</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip bit 4.</td>
+<td class="comment-1" rowspan="1">Flip the speaker bit (bit 4) for next time.</td>
 </tr>
 <tr>
 <td class="asm-label">PlayMelody_Loop</td>
 <td class="address-2"><span id="ec48"></span>EC48</td>
 <td class="instruction">DJNZ <a href="EC35.html#ec48">PlayMelody_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="EC35.html#ec48">PlayMelody_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Count the delay down to zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec4a"></span>EC4A</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Keep a copy of the speaker and border value in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec4b"></span>EC4B</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the length of the note by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec4c"></span>EC4C</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="2">Is <span class="register">DE</span> zero?</td>
+<td class="comment-1" rowspan="2">Check if the note has finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -274,31 +294,40 @@ Restore the real value of the note after the terminator check.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec4e"></span>EC4E</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Restore the speaker and border value.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec4f"></span>EC4F</td>
 <td class="instruction">JR NZ,<a href="EC35.html#ec43">PlayMelody_Speaker</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EC35.html#ec43">PlayMelody_Speaker</a> if <span class="register">DE</span> is not zero.</td>
+<td class="comment-1" rowspan="1">Jump back to <a href="EC35.html#ec43">PlayMelody_Speaker</a> until the note has finished.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec51"></span>
+<div class="comments">
+<div class="paragraph">
+Leave a short gap between the notes.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec51"></span>EC51</td>
 <td class="instruction">LD D,$0F</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=0F.</td>
+<td class="comment-1" rowspan="1">Set a delay counter in <span class="register">DE</span> of 0F00.</td>
 </tr>
 <tr>
 <td class="asm-label">PlayMelody_Pause</td>
 <td class="address-2"><span id="ec53"></span>EC53</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="4">Count the delay down to zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec54"></span>EC54</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="2">Is <span class="register">DE</span> zero?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -309,25 +338,34 @@ Restore the real value of the note after the terminator check.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec56"></span>EC56</td>
 <td class="instruction">JR NZ,<a href="EC35.html#ec53">PlayMelody_Pause</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="EC35.html#ec53">PlayMelody_Pause</a> if <span class="register">DE</span> is not zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec58"></span>
+<div class="comments">
+<div class="paragraph">
+Change the border colour for the next note.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec58"></span>EC58</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Restore the speaker and border value.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec59"></span>EC59</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next border colour.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec5a"></span>EC5A</td>
 <td class="instruction">AND %00010111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-2 and 4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2 (the border colour) and bit 4 (the speaker).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -348,8 +386,8 @@ Next: <a href="EC5E.html">EC5E</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/60469.html">Switch to decimal</a>.</div>

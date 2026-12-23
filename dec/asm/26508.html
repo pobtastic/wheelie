@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -101,7 +101,10 @@ Next: <a href="26590.html">26590</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Scrolls the playarea attribute buffer right by one column to match the pixel scrolling. This keeps the colours aligned with the screen content when its scrolling horizontally.
+Used by the routine at <a href="26601.html">DrawPlayarea</a>.
+</div>
+<div class="paragraph">
+Scrolls the playarea attribute buffer right by one column to match the pixel scrolling. This keeps the colours aligned with the screen content when it's scrolling horizontally.
 </div>
 </div>
 </td>
@@ -110,13 +113,13 @@ Scrolls the playarea attribute buffer right by one column to match the pixel scr
 <td class="asm-label">ScrollAttributes_Right</td>
 <td class="address-2"><span id="26508"></span>26508</td>
 <td class="instruction">LD HL,23038</td>
-<td class="comment-1" rowspan="1">Set the source address in <span class="register">HL</span> to 23038 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Set the source address in <span class="register">HL</span> to 23038 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26511"></span>26511</td>
 <td class="instruction">LD DE,23039</td>
-<td class="comment-1" rowspan="1">And the destination address in <span class="register">DE</span> to 23039 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">And the destination address in <span class="register">DE</span> to 23039 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -128,7 +131,7 @@ Scrolls the playarea attribute buffer right by one column to match the pixel scr
 <td class="asm-label">ScrollAttributes_Right_RowLoop</td>
 <td class="address-2"><span id="26516"></span>26516</td>
 <td class="instruction">LD C,255</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=255.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">C</span> to 255, so that copying the row can't change the row counter in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -308,7 +311,7 @@ Scrolls the playarea attribute buffer right by one column to match the pixel scr
 <td class="asm-label"></td>
 <td class="address-1"><span id="26584"></span>26584</td>
 <td class="instruction">LD HL,22528</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="16384.html#22528">22528</a> (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the top of the left-hand column, 22528 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -329,8 +332,8 @@ Next: <a href="26590.html">26590</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/678C.html">Switch to hexadecimal</a>.</div>

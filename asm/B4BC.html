@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -95,30 +95,47 @@ Next: <a href="B4DC.html">B4DC</a>
 </td>
 </tr>
 </table>
-<div class="description">B4BC: Game status buffer entry at B4BC</div>
+<div class="description">B4BC: Table: Rev Counter Positions</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Used by the routine at <a href="6D28.html">DisplayRevCounter</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b4bc"></span>
+<div class="comments">
+<div class="paragraph">
+The low byte of the address within <a href="B49C.html">Table_SpeedometerAttributes</a> to copy the attributes from, for each speed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_RevCounterPositions</td>
 <td class="address-1"><span id="b4bc"></span>B4BC</td>
 <td class="instruction">DEFB $A7,$A6,$A5,$A4,$A3,$A2,$A1,$A0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b4c4"></span>B4C4</td>
 <td class="instruction">DEFB $9F,$A5,$A4,$A3,$A2,$A1,$A0,$9F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b4cc"></span>B4CC</td>
 <td class="instruction">DEFB $9E,$A3,$A2,$A1,$A0,$9F,$9E,$9D</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="b4d4"></span>B4D4</td>
 <td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
 <td class="comment-0" rowspan="1"></td>
@@ -136,8 +153,8 @@ Next: <a href="B4DC.html">B4DC</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/46268.html">Switch to decimal</a>.</div>

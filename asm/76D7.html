@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,19 +95,53 @@ Next: <a href="77DB.html">77DB</a>
 </td>
 </tr>
 </table>
-<div class="description">76D7: Handler: Ghost Rider</div>
+<div class="description">76D7: Handler: Objects</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="716E.html">716E</a> and <a href="7311.html">7311</a>.
+Used by the routines at <a href="716E.html">DrawObjects</a> and <a href="7311.html">DrawSprites</a>.
+</div>
+<div class="paragraph">
+Draws an object, the ghostrider or the finish flag, and then checks if the player has hit it. The colour it was drawn with decides what happens next.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider</td>
+<td class="routine-comment" colspan="5">
+<span id="76d7"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Colour</th>
+<th colspan="1" rowspan="1">Result</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">42, 43 or 46</td>
+<td class="centre" colspan="1" rowspan="1">The player crashes</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">44</td>
+<td class="centre" colspan="1" rowspan="1">The ghostrider, which starts the race</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">45</td>
+<td class="centre" colspan="1" rowspan="1">The object is removed, for 0032 points</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">47</td>
+<td class="centre" colspan="1" rowspan="1">The finish flag, which completes the level</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Objects</td>
 <td class="address-2"><span id="76d7"></span>76D7</td>
 <td class="instruction">CALL <a href="692C.html">DrawSpriteObject</a></td>
 <td class="comment-1" rowspan="1">Call <a href="692C.html">DrawSpriteObject</a>.</td>
@@ -116,7 +150,7 @@ Used by the routines at <a href="716E.html">716E</a> and <a href="7311.html">731
 <td class="asm-label"></td>
 <td class="address-1"><span id="76da"></span>76DA</td>
 <td class="instruction">LD A,($7825)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="7825.html">SpriteState</a> is zero.</td>
+<td class="comment-1" rowspan="3">Return if the player hasn't hit this (*<a href="7825.html">SpriteState</a> is zero).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -143,7 +177,7 @@ Used by the routines at <a href="716E.html">716E</a> and <a href="7311.html">731
 <td class="asm-label"></td>
 <td class="address-1"><span id="76e3"></span>76E3</td>
 <td class="instruction">LD A,($782A)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="782A.html">Action</a> is not zero.</td>
+<td class="comment-1" rowspan="3">Return if the player is already crashing (*<a href="782A.html">Action</a> is not zero).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,6 +190,16 @@ Used by the routines at <a href="716E.html">716E</a> and <a href="7311.html">731
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="76e8"></span>
+<div class="comments">
+<div class="paragraph">
+<a href="692C.html">DrawSpriteObject</a> leaves the colour in the shadow registers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76e8"></span>76E8</td>
 <td class="instruction">EXX</td>
@@ -165,7 +209,7 @@ Used by the routines at <a href="716E.html">716E</a> and <a href="7311.html">731
 <td class="asm-label"></td>
 <td class="address-1"><span id="76e9"></span>76E9</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C'</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the colour of the object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,30 +221,39 @@ Used by the routines at <a href="716E.html">716E</a> and <a href="7311.html">731
 <td class="asm-label"></td>
 <td class="address-1"><span id="76eb"></span>76EB</td>
 <td class="instruction">CP $44</td>
-<td class="comment-1" rowspan="2">Jump to <a href="76D7.html#7744">Handler_GhostRider_2</a> if <span class="register">A</span> is lower than 44.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="76D7.html#7744">HitObject_Crash</a> if the colour is lower than 44.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76ed"></span>76ED</td>
-<td class="instruction">JR C,<a href="76D7.html#7744">Handler_GhostRider_2</a></td>
+<td class="instruction">JR C,<a href="76D7.html#7744">HitObject_Crash</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76ef"></span>76EF</td>
-<td class="instruction">JR NZ,<a href="76D7.html#7729">Handler_GhostRider_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="76D7.html#7729">Handler_GhostRider_0</a> if <span class="register">A</span> is not equal to 44.</td>
+<td class="instruction">JR NZ,<a href="76D7.html#7729">HitObject</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="76D7.html#7729">HitObject</a> if this isn't the ghostrider (44).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="76f1"></span>
+<div class="comments">
+<div class="paragraph">
+The player has hit the ghostrider. The first time starts the race, but hitting it again during the race is a crash.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76f1"></span>76F1</td>
 <td class="instruction">LD HL,$7840</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7840.html">7840</a>.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="EC2A.html">HitGhostriderAgain</a> if *<a href="7840.html">RaceFlag</a> is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76f4"></span>76F4</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="EC2A.html">EC2A</a> if *<span class="register">HL</span> is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -210,19 +263,19 @@ Used by the routines at <a href="716E.html">716E</a> and <a href="7311.html">731
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76f6"></span>76F6</td>
-<td class="instruction">JP NZ,<a href="EC2A.html">$EC2A</a></td>
+<td class="instruction">JP NZ,<a href="EC2A.html">HitGhostriderAgain</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76f9"></span>76F9</td>
 <td class="instruction">LD (HL),$01</td>
-<td class="comment-1" rowspan="1">Write 01 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set the race flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="76fb"></span>76FB</td>
-<td class="instruction">CALL <a href="EC0F.html">$EC0F</a></td>
-<td class="comment-1" rowspan="1">Call <a href="EC0F.html">EC0F</a>.</td>
+<td class="instruction">CALL <a href="EC0F.html">RemoveAllObjects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="EC0F.html">RemoveAllObjects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -268,18 +321,13 @@ Print the "THE RACE IS ON!" messaging in the footer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7709"></span>7709</td>
 <td class="instruction">LD A,$96</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=96 (INK:
-YELLOW,
-PAPER:
-RED
-
-FLASH: ON).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to INK: YELLOW, PAPER: RED (FLASH: ON).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="770b"></span>770B</td>
 <td class="instruction">LD HL,$BAA6</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="BAA6.html">Messaging_RaceIsOn</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="BAA6.html">Messaging_RaceIsOn</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -288,10 +336,35 @@ FLASH: ON).</td>
 <td class="comment-1" rowspan="1">Call <a href="74C3.html">PrintFooterColourString</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="7711"></span>
+<div class="comments">
+<div class="paragraph">
+Play the "the race is on" audio.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/race-is-on.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/race-is-on.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7711"></span>7711</td>
 <td class="instruction">CALL <a href="EC63.html">Sounds_TheRaceIsOn</a></td>
 <td class="comment-1" rowspan="1">Call <a href="EC63.html">Sounds_TheRaceIsOn</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7714"></span>
+<div class="comments">
+<div class="paragraph">
+The melody is over, so clear the footer and start the race.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -303,7 +376,7 @@ FLASH: ON).</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7717"></span>7717</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="7824.html">7824</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="7824.html">DrawSpritesFlag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -314,7 +387,7 @@ FLASH: ON).</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="771b"></span>771B</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="781A.html">781A</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="781A.html">MovementDelay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -325,7 +398,7 @@ FLASH: ON).</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="771f"></span>771F</td>
 <td class="instruction">LD HL,$0B6E</td>
-<td class="comment-1" rowspan="2">Write 0B6E to *<a href="7841.html">7841</a>.</td>
+<td class="comment-1" rowspan="2">Write 0B6E to *<a href="7841.html">GhostriderPosition</a>, which is where the ghostrider starts the race from.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -341,19 +414,29 @@ FLASH: ON).</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7726"></span>7726</td>
-<td class="instruction">CALL <a href="6D49.html">$6D49</a></td>
-<td class="comment-1" rowspan="1">Call <a href="6D49.html">6D49</a>.</td>
+<td class="instruction">CALL <a href="6D49.html">PlayEngineSound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6D49.html">PlayEngineSound</a>. This never returns, as it jumps to the game loop on the next frame.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_0</td>
+<td class="routine-comment" colspan="5">
+<span id="7729"></span>
+<div class="comments">
+<div class="paragraph">
+This isn't the ghostrider, so check for an object which gives points.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HitObject</td>
 <td class="address-2"><span id="7729"></span>7729</td>
 <td class="instruction">CP $46</td>
-<td class="comment-1" rowspan="2">Jump to <a href="76D7.html#7742">Handler_GhostRider_1</a> if <span class="register">A</span> is higher than 46.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="76D7.html#7742">HitObject_TestFinishFlag</a> if the colour is 46 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="772b"></span>772B</td>
-<td class="instruction">JR NC,<a href="76D7.html#7742">Handler_GhostRider_1</a></td>
+<td class="instruction">JR NC,<a href="76D7.html#7742">HitObject_TestFinishFlag</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -377,10 +460,20 @@ FLASH: ON).</td>
 <td class="instruction">LD ($7844),HL</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="7737"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the object. <a href="716E.html">DrawObjects</a> stashed a pointer to it, just before the return address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7737"></span>7737</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">HL</span> and <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the return address and the object pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -391,7 +484,7 @@ FLASH: ON).</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7739"></span>7739</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">DE</span> and <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the object pointer and the return address back on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -402,19 +495,18 @@ FLASH: ON).</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="773b"></span>773B</td>
 <td class="instruction">LD HL,$FFFA</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=FFFA.</td>
+<td class="comment-1" rowspan="2">Move back 06 bytes, to the start of the object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="773e"></span>773E</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="773f"></span>773F</td>
 <td class="instruction">SET 7,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Mark the object as removed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -423,13 +515,33 @@ FLASH: ON).</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_1</td>
-<td class="address-2"><span id="7742"></span>7742</td>
-<td class="instruction">JR NZ,<a href="76D7.html#77a2">Handler_GhostRider_10</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="76D7.html#77a2">Handler_GhostRider_10</a> if {} is not zero.</td>
+<td class="routine-comment" colspan="5">
+<span id="7742"></span>
+<div class="comments">
+<div class="paragraph">
+This is either the finish flag, or something which makes the player crash.
+</div>
+</div>
+</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_2</td>
+<td class="asm-label">HitObject_TestFinishFlag</td>
+<td class="address-2"><span id="7742"></span>7742</td>
+<td class="instruction">JR NZ,<a href="76D7.html#77a2">LevelComplete</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="76D7.html#77a2">LevelComplete</a> if this is the finish flag (the colour isn't 46).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7744"></span>
+<div class="comments">
+<div class="paragraph">
+The player has crashed. Remove all the objects in this part of the level, and then bring back just the one which was hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HitObject_Crash</td>
 <td class="address-2"><span id="7744"></span>7744</td>
 <td class="instruction">NOP</td>
 <td class="comment-1" rowspan="6">No operation.</td>
@@ -463,7 +575,7 @@ FLASH: ON).</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="774a"></span>774A</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">HL</span> and <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the return address and the object pointer from the stack. The return address isn't needed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -474,89 +586,106 @@ FLASH: ON).</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="774c"></span>774C</td>
 <td class="instruction">LD HL,($783E)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="783E.html">783E</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the objects using *<a href="783E.html">ObjectsPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="774f"></span>774F</td>
 <td class="instruction">LD BC,$0008</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0008.</td>
+<td class="comment-1" rowspan="1">Set the size of each object in <span class="register">BC</span> (0008 bytes).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7752"></span>7752</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">A</span> of 08 objects.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_3</td>
+<td class="asm-label">HitObject_RemoveLoop</td>
 <td class="address-2"><span id="7753"></span>7753</td>
 <td class="instruction">SET 7,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Mark the object as removed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7755"></span>7755</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7756"></span>7756</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the object counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7757"></span>7757</td>
-<td class="instruction">JR NZ,<a href="76D7.html#7753">Handler_GhostRider_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="76D7.html#7753">Handler_GhostRider_3</a> until <span class="register">A</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="76D7.html#7753">HitObject_RemoveLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="76D7.html#7753">HitObject_RemoveLoop</a> until all the objects have been removed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7759"></span>7759</td>
 <td class="instruction">LD HL,$FFFA</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=FFFA.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the start of the object which was hit.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="775c"></span>775C</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="775d"></span>775D</td>
 <td class="instruction">RES 7,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Bring this object back.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="775f"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="EC2A.html">EC2A</a>.
+This entry point is used by the routine at <a href="EC2A.html">HitGhostriderAgain</a>.
+</div>
+<div class="paragraph">
+Flash between the player and what they hit. <a href="EC2A.html">HitGhostriderAgain</a> also jumps here, but with <span class="register">HL</span> pointing to the race flag.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/crash.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/crash.wav">link to the audio</a> instead.</p>
+</audio>
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_4</td>
+<td class="asm-label">Crash</td>
 <td class="address-2"><span id="775f"></span>775F</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the object pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7760"></span>7760</td>
 <td class="instruction">LD B,$06</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=06.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 06 flashes.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_5</td>
+<td class="routine-comment" colspan="5">
+<span id="7762"></span>
+<div class="comments">
+<div class="paragraph">
+Show just the player, with a red border and a low noise.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Crash_Loop</td>
 <td class="address-2"><span id="7762"></span>7762</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the flash counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -574,61 +703,61 @@ This entry point is used by the routine at <a href="EC2A.html">EC2A</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7769"></span>7769</td>
 <td class="instruction">LD C,$28</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=28.</td>
+<td class="comment-1" rowspan="1">Set the delay between speaker flips to 28.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="776b"></span>776B</td>
 <td class="instruction">LD HL,$0800</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0800.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">HL</span> of 0800 speaker flips.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="776e"></span>776E</td>
 <td class="instruction">LD A,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=02.</td>
+<td class="comment-1" rowspan="1">Set the border to RED.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_6</td>
+<td class="asm-label">Crash_LowNoiseLoop</td>
 <td class="address-2"><span id="7770"></span>7770</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">OUT FE</td>
+<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker (port FE).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7772"></span>7772</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip bit 4.</td>
+<td class="comment-1" rowspan="1">Flip the speaker (bit 4) on/ off.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7774"></span>7774</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Keep the speaker and border value in <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7775"></span>7775</td>
 <td class="instruction">LD B,C</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Copy the delay into <span class="register">B</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_7</td>
+<td class="asm-label">Crash_LowNoiseDelayLoop</td>
 <td class="address-2"><span id="7776"></span>7776</td>
-<td class="instruction">DJNZ <a href="76D7.html#7776">Handler_GhostRider_7</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="76D7.html#7776">Handler_GhostRider_7</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="76D7.html#7776">Crash_LowNoiseDelayLoop</a></td>
+<td class="comment-1" rowspan="1">Keep looping back to <a href="76D7.html#7776">Crash_LowNoiseDelayLoop</a> until the delay is over.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7778"></span>7778</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7779"></span>7779</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="2">Is <span class="register">HL</span> zero?</td>
+<td class="comment-1" rowspan="2">Check if the counter has reached zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -639,13 +768,23 @@ This entry point is used by the routine at <a href="EC2A.html">EC2A</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="777b"></span>777B</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the speaker and border value again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="777c"></span>777C</td>
-<td class="instruction">JR NZ,<a href="76D7.html#7770">Handler_GhostRider_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="76D7.html#7770">Handler_GhostRider_6</a> if <span class="register">HL</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="76D7.html#7770">Crash_LowNoiseLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="76D7.html#7770">Crash_LowNoiseLoop</a> until the noise is over.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="777e"></span>
+<div class="comments">
+<div class="paragraph">
+Show just the object which was hit, with a yellow border and a higher noise.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -656,68 +795,68 @@ This entry point is used by the routine at <a href="EC2A.html">EC2A</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7781"></span>7781</td>
-<td class="instruction">CALL <a href="7311.html#7314">$7314</a></td>
-<td class="comment-1" rowspan="1">Call <a href="7311.html#7314">7314</a>.</td>
+<td class="instruction">CALL <a href="7311.html#7314">DrawSprites_Objects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7311.html#7314">DrawSprites_Objects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7784"></span>7784</td>
 <td class="instruction">LD C,$14</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=14.</td>
+<td class="comment-1" rowspan="1">Set the delay between speaker flips to 14.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7786"></span>7786</td>
 <td class="instruction">LD HL,$1000</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=1000.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">HL</span> of 1000 speaker flips.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7789"></span>7789</td>
 <td class="instruction">LD A,$06</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=06.</td>
+<td class="comment-1" rowspan="1">Set the border to YELLOW.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_8</td>
+<td class="asm-label">Crash_HighNoiseLoop</td>
 <td class="address-2"><span id="778b"></span>778B</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">OUT FE</td>
+<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker (port FE).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="778d"></span>778D</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip bit 4.</td>
+<td class="comment-1" rowspan="1">Flip the speaker (bit 4) on/ off.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="778f"></span>778F</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Keep the speaker and border value in <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7790"></span>7790</td>
 <td class="instruction">LD B,C</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Copy the delay into <span class="register">B</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_9</td>
+<td class="asm-label">Crash_HighNoiseDelayLoop</td>
 <td class="address-2"><span id="7791"></span>7791</td>
-<td class="instruction">DJNZ <a href="76D7.html#7791">Handler_GhostRider_9</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="76D7.html#7791">Handler_GhostRider_9</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="76D7.html#7791">Crash_HighNoiseDelayLoop</a></td>
+<td class="comment-1" rowspan="1">Keep looping back to <a href="76D7.html#7791">Crash_HighNoiseDelayLoop</a> until the delay is over.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7793"></span>7793</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7794"></span>7794</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="2">Is <span class="register">HL</span> zero?</td>
+<td class="comment-1" rowspan="2">Check if the counter has reached zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -728,46 +867,66 @@ This entry point is used by the routine at <a href="EC2A.html">EC2A</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7796"></span>7796</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the speaker and border value again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7797"></span>7797</td>
-<td class="instruction">JR NZ,<a href="76D7.html#778b">Handler_GhostRider_8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="76D7.html#778b">Handler_GhostRider_8</a> if <span class="register">HL</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="76D7.html#778b">Crash_HighNoiseLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="76D7.html#778b">Crash_HighNoiseLoop</a> until the noise is over.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7799"></span>7799</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the flash counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="779a"></span>779A</td>
-<td class="instruction">DJNZ <a href="76D7.html#7762">Handler_GhostRider_5</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="76D7.html#7762">Handler_GhostRider_5</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="76D7.html#7762">Crash_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the flash counter by one and loop back to <a href="76D7.html#7762">Crash_Loop</a> until all the flashes are done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="779c"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the object which was hit too, then put the player back on the bike.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="779c"></span>779C</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the object pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="779d"></span>779D</td>
 <td class="instruction">SET 7,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Mark the object as removed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="779f"></span>779F</td>
-<td class="instruction">JP <a href="6E18.html#6ed4">Handler_GameOver_8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6ed4">Handler_GameOver_8</a>.</td>
+<td class="instruction">JP <a href="6E18.html#6ed4">RestartPlayer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6ed4">RestartPlayer</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GhostRider_10</td>
+<td class="routine-comment" colspan="5">
+<span id="77a2"></span>
+<div class="comments">
+<div class="paragraph">
+The player reached the finish flag before the ghostrider, which completes the level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LevelComplete</td>
 <td class="address-2"><span id="77a2"></span>77A2</td>
 <td class="instruction">NOP</td>
 <td class="comment-1" rowspan="6">No operation.</td>
@@ -885,18 +1044,13 @@ Print the "NEW CODE ABCDE-PRESS KEY TO PLAY" messaging in the footer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="77c4"></span>77C4</td>
 <td class="instruction">LD A,$9F</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=9F (INK:
-WHITE,
-PAPER:
-MAGENTA
-
-FLASH: ON).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to INK: WHITE, PAPER: MAGENTA (FLASH: ON).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="77c6"></span>77C6</td>
 <td class="instruction">LD HL,$BAC6</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="BAC6.html">Messaging_NewCode</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="BAC6.html">Messaging_NewCode</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -905,10 +1059,35 @@ FLASH: ON).</td>
 <td class="comment-1" rowspan="1">Call <a href="74C3.html">PrintFooterColourString</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="77cc"></span>
+<div class="comments">
+<div class="paragraph">
+Play the "level complete" audio.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/level-complete.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/level-complete.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="77cc"></span>77CC</td>
 <td class="instruction">CALL <a href="EC5E.html">Sounds_LevelComplete</a></td>
 <td class="comment-1" rowspan="1">Call <a href="EC5E.html">Sounds_LevelComplete</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="77cf"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the player to be ready for the next level.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">LevelComplete_Input</td>
@@ -952,8 +1131,8 @@ Next: <a href="77DB.html">77DB</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/30423.html">Switch to decimal</a>.</div>

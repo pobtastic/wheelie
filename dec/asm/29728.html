@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -101,17 +101,10 @@ Next: <a href="29849.html">29849</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="30078.html">GameOver</a>, <a href="30268.html">Handler_Fuel</a> and <a href="30423.html">Handler_GhostRider</a>.
+Used by the routines at <a href="30078.html">GameOver</a>, <a href="30268.html">Handler_Fuel</a> and <a href="30423.html">Handler_Objects</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="29728"></span>
-<div class="comments">
 <div class="paragraph">
-Convert the 16-bit into a five digit score using two's complement.
+Prints the score on the panel if it has changed.
 </div>
 </div>
 </td>
@@ -120,19 +113,19 @@ Convert the 16-bit into a five digit score using two's complement.
 <td class="asm-label">UpdateScoreDisplay</td>
 <td class="address-2"><span id="29728"></span>29728</td>
 <td class="instruction">LD HL,(30788)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="30788.html">Score</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the score from *<a href="30788.html">Score</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29731"></span>29731</td>
 <td class="instruction">LD DE,(30790)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="30790.html">HighScore</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the last score which was printed from *<a href="30790.html">LastPrintedScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29735"></span>29735</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="3">Return if the players score is the same as the stored highscore.</td>
+<td class="comment-1" rowspan="3">Return if the player's score hasn't changed since it was last printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,7 +141,7 @@ Convert the 16-bit into a five digit score using two's complement.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29739"></span>29739</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1">Restore the original players score value.</td>
+<td class="comment-1" rowspan="1">Restore the original score, as the comparison subtracted from it.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -157,6 +150,9 @@ Convert the 16-bit into a five digit score using two's complement.
 <div class="paragraph">
 This entry point is used by the routine at <a href="30122.html">PrintGameDisplay</a>.
 </div>
+<div class="paragraph">
+<a href="30122.html">PrintGameDisplay</a> starts from here, to print the score even if it hasn't changed.
+</div>
 </div>
 </td>
 </tr>
@@ -164,7 +160,7 @@ This entry point is used by the routine at <a href="30122.html">PrintGameDisplay
 <td class="asm-label">ForceScoreUpdate</td>
 <td class="address-2"><span id="29740"></span>29740</td>
 <td class="instruction">LD (30790),HL</td>
-<td class="comment-1" rowspan="1">Update the stored *<a href="30790.html">HighScore</a> value.</td>
+<td class="comment-1" rowspan="1">Update the stored *<a href="30790.html">LastPrintedScore</a> value.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -176,7 +172,7 @@ This entry point is used by the routine at <a href="30122.html">PrintGameDisplay
 <td class="asm-label"></td>
 <td class="address-1"><span id="29744"></span>29744</td>
 <td class="instruction">LD DE,20934</td>
-<td class="comment-1" rowspan="1">Set the screen buffer position for the score display.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 20934 (screen buffer), for the score display.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -191,6 +187,9 @@ This entry point is used by the routine at <a href="30122.html">PrintGameDisplay
 <div class="paragraph">
 This entry point is used by the routines at <a href="30078.html">GameOver</a> and <a href="30122.html">PrintGameDisplay</a>.
 </div>
+<div class="paragraph">
+The high score is printed by starting from here, with its own screen position in <span class="register">DE'</span>.
+</div>
 </div>
 </td>
 </tr>
@@ -198,7 +197,7 @@ This entry point is used by the routines at <a href="30078.html">GameOver</a> an
 <td class="asm-label">ConvertScoreToDigits</td>
 <td class="address-2"><span id="29748"></span>29748</td>
 <td class="instruction">LD DE,30795</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="30795.html">DisplayedScore</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="30795.html">DisplayedScore</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -208,7 +207,7 @@ This entry point is used by the routines at <a href="30078.html">GameOver</a> an
 Convert the binary score to decimal using the repeated subtraction method.
 </div>
 <div class="paragraph">
-Calculate the tens of thousands digit.
+Calculate the tens of thousands digit. This takes off 10,224 instead of 10,000, which is probably a mistake (55312 instead of 55536). From 10,224 the score prints too low, by 224 for each time this is taken off. If 10,000 to 10,223 is left over then the thousands digit is 10, which prints as ":".
 </div>
 </div>
 </td>
@@ -217,7 +216,7 @@ Calculate the tens of thousands digit.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29751"></span>29751</td>
 <td class="instruction">LD BC,55312</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=-10,000 (it's technically -10,224 which is probably a mistake).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to -10,224.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -235,7 +234,7 @@ Calculate the tens of thousands digit.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29757"></span>29757</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1">Subtract 10,000 from the score.</td>
+<td class="comment-1" rowspan="1">Subtract 10,224 from the score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -275,7 +274,7 @@ Calculate the thousands digit.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29764"></span>29764</td>
 <td class="instruction">LD BC,64536</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=-1,000.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to -1,000.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -333,7 +332,7 @@ Calculate the hundreds digit.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29777"></span>29777</td>
 <td class="instruction">LD BC,65436</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=-100.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to -100.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -391,7 +390,7 @@ Calculate the tens digit.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29790"></span>29790</td>
 <td class="instruction">LD C,246</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=-10.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to -10. Only the low byte needs to change.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -443,19 +442,28 @@ Store the units digit.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29800"></span>29800</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1">Get the final remainder.</td>
+<td class="comment-1" rowspan="2">The last subtraction went below zero, so add 10 to get the units back.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29801"></span>29801</td>
 <td class="instruction">ADD A,10</td>
-<td class="comment-1" rowspan="1">Compensate for the last subtraction.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29803"></span>29803</td>
 <td class="instruction">LD (DE),A</td>
 <td class="comment-1" rowspan="1">Store the result to the score buffer in *<span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29804"></span>
+<div class="comments">
+<div class="paragraph">
+Print the five digits.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -467,14 +475,14 @@ Store the units digit.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29805"></span>29805</td>
 <td class="instruction">LD BC,30795</td>
-<td class="comment-1" rowspan="1"><span class="register">BC'</span>=<a href="30795.html">DisplayedScore</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC'</span> at <a href="30795.html">DisplayedScore</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="29808"></span>
 <div class="comments">
 <div class="paragraph">
-Work out the ZX Spectrum ROM location of the number UDG, e.g. "1" would be <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/3D00.html#3d89">15753</a>.
+Work out the ZX Spectrum ROM location of the number UDG, e.g. "1" would be <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/15616.html&#35;15753">15753</a>.
 </div>
 <div class="paragraph">
 This calculation avoids the whitespace at the top and bottom of the ROM UDG; in the code below you'll see it only copies six bytes/ lines.
@@ -489,20 +497,10 @@ This calculation avoids the whitespace at the top and bottom of the ROM UDG; in 
 <td class="comment-1" rowspan="1">Fetch the score digit value.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="29809"></span>
-<div class="comments">
-<div class="paragraph">
-Calculate the ZX Spectrum ROM font address: 15616 + (digit * 8) + 1.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29809"></span>29809</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="5"><span class="register">L'</span>=129+(<span class="register">A</span>*8).</td>
+<td class="comment-1" rowspan="6">Point <span class="register">HL'</span> at the second line of this digit, which is 15745 + (digit * 8).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -528,14 +526,13 @@ Calculate the ZX Spectrum ROM font address: 15616 + (digit * 8) + 1.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29815"></span>29815</td>
 <td class="instruction">LD H,61</td>
-<td class="comment-1" rowspan="1"><span class="register">H'</span>=<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/3D00.html">61</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="29817"></span>
 <div class="comments">
 <div class="paragraph">
-Copy 6 lines of font character data (skipping top and bottom whitespace).
+Print the digit, one pixel line at a time.
 </div>
 </div>
 </td>
@@ -544,7 +541,7 @@ Copy 6 lines of font character data (skipping top and bottom whitespace).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29817"></span>29817</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="2">Copy a number UDG byte line from the Spectum ROM (*<span class="register">HL'</span>) to the screen buffer (*<span class="register">DE'</span>).</td>
+<td class="comment-1" rowspan="22">Copy 6 lines of the digit from the font to the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -555,19 +552,16 @@ Copy 6 lines of font character data (skipping top and bottom whitespace).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29819"></span>29819</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Move to the next font line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29820"></span>29820</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Move down one row in the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29821"></span>29821</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="2">Copy a number UDG byte line from the Spectum ROM (*<span class="register">HL'</span>) to the screen buffer (*<span class="register">DE'</span>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -578,19 +572,16 @@ Copy 6 lines of font character data (skipping top and bottom whitespace).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29823"></span>29823</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Move to the next font line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29824"></span>29824</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Move down one row in the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29825"></span>29825</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="2">Copy a number UDG byte line from the Spectum ROM (*<span class="register">HL'</span>) to the screen buffer (*<span class="register">DE'</span>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -601,19 +592,16 @@ Copy 6 lines of font character data (skipping top and bottom whitespace).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29827"></span>29827</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Move to the next font line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29828"></span>29828</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Move down one row in the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29829"></span>29829</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="2">Copy a number UDG byte line from the Spectum ROM (*<span class="register">HL'</span>) to the screen buffer (*<span class="register">DE'</span>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -624,19 +612,16 @@ Copy 6 lines of font character data (skipping top and bottom whitespace).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29831"></span>29831</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Move to the next font line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29832"></span>29832</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Move down one row in the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29833"></span>29833</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="2">Copy a number UDG byte line from the Spectum ROM (*<span class="register">HL'</span>) to the screen buffer (*<span class="register">DE'</span>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -647,19 +632,16 @@ Copy 6 lines of font character data (skipping top and bottom whitespace).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29835"></span>29835</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Move to the next font line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29836"></span>29836</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Move down one row in the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29837"></span>29837</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="2">Copy a number UDG byte line from the Spectum ROM (*<span class="register">HL'</span>) to the screen buffer (*<span class="register">DE'</span>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -667,20 +649,10 @@ Copy 6 lines of font character data (skipping top and bottom whitespace).
 <td class="instruction">LD (DE),A</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="29839"></span>
-<div class="comments">
-<div class="paragraph">
-Reset the screen buffer position.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29839"></span>29839</td>
 <td class="instruction">LD D,81</td>
-<td class="comment-1" rowspan="1"><span class="register">D'</span>=81.</td>
+<td class="comment-1" rowspan="1">Move back up to the first line of the digit.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -730,8 +702,8 @@ Next: <a href="29849.html">29849</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/7420.html">Switch to hexadecimal</a>.</div>

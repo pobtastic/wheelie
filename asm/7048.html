@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -100,6 +100,9 @@ Next: <a href="7087.html">7087</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Fills up the fuel tank, and removes the "GAS" sign so that it can only be used once.
+</div>
 </div>
 </td>
 </tr>
@@ -107,61 +110,80 @@ Next: <a href="7087.html">7087</a>
 <td class="asm-label">Handler_Refuel</td>
 <td class="address-2"><span id="7048"></span>7048</td>
 <td class="instruction">LD HL,($782E)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="782E.html">LevelProgressPointer</a>.</td>
+<td class="comment-1" rowspan="2">Replace the "GAS" block at *<a href="782E.html">LevelProgressPointer</a> with plain ground (block 2E).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="704b"></span>704B</td>
 <td class="instruction">LD (HL),$2E</td>
-<td class="comment-1" rowspan="1">Write 2E to *<span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="704d"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the sign is on the screen.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="704d"></span>704D</td>
 <td class="instruction">LD A,($7833)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7833.html">PlayerPosition_Y</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the player's row from *<a href="7833.html">PlayerPosition_Y</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7050"></span>7050</td>
 <td class="instruction">CP $08</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 08.</td>
+<td class="comment-1" rowspan="1">Set the carry flag if this is in the top third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7052"></span>7052</td>
 <td class="instruction">LD H,$42</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=42.</td>
+<td class="comment-1" rowspan="1">Start with the top third of the screen: 4200 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7054"></span>7054</td>
-<td class="instruction">JR C,<a href="7048.html#7058">Handler_Refuel_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="7048.html#7058">Handler_Refuel_0</a> if <span class="register">A</span> was lower than 08 (on line <a href="7048.html#7050">7050</a>).</td>
+<td class="instruction">JR C,<a href="7048.html#7058">Refuel_FindSign</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="7048.html#7058">Refuel_FindSign</a> if the player is in the top third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7056"></span>7056</td>
 <td class="instruction">LD H,$4A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=4A.</td>
+<td class="comment-1" rowspan="1">Use the middle third of the screen instead: 4A00 (screen buffer).</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Refuel_0</td>
+<td class="routine-comment" colspan="5">
+<span id="7058"></span>
+<div class="comments">
+<div class="paragraph">
+The sign is above the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Refuel_FindSign</td>
 <td class="address-2"><span id="7058"></span>7058</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Move up one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7059"></span>7059</td>
 <td class="instruction">AND %00000110</td>
-<td class="comment-1" rowspan="1">Keep only bits 1-2.</td>
+<td class="comment-1" rowspan="1">Keep only bits 1-2, for an even row within this third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="705b"></span>705B</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="3">RRCA.</td>
+<td class="comment-1" rowspan="3">Multiply the row by 20.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,60 +199,80 @@ Next: <a href="7087.html">7087</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="705e"></span>705E</td>
 <td class="instruction">ADD A,$0D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=0D.</td>
+<td class="comment-1" rowspan="2">Add column 0D, and complete the screen buffer address in <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7060"></span>7060</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7061"></span>
+<div class="comments">
+<div class="paragraph">
+Blank the sign, which is 06 columns wide. The first row has three pairs of pixel lines to clear, and the second row has two.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7061"></span>7061</td>
 <td class="instruction">LD C,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=03.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> of 03 lines for the first row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7063"></span>7063</td>
 <td class="instruction">LD E,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=02.</td>
+<td class="comment-1" rowspan="1">Set the number of lines for the second row in <span class="register">E</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Refuel_1</td>
+<td class="routine-comment" colspan="5">
+<span id="7065"></span>
+<div class="comments">
+<div class="paragraph">
+Blank one line of the sign.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Refuel_ClearRowLoop</td>
 <td class="address-2"><span id="7065"></span>7065</td>
 <td class="instruction">LD B,$06</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=06.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 06 columns.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7067"></span>7067</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 00, which is blank.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Refuel_2</td>
+<td class="asm-label">Refuel_ClearByteLoop</td>
 <td class="address-2"><span id="7068"></span>7068</td>
 <td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Blank this column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7069"></span>7069</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="706a"></span>706A</td>
-<td class="instruction">DJNZ <a href="7048.html#7068">Handler_Refuel_2</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="7048.html#7068">Handler_Refuel_2</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="7048.html#7068">Refuel_ClearByteLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="7048.html#7068">Refuel_ClearByteLoop</a> until the whole line is blank.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="706c"></span>706C</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3"><span class="register">L</span>-=06.</td>
+<td class="comment-1" rowspan="3">Move back to the first column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -246,7 +288,7 @@ Next: <a href="7087.html">7087</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7070"></span>7070</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">H</span> by two.</td>
+<td class="comment-1" rowspan="2">Move down two pixel lines.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -257,61 +299,68 @@ Next: <a href="7087.html">7087</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7072"></span>7072</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7073"></span>7073</td>
-<td class="instruction">JR NZ,<a href="7048.html#7065">Handler_Refuel_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="7048.html#7065">Handler_Refuel_1</a> until <span class="register">C</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="7048.html#7065">Refuel_ClearRowLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="7048.html#7065">Refuel_ClearRowLoop</a> until all the lines in this row are blank.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="7075"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the second row.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7075"></span>7075</td>
 <td class="instruction">ADD A,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=20.</td>
+<td class="comment-1" rowspan="2">Move down one character row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7077"></span>7077</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7078"></span>7078</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="3">Move back up 08 pixel lines.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7079"></span>7079</td>
 <td class="instruction">SUB $08</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=08.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="707b"></span>707B</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="707c"></span>707C</td>
 <td class="instruction">LD C,E</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Set the line counter to the number of lines for the second row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="707d"></span>707D</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the number of lines for the next row. This reaches zero after the second row, which ends the loop.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="707e"></span>707E</td>
-<td class="instruction">JR NZ,<a href="7048.html#7065">Handler_Refuel_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="7048.html#7065">Handler_Refuel_1</a> until <span class="register">E</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="7048.html#7065">Refuel_ClearRowLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="7048.html#7065">Refuel_ClearRowLoop</a> if there's still a row to clear.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -343,8 +392,8 @@ Next: <a href="7087.html">7087</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/28744.html">Switch to decimal</a>.</div>

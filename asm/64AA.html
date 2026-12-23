@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -120,7 +120,7 @@ Search the level buffer for special terrain markers (32) and replace with object
 <td class="asm-label">ObjectPlacement_SpecialTerrain</td>
 <td class="address-2"><span id="64aa"></span>64AA</td>
 <td class="instruction">LD HL,$9E00</td>
-<td class="comment-1" rowspan="1">Load <span class="register">HL</span> with <a href="9E00.html">LevelBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="9E00.html">LevelBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -203,20 +203,20 @@ A marker was found.
 <td class="asm-label"></td>
 <td class="address-1"><span id="64be"></span>64BE</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Set the chance of placing simple terrain in <span class="register">E</span> to zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64bf"></span>64BF</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move back to the marker, as the search stops just past it.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="64c0"></span>
 <div class="comments">
 <div class="paragraph">
-Determine what to place based on a random number.
+This picks between an object and simple terrain at random, but simple terrain is never picked because its chance is always zero.
 </div>
 </div>
 </td>
@@ -231,13 +231,13 @@ Determine what to place based on a random number.
 <td class="asm-label"></td>
 <td class="address-1"><span id="64c3"></span>64C3</td>
 <td class="instruction">AND %00000111</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=random number between 00 and 07.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64c5"></span>64C5</td>
 <td class="instruction">CP E</td>
-<td class="comment-1" rowspan="2">Jump to <a href="64AA.html#64f4">PlaceSimpleTerrain_Loop</a> if <span class="register">A</span> is lower than <span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="64AA.html#64f4">PlaceSimpleTerrain_Loop</a> if this is lower than the chance of simple terrain.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -264,42 +264,42 @@ This part of the routine takes a random number between 00-07 and uses it to fetc
 <tr>
 <td class="centre" colspan="1" rowspan="1">00</td>
 <td class="centre" colspan="1" rowspan="1">6C</td>
-<td class="centre" colspan="1" rowspan="1"><a href="B46C.html">Data_Terrain_01</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="B46C.html">Data_TerrainObject_Hump</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">01</td>
 <td class="centre" colspan="1" rowspan="1">72</td>
-<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b472">Data_Terrain_02</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b472">Data_TerrainObject_Ice</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">02</td>
 <td class="centre" colspan="1" rowspan="1">78</td>
-<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b478">Data_Terrain_03</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b478">Data_TerrainObject_CyanBus</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">03</td>
 <td class="centre" colspan="1" rowspan="1">7E</td>
-<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b47e">Data_Terrain_04</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b47e">Data_TerrainObject_RedBus</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">04</td>
 <td class="centre" colspan="1" rowspan="1">84</td>
-<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b484">Data_Terrain_05</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b484">Data_TerrainObject_CyanBus_Copy</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">05</td>
 <td class="centre" colspan="1" rowspan="1">8A</td>
-<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b48a">Data_Terrain_06</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b48a">Data_TerrainObject_RedBus_Copy</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">06</td>
 <td class="centre" colspan="1" rowspan="1">90</td>
-<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b490">Data_Terrain_07</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b490">Data_TerrainObject_YellowCar</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">07</td>
 <td class="centre" colspan="1" rowspan="1">96</td>
-<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b496">Data_Terrain_08</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="B46C.html#b496">Data_TerrainObject_MagentaCar</a></td>
 </tr>
 </table>
 </div>
@@ -310,20 +310,20 @@ This part of the routine takes a random number between 00-07 and uses it to fetc
 <td class="asm-label"></td>
 <td class="address-1"><span id="64c8"></span>64C8</td>
 <td class="instruction">CALL <a href="7088.html">ContextualRandomNumber</a></td>
-<td class="comment-1" rowspan="1">Call <a href="7088.html">ContextualRandomNumber</a>.</td>
+<td class="comment-1" rowspan="1">Call <a href="7088.html">ContextualRandomNumber</a>, which only picks from the first two on the second row of a section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64cb"></span>64CB</td>
 <td class="instruction">AND %00000111</td>
-<td class="comment-1" rowspan="1">Ensure the random number is between 00-07.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="64cd"></span>
 <div class="comments">
 <div class="paragraph">
-Calculate the low-byte of the object data table address.
+Point <span class="register">DE</span> at this object in <a href="B46C.html">Data_TerrainObject_Hump</a>. Each one is 06 bytes long.
 </div>
 </div>
 </td>
@@ -332,7 +332,7 @@ Calculate the low-byte of the object data table address.
 <td class="asm-label"></td>
 <td class="address-1"><span id="64cd"></span>64CD</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="6"><span class="register">E</span>=(<span class="register">A</span>*06)+6C.</td>
+<td class="comment-1" rowspan="6">Set the low byte to 6C + (random number * 06).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -363,7 +363,7 @@ Calculate the low-byte of the object data table address.
 <td class="asm-label"></td>
 <td class="address-1"><span id="64d4"></span>64D4</td>
 <td class="instruction">LD D,$B4</td>
-<td class="comment-1" rowspan="1">Set the high-byte in <span class="register">D</span> to B4.</td>
+<td class="comment-1" rowspan="1">Set the high byte to B4.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -436,7 +436,7 @@ Check if the object has a vertical component.
 <span id="64e0"></span>
 <div class="comments">
 <div class="paragraph">
-Place the vertical component of the object.
+Place the vertical component of the object. This is two blocks on the row below, under the middle of the object.
 </div>
 </div>
 </td>
@@ -445,7 +445,7 @@ Place the vertical component of the object.
 <td class="asm-label"></td>
 <td class="address-1"><span id="64e0"></span>64E0</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="3">Decrease <span class="register">L</span> by three.</td>
+<td class="comment-1" rowspan="3">Move back to the second column of the object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -461,43 +461,42 @@ Place the vertical component of the object.
 <td class="asm-label"></td>
 <td class="address-1"><span id="64e3"></span>64E3</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64e4"></span>64E4</td>
 <td class="instruction">LD B,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=02.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 02 blocks.</td>
 </tr>
 <tr>
 <td class="asm-label">PlaceVerticalComponent</td>
 <td class="address-2"><span id="64e6"></span>64E6</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Check if there's already terrain here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64e7"></span>64E7</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64e8"></span>64E8</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the block for this position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64e9"></span>64E9</td>
 <td class="instruction">JR Z,<a href="64AA.html#64ed">PlaceVerticalByte</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="64AA.html#64ed">PlaceVerticalByte</a> if *<span class="register">HL</span> is zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="64AA.html#64ed">PlaceVerticalByte</a> if this position is empty.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64eb"></span>64EB</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">A</span> by two.</td>
+<td class="comment-1" rowspan="2">Add 02 to the block, for the version which joins the terrain that's already here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -505,28 +504,38 @@ Place the vertical component of the object.
 <td class="instruction">INC A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="64ed"></span>
+<div class="comments">
+<div class="paragraph">
+Place the block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">PlaceVerticalByte</td>
 <td class="address-2"><span id="64ed"></span>64ED</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write the block to the level buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64ee"></span>64EE</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64ef"></span>64EF</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next block of the object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64f0"></span>64F0</td>
 <td class="instruction">DJNZ <a href="64AA.html#64e6">PlaceVerticalComponent</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="64AA.html#64e6">PlaceVerticalComponent</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the block counter by one and loop back to <a href="64AA.html#64e6">PlaceVerticalComponent</a> until both blocks have been placed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -539,7 +548,7 @@ Place the vertical component of the object.
 <span id="64f4"></span>
 <div class="comments">
 <div class="paragraph">
-Place a simple terrain block (block type: 01).
+Place simple terrain (block type: 01).
 </div>
 </div>
 </td>
@@ -602,8 +611,8 @@ Next: <a href="64FD.html">64FD</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/25770.html">Switch to decimal</a>.</div>

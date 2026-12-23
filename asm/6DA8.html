@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,7 +95,7 @@ Next: <a href="6E10.html">6E10</a>
 </td>
 </tr>
 </table>
-<div class="description">6DA8: Draw Large Sprite</div>
+<div class="description">6DA8: Draw Sprite Half A Row Higher</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -103,80 +103,99 @@ Next: <a href="6E10.html">6E10</a>
 <div class="paragraph">
 Used by the routine at <a href="692C.html">DrawSpriteObject</a>.
 </div>
+<div class="paragraph">
+Draws a sprite half a character row (04 pixels) higher than <a href="692C.html">DrawSpriteObject</a> does. Setting bit 5 of a sprite ID gives the same sprite data, but drawn by this routine instead.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">DrawLargeSprite</td>
-<td class="address-2"><span id="6da8"></span>6DA8</td>
-<td class="instruction">LD A,(BC)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">BC</span>.</td>
+<td class="routine-comment" colspan="5">
+<span id="6da8"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite is made of columns of character blocks. Each column starts with its offset from the last block drawn.
+</div>
+</div>
+</td>
 </tr>
 <tr>
-<td class="asm-label">DrawLargeSprite_0</td>
+<td class="asm-label">DrawHalfRowSprite</td>
+<td class="address-2"><span id="6da8"></span>6DA8</td>
+<td class="instruction">LD A,(BC)</td>
+<td class="comment-1" rowspan="1">Fetch the column offset.</td>
+</tr>
+<tr>
+<td class="asm-label">DrawHalfRowSprite_ColumnLoop</td>
 <td class="address-2"><span id="6da9"></span>6DA9</td>
 <td class="instruction">INC BC</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the row offset.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6daa"></span>6DAA</td>
 <td class="instruction">ADD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Add the column offset to the screen column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dab"></span>6DAB</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dac"></span>6DAC</td>
 <td class="instruction">LD A,(BC)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the row offset.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dad"></span>6DAD</td>
 <td class="instruction">INC BC</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the pixel data.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dae"></span>6DAE</td>
 <td class="instruction">ADD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="3">Add the row offset to the screen row, and move up one row. Each block starts from the bottom half of the row above.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6daf"></span>6DAF</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6db0"></span>6DB0</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">DrawLargeSprite_1</td>
+<td class="routine-comment" colspan="5">
+<span id="6db1"></span>
+<div class="comments">
+<div class="paragraph">
+Check if this block is on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawHalfRowSprite_TestPosition</td>
 <td class="address-2"><span id="6db1"></span>6DB1</td>
 <td class="instruction">CP $10</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 10.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6DA8.html#6dba">DrawHalfRowSprite_SkipBlock</a> if the row is 10 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6db3"></span>6DB3</td>
-<td class="instruction">JR NC,<a href="6DA8.html#6dba">DrawLargeSprite_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6DA8.html#6dba">DrawLargeSprite_2</a> if <span class="register">A</span> is greater than or equal to 10.</td>
+<td class="instruction">JR NC,<a href="6DA8.html#6dba">DrawHalfRowSprite_SkipBlock</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6db5"></span>6DB5</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="6DA8.html#6dcf">DrawLargeSprite_5</a> if <span class="register">E</span> is less than 20.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="6DA8.html#6dcf">DrawHalfRowSprite_DrawBlock</a> if the column is lower than 20.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -186,13 +205,23 @@ Used by the routine at <a href="692C.html">DrawSpriteObject</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6db8"></span>6DB8</td>
-<td class="instruction">JR C,<a href="6DA8.html#6dcf">DrawLargeSprite_5</a></td>
+<td class="instruction">JR C,<a href="6DA8.html#6dcf">DrawHalfRowSprite_DrawBlock</a></td>
 </tr>
 <tr>
-<td class="asm-label">DrawLargeSprite_2</td>
+<td class="routine-comment" colspan="5">
+<span id="6dba"></span>
+<div class="comments">
+<div class="paragraph">
+The block is off the screen, so skip it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawHalfRowSprite_SkipBlock</td>
 <td class="address-2"><span id="6dba"></span>6DBA</td>
 <td class="instruction">LD HL,$0008</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>=0008+<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="4">Move past the 0008 bytes of pixel data for this block.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -203,54 +232,72 @@ Used by the routine at <a href="692C.html">DrawSpriteObject</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dbe"></span>6DBE</td>
 <td class="instruction">LD B,H</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dbf"></span>6DBF</td>
 <td class="instruction">LD C,L</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dc0"></span>6DC0</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
-<td class="asm-label">DrawLargeSprite_3</td>
+<td class="routine-comment" colspan="5">
+<span id="6dc1"></span>
+<div class="comments">
+<div class="paragraph">
+Check for the end of the column (FF).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawHalfRowSprite_TestTerminator</td>
 <td class="address-2"><span id="6dc1"></span>6DC1</td>
 <td class="instruction">LD A,(BC)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="2">Set the zero flag if this is the end of the column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dc2"></span>6DC2</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dc3"></span>6DC3</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6DA8.html#6db1">DrawLargeSprite_1</a> if <span class="register">D</span> is not equal to 20.</td>
+<td class="comment-1" rowspan="1">Fetch the screen row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dc4"></span>6DC4</td>
-<td class="instruction">JR NZ,<a href="6DA8.html#6db1">DrawLargeSprite_1</a></td>
+<td class="instruction">JR NZ,<a href="6DA8.html#6db1">DrawHalfRowSprite_TestPosition</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6DA8.html#6db1">DrawHalfRowSprite_TestPosition</a> if there's another block in this column.</td>
 </tr>
 <tr>
-<td class="asm-label">DrawLargeSprite_4</td>
+<td class="routine-comment" colspan="5">
+<span id="6dc6"></span>
+<div class="comments">
+<div class="paragraph">
+The column is finished, so check for the end of the sprite (80).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawHalfRowSprite_TestEnd</td>
 <td class="address-2"><span id="6dc6"></span>6DC6</td>
 <td class="instruction">INC BC</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="1">Move past the end of the column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dc7"></span>6DC7</td>
 <td class="instruction">LD A,(BC)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="6DA8.html#6da9">DrawLargeSprite_0</a> if *<span class="register">BC</span> is not equal to 80.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="6DA8.html#6da9">DrawHalfRowSprite_ColumnLoop</a> if this isn't the end of the sprite.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -260,7 +307,7 @@ Used by the routine at <a href="692C.html">DrawSpriteObject</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dca"></span>6DCA</td>
-<td class="instruction">JR NZ,<a href="6DA8.html#6da9">DrawLargeSprite_0</a></td>
+<td class="instruction">JR NZ,<a href="6DA8.html#6da9">DrawHalfRowSprite_ColumnLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -269,85 +316,100 @@ Used by the routine at <a href="692C.html">DrawSpriteObject</a>.
 <td class="comment-1" rowspan="1">Jump to <a href="68EC.html">CompleteSpriteSequence</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">DrawLargeSprite_5</td>
+<td class="routine-comment" colspan="5">
+<span id="6dcf"></span>
+<div class="comments">
+<div class="paragraph">
+The block is on the screen, so draw it. First, convert the row and column into a screen buffer address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawHalfRowSprite_DrawBlock</td>
 <td class="address-2"><span id="6dcf"></span>6DCF</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="2">Add the row to the high byte of the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dd0"></span>6DD0</td>
 <td class="instruction">ADD A,$40</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=40.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dd2"></span>6DD2</td>
 <td class="instruction">AND %01001000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3, 6.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3 and 6, which select the third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dd4"></span>6DD4</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the high byte of the address in <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dd5"></span>6DD5</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="4">Fetch the row again, and multiply it by 20.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dd6"></span>6DD6</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dd7"></span>6DD7</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dd8"></span>6DD8</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dd9"></span>6DD9</td>
 <td class="instruction">AND %11100000</td>
-<td class="comment-1" rowspan="1">Keep only bits 5-7.</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7, which are the row within this third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ddb"></span>6DDB</td>
 <td class="instruction">ADD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Add the column, and store the low byte of the address in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ddc"></span>6DDC</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ddd"></span>6DDD</td>
-<td class="instruction">CALL <a href="6D96.html">$6D96</a></td>
-<td class="comment-1" rowspan="1">Call <a href="6D96.html">6D96</a>.</td>
+<td class="instruction">CALL <a href="6D96.html">ClearHalfCharacterBlock</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6D96.html">ClearHalfCharacterBlock</a> to blank the top half of this row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6de0"></span>6DE0</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down to the bottom half of the row.</td>
 </tr>
 <tr>
-<td class="asm-label">DrawLargeSprite_6</td>
+<td class="routine-comment" colspan="5">
+<span id="6de1"></span>
+<div class="comments">
+<div class="paragraph">
+The top half of each block goes in the bottom half of the row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawHalfRowSprite_DrawTop</td>
 <td class="address-2"><span id="6de1"></span>6DE1</td>
 <td class="instruction">CALL <a href="68F6.html">DrawSprite</a></td>
 <td class="comment-1" rowspan="1">Call <a href="68F6.html">DrawSprite</a>.</td>
@@ -362,13 +424,13 @@ Used by the routine at <a href="692C.html">DrawSpriteObject</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6de7"></span>6DE7</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6de8"></span>6DE8</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="3">Jump to <a href="6DA8.html#6df3">DrawLargeSprite_7</a> if <span class="register">D</span> is less than 10.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="6DA8.html#6df3">DrawHalfRowSprite_NextRow</a> if this row is lower than 10, so is still on the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -378,13 +440,13 @@ Used by the routine at <a href="692C.html">DrawSpriteObject</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6deb"></span>6DEB</td>
-<td class="instruction">JR C,<a href="6DA8.html#6df3">DrawLargeSprite_7</a></td>
+<td class="instruction">JR C,<a href="6DA8.html#6df3">DrawHalfRowSprite_NextRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ded"></span>6DED</td>
 <td class="instruction">INC BC</td>
-<td class="comment-1" rowspan="4">Increment <span class="register">BC</span> by four.</td>
+<td class="comment-1" rowspan="4">The bottom half of the block is off the screen, so skip its 04 bytes.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -404,104 +466,108 @@ Used by the routine at <a href="692C.html">DrawSpriteObject</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6df1"></span>6DF1</td>
-<td class="instruction">JR <a href="6DA8.html#6dc1">DrawLargeSprite_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6DA8.html#6dc1">DrawLargeSprite_3</a>.</td>
+<td class="instruction">JR <a href="6DA8.html#6dc1">DrawHalfRowSprite_TestTerminator</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6DA8.html#6dc1">DrawHalfRowSprite_TestTerminator</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">DrawLargeSprite_7</td>
+<td class="routine-comment" colspan="5">
+<span id="6df3"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the screen address for the next row down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawHalfRowSprite_NextRow</td>
 <td class="address-2"><span id="6df3"></span>6DF3</td>
 <td class="instruction">ADD A,$40</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=40.</td>
+<td class="comment-1" rowspan="1">Add the row to the high byte of the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6df5"></span>6DF5</td>
 <td class="instruction">AND %01001000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3, 6.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3 and 6, which select the third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6df7"></span>6DF7</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the high byte of the address in <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6df8"></span>6DF8</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="4">Fetch the row again, and multiply it by 20.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6df9"></span>6DF9</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dfa"></span>6DFA</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dfb"></span>6DFB</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dfc"></span>6DFC</td>
 <td class="instruction">AND %11100000</td>
-<td class="comment-1" rowspan="1">Keep only bits 5-7.</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7, which are the row within this third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dfe"></span>6DFE</td>
 <td class="instruction">ADD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Add the column, and store the low byte of the address in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6dff"></span>6DFF</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e00"></span>6E00</td>
 <td class="instruction">CALL <a href="68F6.html">DrawSprite</a></td>
-<td class="comment-1" rowspan="1">Call <a href="68F6.html">DrawSprite</a>.</td>
+<td class="comment-1" rowspan="1">Call <a href="68F6.html">DrawSprite</a> to draw the bottom half of the block in the top half of the row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e03"></span>6E03</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down to the bottom half of the row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e04"></span>6E04</td>
 <td class="instruction">LD A,(BC)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="6DA8.html#6de1">DrawHalfRowSprite_DrawTop</a> if there's another block in this column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e05"></span>6E05</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e06"></span>6E06</td>
-<td class="instruction">JR NZ,<a href="6DA8.html#6de1">DrawLargeSprite_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6DA8.html#6de1">DrawLargeSprite_6</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="6DA8.html#6de1">DrawHalfRowSprite_DrawTop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e08"></span>6E08</td>
-<td class="instruction">CALL <a href="6D96.html">$6D96</a></td>
-<td class="comment-1" rowspan="1">Call <a href="6D96.html">6D96</a>.</td>
+<td class="instruction">CALL <a href="6D96.html">ClearHalfCharacterBlock</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6D96.html">ClearHalfCharacterBlock</a> to blank the bottom half of this row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -512,8 +578,8 @@ Used by the routine at <a href="692C.html">DrawSpriteObject</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e0e"></span>6E0E</td>
-<td class="instruction">JR <a href="6DA8.html#6dc6">DrawLargeSprite_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6DA8.html#6dc6">DrawLargeSprite_4</a>.</td>
+<td class="instruction">JR <a href="6DA8.html#6dc6">DrawHalfRowSprite_TestEnd</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6DA8.html#6dc6">DrawHalfRowSprite_TestEnd</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -528,8 +594,8 @@ Next: <a href="6E10.html">6E10</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/28072.html">Switch to decimal</a>.</div>

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Wheelie: Data at 23847</title>
+<title>Wheelie: Unused RAM at 23847</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Wheelie: Data at 23847. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Wheelie: Data at 23847" />
-<meta property="og:description" content="Wheelie: Data at 23847. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Wheelie: Unused RAM at 23847. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Unused RAM at 23847" />
+<meta property="og:description" content="Wheelie: Unused RAM at 23847. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/23847.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Wheelie: Data at 23847",
-"name": "Wheelie: Data at 23847",
-"description": "Wheelie: Data at 23847. Complete ZX Spectrum RAM disassembly.",
+"headline": "Wheelie: Unused RAM at 23847",
+"name": "Wheelie: Unused RAM at 23847",
+"description": "Wheelie: Unused RAM at 23847. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at 23847"
+"name": "Unused RAM at 23847"
 ,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/23847.html"
 }
 ]
@@ -75,13 +75,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-b">
+<body class="Asm-u">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Unused</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -95,7 +95,7 @@ Next: <a href="25600.html">25600</a>
 </td>
 </tr>
 </table>
-<div class="description">23847: Data block at 5D27</div>
+<div class="description">23847: Unused</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -297,6 +297,16 @@ Next: <a href="25600.html">25600</a>
 <td class="address-1"><span id="24151"></span>24151</td>
 <td class="instruction">DEFB 120,120,120,120,120,120,120,120</td>
 <td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="24159"></span>
+<div class="comments">
+<div class="paragraph">
+The game is first loaded here. <a href="23825.html">GameEntryPoint</a> then copies all of it to where it runs, which starts from <a href="25600.html">GetRandomNumber</a>, but nothing overwrites this part of the original. It is identical to the first 1441 bytes from <a href="25600.html">GetRandomNumber</a> onwards.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="address-1"><span id="24159"></span>24159</td>
@@ -1216,8 +1226,8 @@ Next: <a href="25600.html">25600</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/5D27.html">Switch to hexadecimal</a>.</div>

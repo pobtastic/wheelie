@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -103,15 +103,8 @@ Next: <a href="E8F6.html">E8F6</a>
 <div class="paragraph">
 Used by the routine at <a href="E80E.html">InitialiseGame</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="e8e4"></span>
-<div class="comments">
 <div class="paragraph">
-This routine moves the data at <a href="A900.html">Footer_StartScreen</a> to the screen buffer (to draw the start page footer).
+Draws the footer of the start screen in the bottom third of the screen, using <a href="A900.html">Footer_StartScreen</a>.
 </div>
 </div>
 </td>
@@ -120,43 +113,53 @@ This routine moves the data at <a href="A900.html">Footer_StartScreen</a> to the
 <td class="asm-label">DisplayPinkFooter</td>
 <td class="address-2"><span id="e8e4"></span>E8E4</td>
 <td class="instruction">LD DE,$5000</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5000 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 5000 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8e7"></span>E8E7</td>
 <td class="instruction">LD HL,$A900</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="A900.html">Footer_StartScreen</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="A900.html">Footer_StartScreen</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8ea"></span>E8EA</td>
 <td class="instruction">LD BC,$0800</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0800 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">BC</span> of 0800 bytes.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8ed"></span>E8ED</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy the footer graphic data to the screen buffer, decrease the counter, repeat until zero.</td>
+<td class="comment-1" rowspan="1">Copy the pixels to the screen buffer.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e8ef"></span>
+<div class="comments">
+<div class="paragraph">
+The attributes follow on from the pixels, so <span class="register">HL</span> already points to them.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8ef"></span>E8EF</td>
 <td class="instruction">LD D,$5A</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5A00 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 5A00 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8f1"></span>E8F1</td>
 <td class="instruction">LD B,$01</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=01 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">BC</span> of 0100 bytes.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e8f3"></span>E8F3</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy the footer attribute data to the attribute buffer, decrease the counter, repeat until zero.</td>
+<td class="comment-1" rowspan="1">Copy the attributes to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,8 +180,8 @@ Next: <a href="E8F6.html">E8F6</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/59620.html">Switch to decimal</a>.</div>

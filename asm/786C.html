@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -95,31 +95,48 @@ Next: <a href="787C.html">787C</a>
 </td>
 </tr>
 </table>
-<div class="description">786C: Graphics: Arrow Top</div>
+<div class="description">786C: Graphics: Up Arrow Head</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Only one arrow is ever lit on the panel. The up arrow is this head with <a href="787C.html">Graphics_ArrowMiddle_Left</a> below it.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Graphics_ArrowTopLeft</td>
+<td class="routine-comment" colspan="5">
+<span id="786c"></span>
+<div class="comments">
+<div class="paragraph">
+The complete up arrow: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="up-arrow" src="../images/udgs/up-arrow.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_UpArrowHead_Left</td>
 <td class="address-1"><span id="786c"></span>786C</td>
 <td class="instruction">DEFB $01,$03,$07,$0F,$1F,$3F,$7F,$FF</td>
 <td class="comment-1" rowspan="1"><table class="default">
 <tr>
-<td class="centre" colspan="1" rowspan="1"><img alt="arrow-top-left" src="../images/udgs/arrow-top-left.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="up-arrow-head-left" src="../images/udgs/up-arrow-head-left.png" /></td>
 </tr>
 </table></td>
 </tr>
 <tr>
-<td class="asm-label">Graphics_ArrowTopRight</td>
+<td class="asm-label">Graphics_UpArrowHead_Right</td>
 <td class="address-1"><span id="7874"></span>7874</td>
 <td class="instruction">DEFB $80,$C0,$E0,$F0,$F8,$FC,$FE,$FF</td>
 <td class="comment-1" rowspan="1"><table class="default">
 <tr>
-<td class="centre" colspan="1" rowspan="1"><img alt="arrow-top-right" src="../images/udgs/arrow-top-right.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="up-arrow-head-right" src="../images/udgs/up-arrow-head-right.png" /></td>
 </tr>
 </table></td>
 </tr>
@@ -136,8 +153,8 @@ Next: <a href="787C.html">787C</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/30828.html">Switch to decimal</a>.</div>

@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -102,6 +102,9 @@ Next: <a href="27644.html">27644</a>
 <div class="details">
 <div class="paragraph">
 Used by the routine at <a href="27648.html">Game_Loop</a>.
+</div>
+<div class="paragraph">
+Lights the up and down arrows on the panel, changes the player's speed using the controls, and updates the gauges.
 </div>
 </div>
 <table class="input">
@@ -126,7 +129,7 @@ Used by the routine at <a href="27648.html">Game_Loop</a>.
 <span id="27471"></span>
 <div class="comments">
 <div class="paragraph">
-Set up the directional indicator colors based on the input combination. The indicators show which direction the player will move on slopes.
+Set up the directional indicator colours based on the input combination. The indicators show which direction the player will move on slopes.
 </div>
 <div class="paragraph">
 Note that the middle body section is shared between the "UP" and "DOWN" arrows, this is why the logic controls three colour variables.
@@ -144,7 +147,7 @@ Note that the middle body section is shared between the "UP" and "DOWN" arrows, 
 <td class="asm-label"></td>
 <td class="address-1"><span id="27473"></span>27473</td>
 <td class="instruction">LD DE,1542</td>
-<td class="comment-1" rowspan="1">Set YELLOW (ON) for both <span class="register">D</span> ("DOWN" indicator) and <span class="register">E</span> (the middle body section of the indicators).</td>
+<td class="comment-1" rowspan="1">Set YELLOW (ON) for both <span class="register">D</span> (the middle body section of the indicators) and <span class="register">E</span> (the "DOWN" indicator).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,7 +198,7 @@ A "DOWN" key is not being pressed, so activate the "UP" indicator.
 <span id="27487"></span>
 <div class="comments">
 <div class="paragraph">
-Neither "UP" or "DOWN" are being pressed, so clear both indicators.
+Neither "UP" nor "DOWN" is being pressed, so clear both indicators.
 </div>
 </div>
 </td>
@@ -229,7 +232,7 @@ First paint the "UP" section.
 <td class="asm-label">UpdateIndicatorDisplay</td>
 <td class="address-2"><span id="27489"></span>27489</td>
 <td class="instruction">LD HL,23123</td>
-<td class="comment-1" rowspan="1">Set the attribute buffer location of the top of the indicators in <span class="register">HL</span> to 23123 to paint the "UP" section.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the top of the indicators, 23123 (attribute buffer), to paint the "UP" section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -328,10 +331,20 @@ Finally, paint the "DOWN" section.
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="27508"></span>
+<div class="comments">
+<div class="paragraph">
+Change the speed which the player is asking for. Right makes it higher and left makes it lower.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27508"></span>27508</td>
 <td class="instruction">LD HL,30755</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="30754.html#30755">30755</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the speed set by the controls (*<a href="30755.html">TargetSpeed</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -342,127 +355,172 @@ Finally, paint the "DOWN" section.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27513"></span>27513</td>
-<td class="instruction">JR Z,<a href="27468.html#27545">Handler_PlayerMovement_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27545">Handler_PlayerMovement_2</a> if <span class="register">L</span> is equal to 147.</td>
+<td class="instruction">JR Z,<a href="27468.html#27545">PlayerMovement_StoreBraking</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27545">PlayerMovement_StoreBraking</a> if neither left nor right is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27515"></span>27515</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="1">Rotate bit 0 (right) into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27516"></span>27516</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the speed set by the controls.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27517"></span>27517</td>
-<td class="instruction">JR NC,<a href="27468.html#27532">Handler_PlayerMovement_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27532">Handler_PlayerMovement_0</a> if <span class="register">L</span> is greater than or equal to 147.</td>
+<td class="instruction">JR NC,<a href="27468.html#27532">PlayerMovement_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27532">PlayerMovement_Left</a> if left is being pressed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27519"></span>
+<div class="comments">
+<div class="paragraph">
+Right is being pressed.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27519"></span>27519</td>
 <td class="instruction">CP 150</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 150.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27545">PlayerMovement_StoreBraking</a> with 0 (not braking) in <span class="register">A</span> if this is already the top speed for moving right (150).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27521"></span>27521</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27523"></span>27523</td>
-<td class="instruction">JR Z,<a href="27468.html#27545">Handler_PlayerMovement_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27545">Handler_PlayerMovement_2</a> if <span class="register">A</span> was equal to 150 on line <a href="27468.html#27519">27519</a>.</td>
+<td class="instruction">JR Z,<a href="27468.html#27545">PlayerMovement_StoreBraking</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27525"></span>27525</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move the speed one step to the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27526"></span>27526</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27468.html#27545">PlayerMovement_StoreBraking</a> if this speed is for moving right, as the player isn't braking.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27528"></span>27528</td>
-<td class="instruction">JR NZ,<a href="27468.html#27545">Handler_PlayerMovement_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27545">Handler_PlayerMovement_2</a> if *<span class="register">HL</span> is not equal to 0.</td>
+<td class="instruction">JR NZ,<a href="27468.html#27545">PlayerMovement_StoreBraking</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27530"></span>27530</td>
-<td class="instruction">JR <a href="27468.html#27543">Handler_PlayerMovement_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27543">Handler_PlayerMovement_1</a>.</td>
+<td class="instruction">JR <a href="27468.html#27543">PlayerMovement_Braking</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27543">PlayerMovement_Braking</a>, as pressing right while moving left is braking.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_0</td>
+<td class="routine-comment" colspan="5">
+<span id="27532"></span>
+<div class="comments">
+<div class="paragraph">
+Left is being pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_Left</td>
 <td class="address-2"><span id="27532"></span>27532</td>
 <td class="instruction">CP 105</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 105.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27545">PlayerMovement_StoreBraking</a> with 0 (not braking) in <span class="register">A</span> if this is already the top speed for moving left (105).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27534"></span>27534</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27536"></span>27536</td>
-<td class="instruction">JR Z,<a href="27468.html#27545">Handler_PlayerMovement_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27545">Handler_PlayerMovement_2</a> if <span class="register">A</span> was equal to 105 on line <a href="27468.html#27532">Handler_PlayerMovement_0</a>.</td>
+<td class="instruction">JR Z,<a href="27468.html#27545">PlayerMovement_StoreBraking</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27538"></span>27538</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move the speed one step to the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27539"></span>27539</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27468.html#27545">PlayerMovement_StoreBraking</a> if this speed is for moving left, as the player isn't braking.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27541"></span>27541</td>
-<td class="instruction">JR Z,<a href="27468.html#27545">Handler_PlayerMovement_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27545">Handler_PlayerMovement_2</a> if *<span class="register">HL</span> is equal to 0.</td>
+<td class="instruction">JR Z,<a href="27468.html#27545">PlayerMovement_StoreBraking</a></td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_1</td>
+<td class="routine-comment" colspan="5">
+<span id="27543"></span>
+<div class="comments">
+<div class="paragraph">
+The player is pressing the opposite way to the way they're moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_Braking</td>
 <td class="address-2"><span id="27543"></span>27543</td>
 <td class="instruction">LD A,2</td>
-<td class="comment-1" rowspan="2">Write 2 to *<a href="30761.html">30761</a>.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 2 (braking).</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_2</td>
+<td class="routine-comment" colspan="5">
+<span id="27545"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> is 2 if the player is braking, or 0 if not.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_StoreBraking</td>
 <td class="address-2"><span id="27545"></span>27545</td>
 <td class="instruction">LD (30761),A</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="30761.html">BrakingFlag</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27548"></span>
+<div class="comments">
+<div class="paragraph">
+Count down the delay which is used further down, at <a href="27468.html#27587">PlayerMovement_FollowSpeed</a>.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27548"></span>27548</td>
 <td class="instruction">LD L,39</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=39.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="30759.html">SpeedChangeDelay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27550"></span>27550</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27555">Handler_PlayerMovement_3</a> if *<span class="register">HL</span> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27555">PlayerMovement_UpdateSpeed</a> if the delay has already finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -472,25 +530,35 @@ Finally, paint the "DOWN" section.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27552"></span>27552</td>
-<td class="instruction">JR Z,<a href="27468.html#27555">Handler_PlayerMovement_3</a></td>
+<td class="instruction">JR Z,<a href="27468.html#27555">PlayerMovement_UpdateSpeed</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27554"></span>27554</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Take one off the delay.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_3</td>
+<td class="routine-comment" colspan="5">
+<span id="27555"></span>
+<div class="comments">
+<div class="paragraph">
+Move the actual speed one step closer to the speed set by the controls.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_UpdateSpeed</td>
 <td class="address-2"><span id="27555"></span>27555</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="30758.html">FixedSpeedFlag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27556"></span>27556</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27587">Handler_PlayerMovement_5</a> if *<span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27587">PlayerMovement_FollowSpeed</a> if the terrain is controlling the speed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -500,54 +568,52 @@ Finally, paint the "DOWN" section.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27558"></span>27558</td>
-<td class="instruction">JR NZ,<a href="27468.html#27587">Handler_PlayerMovement_5</a></td>
+<td class="instruction">JR NZ,<a href="27468.html#27587">PlayerMovement_FollowSpeed</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27560"></span>27560</td>
 <td class="instruction">LD L,35</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=35.</td>
+<td class="comment-1" rowspan="2">Fetch the speed set by the controls from *<a href="30755.html">TargetSpeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27562"></span>27562</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27563"></span>27563</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27587">PlayerMovement_FollowSpeed</a> if *<a href="30754.html">Speed</a> already matches it.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27564"></span>27564</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="27468.html#27587">Handler_PlayerMovement_5</a> if <span class="register">A</span> is equal to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27565"></span>27565</td>
-<td class="instruction">JR Z,<a href="27468.html#27587">Handler_PlayerMovement_5</a></td>
+<td class="instruction">JR Z,<a href="27468.html#27587">PlayerMovement_FollowSpeed</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27567"></span>27567</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Keep a copy of the current speed in <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27568"></span>27568</td>
-<td class="instruction">JR C,<a href="27468.html#27572">Handler_PlayerMovement_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27572">Handler_PlayerMovement_4</a> if <span class="register">A</span> is less than *<span class="register">HL</span>.</td>
+<td class="instruction">JR C,<a href="27468.html#27572">PlayerMovement_ReduceSpeed</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27572">PlayerMovement_ReduceSpeed</a> if the speed set by the controls is lower than the current speed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27570"></span>27570</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="2">Increment *<span class="register">HL</span> by two.</td>
+<td class="comment-1" rowspan="2">Add 2 to the speed. The next instruction takes 1 off again, so this is one step up overall.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -555,123 +621,144 @@ Finally, paint the "DOWN" section.
 <td class="instruction">INC (HL)</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_4</td>
+<td class="routine-comment" colspan="5">
+<span id="27572"></span>
+<div class="comments">
+<div class="paragraph">
+Check if this step has turned the player around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_ReduceSpeed</td>
 <td class="address-2"><span id="27572"></span>27572</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Take 1 off the speed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27573"></span>27573</td>
 <td class="instruction">OR (HL)</td>
-<td class="comment-1" rowspan="1">Set the bits from *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27587">PlayerMovement_FollowSpeed</a> unless the speed has just moved between 127 (left) and 128 (right). Within the range of speeds which the player can reach, no other step makes 255 when the old and new speeds are merged.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27574"></span>27574</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27575"></span>27575</td>
-<td class="instruction">JR NZ,<a href="27468.html#27587">Handler_PlayerMovement_5</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27587">Handler_PlayerMovement_5</a> if <span class="register">A</span> is not equal to *<span class="register">HL</span>.</td>
+<td class="instruction">JR NZ,<a href="27468.html#27587">PlayerMovement_FollowSpeed</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27577"></span>
+<div class="comments">
+<div class="paragraph">
+The player is now facing the other way.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27577"></span>27577</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Write the new speed to *<a href="30753.html">LastSpeed</a> too.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27578"></span>27578</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27579"></span>27579</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27580"></span>27580</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27308.html#27337">TurnAround_Left</a> if the player is now moving left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27581"></span>27581</td>
-<td class="instruction">JP NC,<a href="27308.html#27337">27337</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27308.html#27337">27337</a> if <span class="register">L</span> is greater than *<span class="register">HL</span>.</td>
+<td class="instruction">JP NC,<a href="27308.html#27337">TurnAround_Left</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27584"></span>27584</td>
-<td class="instruction">JP <a href="27308.html#27408">27408</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27308.html#27408">27408</a>.</td>
+<td class="instruction">JP <a href="27308.html#27408">TurnAround_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27308.html#27408">TurnAround_Right</a>, as the player is now moving right.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_5</td>
+<td class="routine-comment" colspan="5">
+<span id="27587"></span>
+<div class="comments">
+<div class="paragraph">
+Not turning around, so bring *<a href="30753.html">LastSpeed</a> one step closer to the current speed. This happens on every frame when slowing down, but has to wait for the delay in *<a href="30759.html">SpeedChangeDelay</a> when speeding up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_FollowSpeed</td>
 <td class="address-2"><span id="27587"></span>27587</td>
 <td class="instruction">LD L,34</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=34.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="27468.html#27627">PlayerMovement_UpdateGauges</a> if *<a href="30754.html">Speed</a> and *<a href="30753.html">LastSpeed</a> are the same.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27589"></span>27589</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27590"></span>27590</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27591"></span>27591</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="27468.html#27627">Handler_PlayerMovement_9</a> if <span class="register">A</span> is equal to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27592"></span>27592</td>
-<td class="instruction">JR Z,<a href="27468.html#27627">Handler_PlayerMovement_9</a></td>
+<td class="instruction">JR Z,<a href="27468.html#27627">PlayerMovement_UpdateGauges</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27594"></span>27594</td>
-<td class="instruction">JR C,<a href="27468.html#27609">Handler_PlayerMovement_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27609">Handler_PlayerMovement_6</a> if <span class="register">A</span> is less than *<span class="register">HL</span>.</td>
+<td class="instruction">JR C,<a href="27468.html#27609">PlayerMovement_FollowLowerSpeed</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27609">PlayerMovement_FollowLowerSpeed</a> if the current speed is lower than the last speed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27596"></span>27596</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move the last speed one step up.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27597"></span>27597</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27468.html#27626">PlayerMovement_Finish</a> if the player is moving left, as a higher number means that they're slowing down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27598"></span>27598</td>
-<td class="instruction">JR NC,<a href="27468.html#27626">Handler_PlayerMovement_8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27626">Handler_PlayerMovement_8</a> if *<span class="register">HL</span> is greater than or equal to *<span class="register">HL</span>.</td>
+<td class="instruction">JR NC,<a href="27468.html#27626">PlayerMovement_Finish</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27600"></span>27600</td>
 <td class="instruction">LD A,(30759)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27621">Handler_PlayerMovement_7</a> if *<a href="30759.html">30759</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27621">PlayerMovement_StartDelay</a> if *<a href="30759.html">SpeedChangeDelay</a> is zero, to keep this step and start the delay again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -681,49 +768,58 @@ Finally, paint the "DOWN" section.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27604"></span>27604</td>
-<td class="instruction">JR Z,<a href="27468.html#27621">Handler_PlayerMovement_7</a></td>
+<td class="instruction">JR Z,<a href="27468.html#27621">PlayerMovement_StartDelay</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27606"></span>27606</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">The delay hasn't finished, so undo the step.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27607"></span>27607</td>
-<td class="instruction">JR <a href="27468.html#27626">Handler_PlayerMovement_8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27626">Handler_PlayerMovement_8</a>.</td>
+<td class="instruction">JR <a href="27468.html#27626">PlayerMovement_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27626">PlayerMovement_Finish</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_6</td>
+<td class="routine-comment" colspan="5">
+<span id="27609"></span>
+<div class="comments">
+<div class="paragraph">
+The speed is lower than the last speed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_FollowLowerSpeed</td>
 <td class="address-2"><span id="27609"></span>27609</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move the last speed one step down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27610"></span>27610</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27468.html#27626">PlayerMovement_Finish</a> if the player is moving right, as a lower number means that they're slowing down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27611"></span>27611</td>
-<td class="instruction">JR C,<a href="27468.html#27626">Handler_PlayerMovement_8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27468.html#27626">Handler_PlayerMovement_8</a> if *<span class="register">HL</span> is less than <span class="register">A</span>.</td>
+<td class="instruction">JR C,<a href="27468.html#27626">PlayerMovement_Finish</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27613"></span>27613</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">The player is speeding up to the left, so undo the step until the delay has been checked.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27614"></span>27614</td>
 <td class="instruction">LD A,(30759)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27626">Handler_PlayerMovement_8</a> if *<a href="30759.html">30759</a> is not zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="27468.html#27626">PlayerMovement_Finish</a> if *<a href="30759.html">SpeedChangeDelay</a> is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -733,19 +829,29 @@ Finally, paint the "DOWN" section.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27618"></span>27618</td>
-<td class="instruction">JR NZ,<a href="27468.html#27626">Handler_PlayerMovement_8</a></td>
+<td class="instruction">JR NZ,<a href="27468.html#27626">PlayerMovement_Finish</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27620"></span>27620</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">The delay has finished, so move the last speed one step down after all.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_7</td>
+<td class="routine-comment" colspan="5">
+<span id="27621"></span>
+<div class="comments">
+<div class="paragraph">
+The player has sped up by one step, so start the delay again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_StartDelay</td>
 <td class="address-2"><span id="27621"></span>27621</td>
 <td class="instruction">LD A,3</td>
-<td class="comment-1" rowspan="2">Write 3 to *<a href="30759.html">30759</a>.</td>
+<td class="comment-1" rowspan="2">Write 3 to *<a href="30759.html">SpeedChangeDelay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -753,28 +859,47 @@ Finally, paint the "DOWN" section.
 <td class="instruction">LD (30759),A</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_8</td>
+<td class="routine-comment" colspan="5">
+<span id="27626"></span>
+<div class="comments">
+<div class="paragraph">
+All of the speeds are up to date.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_Finish</td>
 <td class="address-2"><span id="27626"></span>27626</td>
 <td class="instruction">NOP</td>
 <td class="comment-1" rowspan="1">No operation.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerMovement_9</td>
+<td class="routine-comment" colspan="5">
+<span id="27627"></span>
+<div class="comments">
+<div class="paragraph">
+Update the gauges on the panel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerMovement_UpdateGauges</td>
 <td class="address-2"><span id="27627"></span>27627</td>
 <td class="instruction">LD L,34</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=34.</td>
+<td class="comment-1" rowspan="2">Fetch the current speed from *<a href="30754.html">Speed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27629"></span>27629</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27630"></span>27630</td>
 <td class="instruction">LD DE,23109</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=23109 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the speedometer, 23109 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -786,19 +911,19 @@ Finally, paint the "DOWN" section.
 <td class="asm-label"></td>
 <td class="address-1"><span id="27636"></span>27636</td>
 <td class="instruction">LD A,(30755)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30754.html#30755">30755</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the speed set by the controls from *<a href="30755.html">TargetSpeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27639"></span>27639</td>
 <td class="instruction">LD E,133</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=133.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the rev counter, 23173 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27641"></span>27641</td>
-<td class="instruction">JP <a href="27944.html">27944</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27944.html">27944</a>.</td>
+<td class="instruction">JP <a href="27944.html">DisplayRevCounter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27944.html">DisplayRevCounter</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -813,8 +938,8 @@ Next: <a href="27644.html">27644</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6B4C.html">Switch to hexadecimal</a>.</div>

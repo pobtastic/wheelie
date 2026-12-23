@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,39 +95,48 @@ Next: <a href="77F9.html">77F9</a>
 </td>
 </tr>
 </table>
-<div class="description">77E0: Routine at 77E0</div>
+<div class="description">77E0: Ghostrider Finished</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="72C3.html">72C3</a>.
+Used by the routine at <a href="72C3.html">UpdateObjects</a>.
+</div>
+<div class="paragraph">
+The ghostrider won the race, so the game is over.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">GhostriderFinished</td>
 <td class="address-2"><span id="77e0"></span>77E0</td>
 <td class="instruction">NOP</td>
 <td class="comment-1" rowspan="6">No operation.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77e1"></span>77E1</td>
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77e2"></span>77E2</td>
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77e3"></span>77E3</td>
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77e4"></span>77E4</td>
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77e5"></span>77E5</td>
 <td class="instruction">NOP</td>
 </tr>
@@ -145,26 +154,40 @@ Print the "THE GHOSTRIDER HAS FINISHED" messaging in the footer.
 </td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77e6"></span>77E6</td>
 <td class="instruction">LD A,$87</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=87 (INK:
-WHITE,
-PAPER:
-BLACK
-
-FLASH: ON).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to INK: WHITE, PAPER: BLACK (FLASH: ON).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77e8"></span>77E8</td>
 <td class="instruction">LD HL,$78AC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="78AC.html">Messaging_GhostRiderFinished</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="78AC.html">Messaging_GhostriderFinished</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77eb"></span>77EB</td>
 <td class="instruction">CALL <a href="74C3.html">PrintFooterColourString</a></td>
 <td class="comment-1" rowspan="1">Call <a href="74C3.html">PrintFooterColourString</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="77ee"></span>
+<div class="comments">
+<div class="paragraph">
+Play the "ghostrider has finished" audio.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/ghostrider-finished.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/ghostrider-finished.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77ee"></span>77EE</td>
 <td class="instruction">CALL <a href="EC68.html">Sounds_GhostriderFinished</a></td>
 <td class="comment-1" rowspan="1">Call <a href="EC68.html">Sounds_GhostriderFinished</a>.</td>
@@ -180,15 +203,18 @@ Set the player lives to 01 this is decreased to 00 by <a href="754F.html#7552">S
 </td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77f1"></span>77F1</td>
 <td class="instruction">LD HL,$7839</td>
-<td class="comment-1" rowspan="2">Write 01 to <a href="7839.html">Lives</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="7839.html">Lives</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77f4"></span>77F4</td>
 <td class="instruction">LD (HL),$01</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="77f6"></span>77F6</td>
 <td class="instruction">JP <a href="754F.html#7552">SpendLife</a></td>
 <td class="comment-1" rowspan="1">Jump to <a href="754F.html#7552">SpendLife</a>.</td>
@@ -206,8 +232,8 @@ Next: <a href="77F9.html">77F9</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/30688.html">Switch to decimal</a>.</div>

@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,7 +95,7 @@ Next: <a href="6F43.html">6F43</a>
 </td>
 </tr>
 </table>
-<div class="description">6E18: Handler: Game Over</div>
+<div class="description">6E18: Handler: Player Crash</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -103,11 +103,24 @@ Next: <a href="6F43.html">6F43</a>
 <div class="paragraph">
 Used by the routine at <a href="6C00.html">Game_Loop</a>.
 </div>
+<div class="paragraph">
+Plays the crash animation one step at a time, then spends a life and puts the player back on the bike.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver</td>
+<td class="routine-comment" colspan="5">
+<span id="6e18"></span>
+<div class="comments">
+<div class="paragraph">
+Each step of the animation is two bytes: a sprite ID, then the movement and delay. A sprite ID of F0 or higher ends the animation.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_PlayerCrash</td>
 <td class="address-2"><span id="6e18"></span>6E18</td>
 <td class="instruction">CALL <a href="68AD.html">RemoveSprites</a></td>
 <td class="comment-1" rowspan="1">Call <a href="68AD.html">RemoveSprites</a>.</td>
@@ -116,19 +129,19 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e1b"></span>6E1B</td>
 <td class="instruction">LD HL,($783A)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="783A.html">783A</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the current step, using *<a href="783A.html">CrashSequence_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e1e"></span>6E1E</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the sprite ID.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e1f"></span>6E1F</td>
 <td class="instruction">CP $F0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6E18.html#6e57">StartCarouselAnimation</a> if <span class="register">A</span> is higher than F0.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6E18.html#6e57">StartCarouselAnimation</a> if this is the end of the animation (F0 or higher).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -139,103 +152,143 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e23"></span>6E23</td>
 <td class="instruction">LD ($7834),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="7834.html">PlayerSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Write the sprite ID to *<a href="7834.html">PlayerSpriteID</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6e26"></span>
+<div class="comments">
+<div class="paragraph">
+The second byte holds the delay in bits 0-3, and the movement in bits 4-7.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e26"></span>6E26</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the movement and delay byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e27"></span>6E27</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the movement and delay byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e28"></span>6E28</td>
 <td class="instruction">AND %00001111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+<td class="comment-1" rowspan="1">Keep only the delay (bits 0-3).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e2a"></span>6E2A</td>
 <td class="instruction">LD ($781A),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="781A.html">781A</a>.</td>
+<td class="comment-1" rowspan="1">Write the delay to *<a href="781A.html">MovementDelay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e2d"></span>6E2D</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the movement and delay byte again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e2e"></span>6E2E</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next step.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e2f"></span>6E2F</td>
 <td class="instruction">LD ($783A),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="783A.html">783A</a>.</td>
+<td class="comment-1" rowspan="1">Store the position of the next step at *<a href="783A.html">CrashSequence_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6e32"></span>
+<div class="comments">
+<div class="paragraph">
+Move the player up a row if bit 7 is set.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e32"></span>6E32</td>
 <td class="instruction">LD HL,$7833</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7833.html">PlayerPosition_Y</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7833.html">PlayerPosition_Y</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e35"></span>6E35</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="1">Rotate the "move up" bit into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e36"></span>6E36</td>
-<td class="instruction">JR NC,<a href="6E18.html#6e39">Handler_GameOver_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e39">Handler_GameOver_0</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="6E18.html#6e39">PlayerCrash_TestMoveDown</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e39">PlayerCrash_TestMoveDown</a> if the player isn't moving up.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e38"></span>6E38</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move the player up one row.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_0</td>
+<td class="routine-comment" colspan="5">
+<span id="6e39"></span>
+<div class="comments">
+<div class="paragraph">
+Move the player down a row if bit 6 is set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerCrash_TestMoveDown</td>
 <td class="address-2"><span id="6e39"></span>6E39</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="1">Rotate the "move down" bit into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e3a"></span>6E3A</td>
-<td class="instruction">JR NC,<a href="6E18.html#6e3d">Handler_GameOver_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e3d">Handler_GameOver_1</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="6E18.html#6e3d">PlayerCrash_TestScrollLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e3d">PlayerCrash_TestScrollLeft</a> if the player isn't moving down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e3c"></span>6E3C</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move the player down one row.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_1</td>
+<td class="routine-comment" colspan="5">
+<span id="6e3d"></span>
+<div class="comments">
+<div class="paragraph">
+Scroll the playarea left if bit 5 is set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerCrash_TestScrollLeft</td>
 <td class="address-2"><span id="6e3d"></span>6E3D</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="1">Rotate the "scroll left" bit into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e3e"></span>6E3E</td>
-<td class="instruction">JR NC,<a href="6E18.html#6e48">Handler_GameOver_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e48">Handler_GameOver_2</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="6E18.html#6e48">PlayerCrash_TestScrollRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e48">PlayerCrash_TestScrollRight</a> if the playarea isn't scrolling left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -252,20 +305,30 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e46"></span>6E46</td>
-<td class="instruction">JR <a href="6E18.html#6e51">Handler_GameOver_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e51">Handler_GameOver_3</a>.</td>
+<td class="instruction">JR <a href="6E18.html#6e51">PlayerCrash_DrawPlayer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e51">PlayerCrash_DrawPlayer</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_2</td>
+<td class="routine-comment" colspan="5">
+<span id="6e48"></span>
+<div class="comments">
+<div class="paragraph">
+The playarea isn't scrolling left, so check if it's scrolling right instead (bit 4).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerCrash_TestScrollRight</td>
 <td class="address-2"><span id="6e48"></span>6E48</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="1">Rotate the "scroll right" bit into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e49"></span>6E49</td>
-<td class="instruction">JR NC,<a href="6E18.html#6e51">Handler_GameOver_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e51">Handler_GameOver_3</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="6E18.html#6e51">PlayerCrash_DrawPlayer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e51">PlayerCrash_DrawPlayer</a> if the playarea isn't scrolling right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -280,7 +343,17 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <td class="comment-1" rowspan="1">Call <a href="67E9.html">DrawPlayarea</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_3</td>
+<td class="routine-comment" colspan="5">
+<span id="6e51"></span>
+<div class="comments">
+<div class="paragraph">
+Show this step of the animation until the next frame. <a href="6C00.html">Game_Loop</a> then calls this routine again for the next step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerCrash_DrawPlayer</td>
 <td class="address-2"><span id="6e51"></span>6E51</td>
 <td class="instruction">CALL <a href="6B2D.html">Handler_PlayerSprite</a></td>
 <td class="comment-1" rowspan="1">Call <a href="6B2D.html">Handler_PlayerSprite</a>.</td>
@@ -288,14 +361,24 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e54"></span>6E54</td>
-<td class="instruction">CALL <a href="6D49.html#6d50">$6D50</a></td>
-<td class="comment-1" rowspan="1">Call <a href="6D49.html#6d50">6D50</a>.</td>
+<td class="instruction">CALL <a href="6D49.html#6d50">PlayEngineSound_TestAction</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6D49.html#6d50">PlayEngineSound_TestAction</a>. This never returns, as it jumps to the game loop on the next frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6e57"></span>
+<div class="comments">
+<div class="paragraph">
+The animation is over, so spin the "carousel" next to the player. Bits 0-3 of the terminator hold its column relative to the player, with 08 added.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">StartCarouselAnimation</td>
 <td class="address-2"><span id="6e57"></span>6E57</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the terminator on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -338,31 +421,41 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e61"></span>6E61</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the terminator from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e62"></span>6E62</td>
 <td class="instruction">AND %00001111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+<td class="comment-1" rowspan="1">Keep only the column (bits 0-3).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e64"></span>6E64</td>
 <td class="instruction">SUB $08</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=08.</td>
+<td class="comment-1" rowspan="1">Subtract 08, so that the column can be to either side of the player.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e66"></span>6E66</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the relative column in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6e67"></span>
+<div class="comments">
+<div class="paragraph">
+The player is drawn at a different column for each direction.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e67"></span>6E67</td>
 <td class="instruction">LD A,($7822)</td>
-<td class="comment-1" rowspan="2">Fetch *<a href="7822.html">Speed</a> to determine if the player facing left or right?</td>
+<td class="comment-1" rowspan="2">Test the direction bit of *<a href="7822.html">Speed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -373,13 +466,13 @@ Used by the routine at <a href="6C00.html">Game_Loop</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e6c"></span>6E6C</td>
 <td class="instruction">LD A,$12</td>
-<td class="comment-1" rowspan="1">Set a default offset in <span class="register">A</span> of 12.</td>
+<td class="comment-1" rowspan="1">Start with the column for a player facing left (12).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e6e"></span>6E6E</td>
-<td class="instruction">JR Z,<a href="6E18.html#6e72">Handler_GameOver_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e72">Handler_GameOver_4</a> if the player is facing left.</td>
+<td class="instruction">JR Z,<a href="6E18.html#6e72">Carousel_SetColumn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e72">Carousel_SetColumn</a> if the player is facing left.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -395,66 +488,86 @@ The player is facing right.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e70"></span>6E70</td>
 <td class="instruction">LD A,$0D</td>
-<td class="comment-1" rowspan="1">Change the offset in <span class="register">A</span> to 0D.</td>
+<td class="comment-1" rowspan="1">Use the column for a player facing right instead (0D).</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_4</td>
+<td class="routine-comment" colspan="5">
+<span id="6e72"></span>
+<div class="comments">
+<div class="paragraph">
+Convert the column and row to a screen buffer address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Carousel_SetColumn</td>
 <td class="address-2"><span id="6e72"></span>6E72</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Add the relative column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e73"></span>6E73</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the carousel column in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e74"></span>6E74</td>
 <td class="instruction">LD A,($7833)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7833.html">PlayerPosition_Y</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the player's row from *<a href="7833.html">PlayerPosition_Y</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e77"></span>6E77</td>
 <td class="instruction">SUB $02</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=02.</td>
+<td class="comment-1" rowspan="1">Move up two rows from the player.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e79"></span>6E79</td>
 <td class="instruction">LD H,$40</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=40.</td>
+<td class="comment-1" rowspan="1">Start with the top third of the screen: 4000 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e7b"></span>6E7B</td>
 <td class="instruction">CP $08</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6E18.html#6e81">Handler_GameOver_5</a> if <span class="register">A</span> is lower than 08.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6E18.html#6e81">Carousel_SetRow</a> if the carousel row is lower than 08.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e7d"></span>6E7D</td>
-<td class="instruction">JR C,<a href="6E18.html#6e81">Handler_GameOver_5</a></td>
+<td class="instruction">JR C,<a href="6E18.html#6e81">Carousel_SetRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e7f"></span>6E7F</td>
 <td class="instruction">LD H,$48</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=48.</td>
+<td class="comment-1" rowspan="1">Use the middle third of the screen instead: 4800 (screen buffer).</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_5</td>
+<td class="routine-comment" colspan="5">
+<span id="6e81"></span>
+<div class="comments">
+<div class="paragraph">
+Each row is 20 bytes further on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Carousel_SetRow</td>
 <td class="address-2"><span id="6e81"></span>6E81</td>
 <td class="instruction">AND %00000111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+<td class="comment-1" rowspan="1">Keep only the row within this third of the screen (bits 0-2).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e83"></span>6E83</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="3">RRCA.</td>
+<td class="comment-1" rowspan="3">Multiply the row by 20.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -470,25 +583,35 @@ The player is facing right.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e86"></span>6E86</td>
 <td class="instruction">ADD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">Add the carousel column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e87"></span>6E87</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Complete the screen buffer address in <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e88"></span>6E88</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the screen buffer address on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6e89"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the carousel, which is 04 bytes wide and 08 pixel lines tall.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e89"></span>6E89</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="2">Decrease <span class="register">L</span> by two.</td>
+<td class="comment-1" rowspan="2">Move left two columns, to the left-hand side of the carousel.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -499,113 +622,122 @@ The player is facing right.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e8b"></span>6E8B</td>
 <td class="instruction">LD DE,$78E0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="78E0.html">Graphics_Carousel</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="78E0.html">Graphics_Carousel</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e8e"></span>6E8E</td>
 <td class="instruction">LD C,$28</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=28.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> of 28. Every line takes 05 off this: 04 from the copying and 01 at the end of the line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e90"></span>6E90</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap these over, so that the graphic is the source and the screen buffer is the destination.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_6</td>
+<td class="routine-comment" colspan="5">
+<span id="6e91"></span>
+<div class="comments">
+<div class="paragraph">
+Copy one pixel line of the carousel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Carousel_CopyRowLoop</td>
 <td class="address-2"><span id="6e91"></span>6E91</td>
 <td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=04.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 04 bytes in each line.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_7</td>
+<td class="asm-label">Carousel_CopyByteLoop</td>
 <td class="address-2"><span id="6e93"></span>6E93</td>
 <td class="instruction">LDI</td>
-<td class="comment-1" rowspan="1">LDI.</td>
+<td class="comment-1" rowspan="1">Copy a byte of the carousel to the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e95"></span>6E95</td>
-<td class="instruction">DJNZ <a href="6E18.html#6e93">Handler_GameOver_7</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6E18.html#6e93">Handler_GameOver_7</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="6E18.html#6e93">Carousel_CopyByteLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="6E18.html#6e93">Carousel_CopyByteLoop</a> until the whole line has been copied.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e97"></span>6E97</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="3">Move back to the left-hand side of the carousel.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e98"></span>6E98</td>
 <td class="instruction">SUB $04</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=04.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e9a"></span>6E9A</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e9b"></span>6E9B</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e9c"></span>6E9C</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e9d"></span>6E9D</td>
-<td class="instruction">JR NZ,<a href="6E18.html#6e91">Handler_GameOver_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6e91">Handler_GameOver_6</a> until <span class="register">C</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="6E18.html#6e91">Carousel_CopyRowLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6E18.html#6e91">Carousel_CopyRowLoop</a> until all the lines have been copied.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6e9f"></span>
+<div class="comments">
+<div class="paragraph">
+Find the attributes for the third of the screen that the carousel is in.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6e9f"></span>6E9F</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="3">Set the carry flag if the carousel is in the top third of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ea0"></span>6EA0</td>
 <td class="instruction">SUB $49</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=49.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ea2"></span>6EA2</td>
 <td class="instruction">SBC A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ea3"></span>6EA3</td>
 <td class="instruction">ADD A,$59</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=59.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at the same position in either 5800 (attribute buffer) or 5900 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ea5"></span>6EA5</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="6ea6"></span>6EA6</td>
-<td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 04 for the width of the carousel.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
-<span id="6ea8"></span>
+<span id="6ea6"></span>
 <div class="comments">
 <div class="paragraph">
 Paint the carousel.
@@ -615,14 +747,15 @@ Paint the carousel.
 </tr>
 <tr>
 <td class="asm-label"></td>
+<td class="address-1"><span id="6ea6"></span>6EA6</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 04 for the width of the carousel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6ea8"></span>6EA8</td>
 <td class="instruction">LD A,$06</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=INK:
-YELLOW,
-PAPER:
-BLACK
-
-.</td>
+<td class="comment-1" rowspan="1">Set the colour of the carousel to INK: YELLOW, PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label">ColourCarousel_Loop</td>
@@ -646,7 +779,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="6eae"></span>6EAE</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the carousel's screen buffer address from the stack.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -667,13 +800,13 @@ Play the "player dead" audio.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6eaf"></span>6EAF</td>
 <td class="instruction">LD B,$14</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=14 (counter; 14 loops).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 14 for the number of times to play the sound and turn the carousel.</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_PlayerDead</td>
 <td class="address-2"><span id="6eb1"></span>6EB1</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the counter and the screen buffer address on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -684,25 +817,35 @@ Play the "player dead" audio.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6eb3"></span>6EB3</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Use the counter to pick the border colour.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6eb4"></span>6EB4</td>
 <td class="instruction">AND %00000111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+<td class="comment-1" rowspan="1">Keep only the border colour (bits 0-2).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6eb6"></span>6EB6</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
+<td class="comment-1" rowspan="1">Start with the longest delay between speaker flips.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6eb8"></span>
+<div class="comments">
+<div class="paragraph">
+The delay gets shorter after every flip of the speaker, so the pitch rises.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">PlayAudioDead</td>
 <td class="address-2"><span id="6eb8"></span>6EB8</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">Send to the speaker.</td>
+<td class="comment-1" rowspan="1">Set the border colour and send the speaker bit to the speaker.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -714,91 +857,100 @@ Play the "player dead" audio.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ebc"></span>6EBC</td>
 <td class="instruction">LD B,D</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">Copy the delay into <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label">AudioDead_Loop</td>
 <td class="address-2"><span id="6ebd"></span>6EBD</td>
 <td class="instruction">DJNZ <a href="6E18.html#6ebd">AudioDead_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6E18.html#6ebd">AudioDead_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Keep looping back to <a href="6E18.html#6ebd">AudioDead_Loop</a> until the delay is over.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ebf"></span>6EBF</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Shorten the delay by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ec0"></span>6EC0</td>
 <td class="instruction">JR NZ,<a href="6E18.html#6eb8">PlayAudioDead</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6eb8">PlayAudioDead</a> until <span class="register">D</span> is zero.</td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6E18.html#6eb8">PlayAudioDead</a> until there's no delay left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ec2"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the carousel, by rotating its middle two columns left by 04 pixels.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ec2"></span>6EC2</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08 (counter; height of the carousel).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 08 for the height of the carousel.</td>
 </tr>
 <tr>
 <td class="asm-label">Carousel_Loop</td>
 <td class="address-2"><span id="6ec4"></span>6EC4</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Start with no pixels to move in from the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ec5"></span>6EC5</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
+<td class="comment-1" rowspan="1">Shift the right-hand byte left by 04 pixels.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ec7"></span>6EC7</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the left-hand byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ec8"></span>6EC8</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
+<td class="comment-1" rowspan="1">Shift the left-hand byte left by 04 pixels, moving in those which came out of the right-hand byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6eca"></span>6ECA</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move back to the right-hand byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ecb"></span>6ECB</td>
 <td class="instruction">OR (HL)</td>
-<td class="comment-1" rowspan="1">Set the bits from *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Wrap the pixels which came out of the left-hand byte around to the right-hand byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ecc"></span>6ECC</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ecd"></span>6ECD</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ece"></span>6ECE</td>
 <td class="instruction">DJNZ <a href="6E18.html#6ec4">Carousel_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6E18.html#6ec4">Carousel_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="6E18.html#6ec4">Carousel_Loop</a> until the whole carousel has been turned.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ed0"></span>6ED0</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">HL</span> and <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the screen buffer address and the counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -809,20 +961,23 @@ Play the "player dead" audio.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ed2"></span>6ED2</td>
 <td class="instruction">DJNZ <a href="6E18.html#6eb1">Handler_PlayerDead</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6E18.html#6eb1">Handler_PlayerDead</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="6E18.html#6eb1">Handler_PlayerDead</a> until the sound is over.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="6ed4"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="7161.html">Check_DemoMode</a> and <a href="76D7.html">Handler_GhostRider</a>.
+This entry point is used by the routines at <a href="7161.html">Check_DemoMode</a> and <a href="76D7.html">Handler_Objects</a>.
+</div>
+<div class="paragraph">
+Put the player back at the last safe place, but facing the opposite direction to the one they arrived in.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_8</td>
+<td class="asm-label">RestartPlayer</td>
 <td class="address-2"><span id="6ed4"></span>6ED4</td>
 <td class="instruction">CALL <a href="68AD.html">RemoveSprites</a></td>
 <td class="comment-1" rowspan="1">Call <a href="68AD.html">RemoveSprites</a>.</td>
@@ -831,145 +986,192 @@ This entry point is used by the routines at <a href="7161.html">Check_DemoMode</
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ed7"></span>6ED7</td>
 <td class="instruction">LD A,($7838)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7838.html">7838</a>.</td>
+<td class="comment-1" rowspan="2">Test the direction bit of *<a href="7838.html">RestartSpeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6eda"></span>6EDA</td>
 <td class="instruction">BIT 7,A</td>
-<td class="comment-1" rowspan="1">Test bit 7 of <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6edc"></span>
+<div class="comments">
+<div class="paragraph">
+Start with the values for facing right. None of these affect the flags.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6edc"></span>6EDC</td>
 <td class="instruction">LD HL,$BB00</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="BB00.html">BB00</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first terrain section in <a href="BB00.html">Table_TerrainSections</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6edf"></span>6EDF</td>
 <td class="instruction">LD A,$80</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=80.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to the slowest speed for moving right (80).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ee1"></span>6EE1</td>
-<td class="instruction">JR Z,<a href="6E18.html#6ee6">Handler_GameOver_9</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6ee6">Handler_GameOver_9</a> if {} is zero.</td>
+<td class="instruction">JR Z,<a href="6E18.html#6ee6">RestartPlayer_SetTerrain</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6ee6">RestartPlayer_SetTerrain</a> if the player arrived moving left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ee3"></span>
+<div class="comments">
+<div class="paragraph">
+The player arrived moving right, so face left instead.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ee3"></span>6EE3</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Change the speed to the slowest for moving left (7F).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ee4"></span>6EE4</td>
 <td class="instruction">LD L,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=04.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the second terrain section.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_9</td>
+<td class="routine-comment" colspan="5">
+<span id="6ee6"></span>
+<div class="comments">
+<div class="paragraph">
+The zero flag is still set if the player is going to face right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RestartPlayer_SetTerrain</td>
 <td class="address-2"><span id="6ee6"></span>6EE6</td>
 <td class="instruction">LD ($7831),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="7831.html">7831</a>.</td>
+<td class="comment-1" rowspan="1">Write the terrain section to *<a href="7831.html">TerrainSectionPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ee9"></span>6EE9</td>
 <td class="instruction">LD HL,$7830</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7830.html">7830</a>.</td>
+<td class="comment-1" rowspan="2">Write 03 to *<a href="7830.html">TerrainSectionPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6eec"></span>6EEC</td>
 <td class="instruction">LD (HL),$03</td>
-<td class="comment-1" rowspan="1">Write 03 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6eee"></span>6EEE</td>
-<td class="instruction">JR Z,<a href="6E18.html#6ef1">Handler_GameOver_10</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6ef1">Handler_GameOver_10</a> if {} is zero.</td>
+<td class="instruction">JR Z,<a href="6E18.html#6ef1">RestartPlayer_SetSpeed</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6ef1">RestartPlayer_SetSpeed</a> if the player is facing right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ef0"></span>6EF0</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Change the position to 04 for a player facing left.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_10</td>
+<td class="routine-comment" colspan="5">
+<span id="6ef1"></span>
+<div class="comments">
+<div class="paragraph">
+Set <a href="7821.html">LastSpeed</a>, <a href="7822.html">Speed</a> and <a href="7823.html">TargetSpeed</a> to the new speed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RestartPlayer_SetSpeed</td>
 <td class="address-2"><span id="6ef1"></span>6EF1</td>
 <td class="instruction">LD L,$21</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=21.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7821.html">LastSpeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ef3"></span>6EF3</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=03.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 03 speeds to write.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_11</td>
+<td class="asm-label">RestartPlayer_SpeedLoop</td>
 <td class="address-2"><span id="6ef5"></span>6EF5</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write the new speed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ef6"></span>6EF6</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next speed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ef7"></span>6EF7</td>
-<td class="instruction">DJNZ <a href="6E18.html#6ef5">Handler_GameOver_11</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6E18.html#6ef5">Handler_GameOver_11</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="6E18.html#6ef5">RestartPlayer_SpeedLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="6E18.html#6ef5">RestartPlayer_SpeedLoop</a> until all the speeds have been written.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6ef9"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the 08 states from <a href="7824.html">DrawSpritesFlag</a> to <a href="782B.html">AlternateFrameFlag</a>, which includes the crash in <a href="782A.html">Action</a>.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ef9"></span>6EF9</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 08 states to clear.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_12</td>
+<td class="asm-label">RestartPlayer_ClearLoop</td>
 <td class="address-2"><span id="6efb"></span>6EFB</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear the state.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6efd"></span>6EFD</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next state.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6efe"></span>6EFE</td>
-<td class="instruction">DJNZ <a href="6E18.html#6efb">Handler_GameOver_12</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6E18.html#6efb">Handler_GameOver_12</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="6E18.html#6efb">RestartPlayer_ClearLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="6E18.html#6efb">RestartPlayer_ClearLoop</a> until all the states have been cleared.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f00"></span>6F00</td>
 <td class="instruction">LD L,$1A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=1A.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="781A.html">MovementDelay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f02"></span>6F02</td>
 <td class="instruction">LD (HL),$01</td>
-<td class="comment-1" rowspan="1">Write 01 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f04"></span>6F04</td>
 <td class="instruction">LD HL,$0000</td>
-<td class="comment-1" rowspan="2">Write 0000 to *<a href="7814.html">7814</a>.</td>
+<td class="comment-1" rowspan="2">Write 0000 to both *<a href="7814.html">ScrollCount</a> and *<a href="7815.html">ScrollDirectionTotal</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -980,7 +1182,7 @@ This entry point is used by the routines at <a href="7161.html">Check_DemoMode</
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f0a"></span>6F0A</td>
 <td class="instruction">LD HL,($7836)</td>
-<td class="comment-1" rowspan="2">Write *<a href="7836.html">7836</a> to *<a href="782E.html">LevelProgressPointer</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="7836.html">RestartPosition</a> to *<a href="782E.html">LevelProgressPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -988,123 +1190,147 @@ This entry point is used by the routines at <a href="7161.html">Check_DemoMode</
 <td class="instruction">LD ($782E),HL</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6f10"></span>
+<div class="comments">
+<div class="paragraph">
+Work out how many columns there are from the left-hand side of the playarea to the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f10"></span>6F10</td>
 <td class="instruction">BIT 7,A</td>
-<td class="comment-1" rowspan="1">Test bit 7 of <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Test the direction bit of the new speed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f12"></span>6F12</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=03.</td>
+<td class="comment-1" rowspan="1">Set the distance in <span class="register">B</span> to 03 columns, for a player facing right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f14"></span>6F14</td>
-<td class="instruction">JR NZ,<a href="6E18.html#6f17">Handler_GameOver_13</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6f17">Handler_GameOver_13</a> if {} is not zero.</td>
+<td class="instruction">JR NZ,<a href="6E18.html#6f17">RestartPlayer_SetRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6f17">RestartPlayer_SetRow</a> if the player is facing right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f16"></span>6F16</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="1">Use 04 columns for a player facing left.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_13</td>
+<td class="routine-comment" colspan="5">
+<span id="6f17"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the player's row on the screen. Each section of the level is 05 rows tall.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RestartPlayer_SetRow</td>
 <td class="address-2"><span id="6f17"></span>6F17</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="2">Fetch the high byte of the level position, less 99.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f18"></span>6F18</td>
 <td class="instruction">SUB $99</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=99.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_14</td>
+<td class="asm-label">RestartPlayer_RowLoop</td>
 <td class="address-2"><span id="6f1a"></span>6F1A</td>
 <td class="instruction">SUB $05</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=05.</td>
+<td class="comment-1" rowspan="2">Keep looping back to <a href="6E18.html#6f1a">RestartPlayer_RowLoop</a> to subtract 05 rows, until this goes below 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f1c"></span>6F1C</td>
-<td class="instruction">JR NC,<a href="6E18.html#6f1a">Handler_GameOver_14</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6f1a">Handler_GameOver_14</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="6E18.html#6f1a">RestartPlayer_RowLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f1e"></span>6F1E</td>
 <td class="instruction">ADD A,$05</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=05.</td>
+<td class="comment-1" rowspan="1">Add 05 back on, to leave the row within the section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f20"></span>6F20</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="3">Each level row is 04 character rows tall, so multiply by 04 and subtract one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f21"></span>6F21</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f22"></span>6F22</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f23"></span>6F23</td>
 <td class="instruction">LD ($7833),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="7833.html">PlayerPosition_Y</a>.</td>
+<td class="comment-1" rowspan="1">Write the player's row to *<a href="7833.html">PlayerPosition_Y</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6f26"></span>
+<div class="comments">
+<div class="paragraph">
+Find the top row of the section which the player is in.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f26"></span>6F26</td>
 <td class="instruction">LD A,$9E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=9E.</td>
+<td class="comment-1" rowspan="1">Start from the first section, <a href="9E00.html">LevelBuffer</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_15</td>
+<td class="asm-label">RestartPlayer_PageLoop</td>
 <td class="address-2"><span id="6f28"></span>6F28</td>
 <td class="instruction">ADD A,$05</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=05.</td>
+<td class="comment-1" rowspan="3">Keep looping back to <a href="6E18.html#6f28">RestartPlayer_PageLoop</a> to move down 05 rows, until this isn't above the player.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f2a"></span>6F2A</td>
 <td class="instruction">CP H</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6E18.html#6f28">Handler_GameOver_15</a> if <span class="register">A</span> is lower than <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f2b"></span>6F2B</td>
-<td class="instruction">JR C,<a href="6E18.html#6f28">Handler_GameOver_15</a></td>
+<td class="instruction">JR C,<a href="6E18.html#6f28">RestartPlayer_PageLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f2d"></span>6F2D</td>
 <td class="instruction">SUB $05</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=05.</td>
+<td class="comment-1" rowspan="2">Move back up to the top row of the section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f2f"></span>6F2F</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f30"></span>6F30</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3"><span class="register">L</span>-=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="3">Move left from the player to the left-hand side of the playarea.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1119,14 +1345,14 @@ This entry point is used by the routines at <a href="7161.html">Check_DemoMode</
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f33"></span>6F33</td>
-<td class="instruction">JR NC,<a href="6E18.html#6f39">Handler_GameOver_16</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6f39">Handler_GameOver_16</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="6E18.html#6f39">RestartPlayer_DrawPlayarea</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6E18.html#6f39">RestartPlayer_DrawPlayarea</a> if this is still in the same section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f35"></span>6F35</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3"><span class="register">H</span>-=05.</td>
+<td class="comment-1" rowspan="3">Move back to the previous section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1139,16 +1365,26 @@ This entry point is used by the routines at <a href="7161.html">Check_DemoMode</
 <td class="instruction">LD H,A</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_GameOver_16</td>
+<td class="routine-comment" colspan="5">
+<span id="6f39"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the level at this position, then carry on with the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RestartPlayer_DrawPlayarea</td>
 <td class="address-2"><span id="6f39"></span>6F39</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Start with a scroll phase of 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f3a"></span>6F3A</td>
-<td class="instruction">CALL <a href="6800.html">$6800</a></td>
-<td class="comment-1" rowspan="1">Call <a href="6800.html">6800</a>.</td>
+<td class="instruction">CALL <a href="6800.html">RedrawPlayarea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6800.html">RedrawPlayarea</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1159,8 +1395,8 @@ This entry point is used by the routines at <a href="7161.html">Check_DemoMode</
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f40"></span>6F40</td>
-<td class="instruction">CALL <a href="6CAA.html#6d17">GameInitialisation_5</a></td>
-<td class="comment-1" rowspan="1">Call <a href="6CAA.html#6d17">GameInitialisation_5</a>.</td>
+<td class="instruction">CALL <a href="6CAA.html#6d17">GameInitialisation_StartGame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6CAA.html#6d17">GameInitialisation_StartGame</a>. This never returns, as it jumps to the game loop on the next frame.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -1175,8 +1411,8 @@ Next: <a href="6F43.html">6F43</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/28184.html">Switch to decimal</a>.</div>

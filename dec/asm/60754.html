@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -103,6 +103,19 @@ Next: <a href="60937.html">60937</a>
 <div class="paragraph">
 Used by the routine at <a href="59406.html">InitialiseGame</a>.
 </div>
+<div class="paragraph">
+Shows the four pages of instructions one at a time, and waits for a key to be pressed after each one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60754"></span>
+<div class="comments">
+<div class="paragraph">
+Print the "HOW TO PLAY WHEELIE" banner on the top row.
+</div>
 </div>
 </td>
 </tr>
@@ -116,7 +129,7 @@ Used by the routine at <a href="59406.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60755"></span>60755</td>
 <td class="instruction">LD DE,16384</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=<a href="16384.html">16384</a> (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 16384 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -125,26 +138,16 @@ Used by the routine at <a href="59406.html">InitialiseGame</a>.
 <td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="60759"></span>
-<div class="comments">
-<div class="paragraph">
-Prints the "HOW TO PLAY WHEELIE" banner.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60759"></span>60759</td>
 <td class="instruction">LD HL,61044</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="61044.html">Messaging_HowToPlay</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="61044.html">Messaging_HowToPlay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60762"></span>60762</td>
 <td class="instruction">LD B,32</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=32 (length of banner).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 32 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -157,7 +160,7 @@ Prints the "HOW TO PLAY WHEELIE" banner.
 <span id="60767"></span>
 <div class="comments">
 <div class="paragraph">
-Prints the "PRESS ANY KEY FOR NEXT PAGE" footer messaging.
+Print the "PRESS ANY KEY FOR NEXT PAGE" footer messaging. It stays there for all of the pages.
 </div>
 </div>
 </td>
@@ -166,18 +169,13 @@ Prints the "PRESS ANY KEY FOR NEXT PAGE" footer messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60767"></span>60767</td>
 <td class="instruction">LD A,159</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=159 (INK:
-WHITE,
-PAPER:
-MAGENTA
-
-FLASH: ON).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to INK: WHITE, PAPER: MAGENTA (FLASH: ON).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60769"></span>60769</td>
 <td class="instruction">LD HL,61076</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="61076.html">Messaging_PressAnyKey</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="61076.html">Messaging_PressAnyKey</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -200,7 +198,7 @@ Display the instructions for page one.
 </table>
 </div>
 <div class="paragraph">
-Set the attributes.
+Set the attributes. This page has four bands of colour, which start from the third row of the screen.
 </div>
 </div>
 </td>
@@ -209,123 +207,103 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60775"></span>60775</td>
 <td class="instruction">LD HL,22592</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22592 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22592 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60778"></span>60778</td>
 <td class="instruction">LD B,160</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=160 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 160 attributes (five rows).</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_Page1_CyanLoop</td>
+<td class="asm-label">Instructions_FirstPage_CyanLoop</td>
 <td class="address-2"><span id="60780"></span>60780</td>
 <td class="instruction">LD (HL),40</td>
-<td class="comment-1" rowspan="1">Write 40 (INK:
-BLACK,
-PAPER:
-CYAN
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLACK, PAPER: CYAN to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60782"></span>60782</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60783"></span>60783</td>
-<td class="instruction">DJNZ <a href="60754.html#60780">Instructions_Page1_CyanLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60754.html#60780">Instructions_Page1_CyanLoop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="60754.html#60780">Instructions_FirstPage_CyanLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the attribute counter by one and loop back to <a href="60754.html#60780">Instructions_FirstPage_CyanLoop</a> until these rows are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60785"></span>60785</td>
 <td class="instruction">LD B,192</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=192 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 192 attributes (six rows).</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_Page1_YellowLoop</td>
+<td class="asm-label">Instructions_FirstPage_YellowLoop</td>
 <td class="address-2"><span id="60787"></span>60787</td>
 <td class="instruction">LD (HL),48</td>
-<td class="comment-1" rowspan="1">Write 48 (INK:
-BLACK,
-PAPER:
-YELLOW
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLACK, PAPER: YELLOW to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60789"></span>60789</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60790"></span>60790</td>
-<td class="instruction">DJNZ <a href="60754.html#60787">Instructions_Page1_YellowLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60754.html#60787">Instructions_Page1_YellowLoop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="60754.html#60787">Instructions_FirstPage_YellowLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the attribute counter by one and loop back to <a href="60754.html#60787">Instructions_FirstPage_YellowLoop</a> until these rows are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60792"></span>60792</td>
 <td class="instruction">LD B,224</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=224 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 224 attributes (seven rows).</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_Page1_GreenLoop</td>
+<td class="asm-label">Instructions_FirstPage_GreenLoop</td>
 <td class="address-2"><span id="60794"></span>60794</td>
 <td class="instruction">LD (HL),32</td>
-<td class="comment-1" rowspan="1">Write 32 (INK:
-BLACK,
-PAPER:
-GREEN
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLACK, PAPER: GREEN to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60796"></span>60796</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60797"></span>60797</td>
-<td class="instruction">DJNZ <a href="60754.html#60794">Instructions_Page1_GreenLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60754.html#60794">Instructions_Page1_GreenLoop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="60754.html#60794">Instructions_FirstPage_GreenLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the attribute counter by one and loop back to <a href="60754.html#60794">Instructions_FirstPage_GreenLoop</a> until these rows are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60799"></span>60799</td>
 <td class="instruction">LD B,96</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=96 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 96 attributes (three rows).</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_Page1_Cyan2Loop</td>
+<td class="asm-label">Instructions_FirstPage_SecondCyanLoop</td>
 <td class="address-2"><span id="60801"></span>60801</td>
 <td class="instruction">LD (HL),40</td>
-<td class="comment-1" rowspan="1">Write 40 (INK:
-BLACK,
-PAPER:
-CYAN
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLACK, PAPER: CYAN to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60803"></span>60803</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60804"></span>60804</td>
-<td class="instruction">DJNZ <a href="60754.html#60801">Instructions_Page1_Cyan2Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60754.html#60801">Instructions_Page1_Cyan2Loop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="60754.html#60801">Instructions_FirstPage_SecondCyanLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the attribute counter by one and loop back to <a href="60754.html#60801">Instructions_FirstPage_SecondCyanLoop</a> until these rows are done.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -341,7 +319,7 @@ Now display the text for page one on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60806"></span>60806</td>
 <td class="instruction">LD HL,61440</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="61440.html">Messaging_InstructionsPage1</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="61440.html">Messaging_Instructions_FirstPage</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -350,10 +328,20 @@ Now display the text for page one on the screen.
 <td class="comment-1" rowspan="1">Call <a href="60558.html">PrintInstructions</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="60812"></span>
+<div class="comments">
+<div class="paragraph">
+The text pointer has reached the start of the next page, so keep hold of it while waiting for a key.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60812"></span>60812</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Store the current position in the instructions for the next page later.</td>
+<td class="comment-1" rowspan="1">Stash the text pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -362,7 +350,7 @@ Now display the text for page one on the screen.
 <td class="comment-1" rowspan="1">Debounce using <a href="60390.html">PauseLong</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_InputLoop_Page1</td>
+<td class="asm-label">Instructions_InputLoop_FirstPage</td>
 <td class="address-2"><span id="60816"></span>60816</td>
 <td class="instruction">CALL <a href="26664.html">KeyboardInput</a></td>
 <td class="comment-1" rowspan="1">Call <a href="26664.html">KeyboardInput</a>.</td>
@@ -371,12 +359,12 @@ Now display the text for page one on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60819"></span>60819</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60754.html#60816">Instructions_InputLoop_Page1</a> until any key is pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60754.html#60816">Instructions_InputLoop_FirstPage</a> until any key is pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60820"></span>60820</td>
-<td class="instruction">JR Z,<a href="60754.html#60816">Instructions_InputLoop_Page1</a></td>
+<td class="instruction">JR Z,<a href="60754.html#60816">Instructions_InputLoop_FirstPage</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -393,7 +381,7 @@ Display the instructions for page two.
 </table>
 </div>
 <div class="paragraph">
-Set the attributes.
+Set the attributes. This page is all one colour.
 </div>
 </div>
 </td>
@@ -402,41 +390,30 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60822"></span>60822</td>
 <td class="instruction">LD HL,22592</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22592 (attribute buffer location).</td>
+<td class="comment-1" rowspan="2">Write INK: WHITE, PAPER: BLUE to 22592 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60825"></span>60825</td>
 <td class="instruction">LD (HL),15</td>
-<td class="comment-1" rowspan="1">Write 15 (INK:
-WHITE,
-PAPER:
-BLUE
-
-) to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60827"></span>60827</td>
 <td class="instruction">LD DE,22593</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=22593 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the next attribute, 22593 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60830"></span>60830</td>
 <td class="instruction">LD BC,671</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=671.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">BC</span> for the other 671 attributes, which is everything above the footer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60833"></span>60833</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy INK:
-WHITE,
-PAPER:
-BLUE
-
- to the screen buffer 671 times.</td>
+<td class="comment-1" rowspan="1">Copy INK: WHITE, PAPER: BLUE to the rest of the page.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -452,7 +429,7 @@ Now display the text for page two on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60835"></span>60835</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore the position of the instructions pointer from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the text pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -464,7 +441,7 @@ Now display the text for page two on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60839"></span>60839</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Store the current position in the instructions for the next page later.</td>
+<td class="comment-1" rowspan="1">Stash the text pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -473,7 +450,7 @@ Now display the text for page two on the screen.
 <td class="comment-1" rowspan="1">Debounce using <a href="60390.html">PauseLong</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_InputLoop_Page2</td>
+<td class="asm-label">Instructions_InputLoop_SecondPage</td>
 <td class="address-2"><span id="60843"></span>60843</td>
 <td class="instruction">CALL <a href="26664.html">KeyboardInput</a></td>
 <td class="comment-1" rowspan="1">Call <a href="26664.html">KeyboardInput</a>.</td>
@@ -482,12 +459,12 @@ Now display the text for page two on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60846"></span>60846</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60754.html#60843">Instructions_InputLoop_Page2</a> until any key is pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60754.html#60843">Instructions_InputLoop_SecondPage</a> until any key is pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60847"></span>60847</td>
-<td class="instruction">JR Z,<a href="60754.html#60843">Instructions_InputLoop_Page2</a></td>
+<td class="instruction">JR Z,<a href="60754.html#60843">Instructions_InputLoop_SecondPage</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -504,7 +481,7 @@ Display the instructions for page three.
 </table>
 </div>
 <div class="paragraph">
-Set the attributes.
+Set the attributes. The top of this page keeps the colour of page two, with three bands of colour below it.
 </div>
 </div>
 </td>
@@ -513,101 +490,86 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60849"></span>60849</td>
 <td class="instruction">LD HL,22880</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22880 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22880 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60852"></span>60852</td>
 <td class="instruction">LD B,128</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=128 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 128 attributes (four rows).</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_Page3_CyanLoop</td>
+<td class="asm-label">Instructions_ThirdPage_CyanLoop</td>
 <td class="address-2"><span id="60854"></span>60854</td>
 <td class="instruction">LD (HL),40</td>
-<td class="comment-1" rowspan="1">Write 40 (INK:
-BLACK,
-PAPER:
-CYAN
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLACK, PAPER: CYAN to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60856"></span>60856</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60857"></span>60857</td>
-<td class="instruction">DJNZ <a href="60754.html#60854">Instructions_Page3_CyanLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60754.html#60854">Instructions_Page3_CyanLoop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="60754.html#60854">Instructions_ThirdPage_CyanLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the attribute counter by one and loop back to <a href="60754.html#60854">Instructions_ThirdPage_CyanLoop</a> until these rows are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60859"></span>60859</td>
 <td class="instruction">LD B,160</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=160 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 160 attributes (five rows).</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_Page3_GreenLoop</td>
+<td class="asm-label">Instructions_ThirdPage_GreenLoop</td>
 <td class="address-2"><span id="60861"></span>60861</td>
 <td class="instruction">LD (HL),32</td>
-<td class="comment-1" rowspan="1">Write 32 (INK:
-BLACK,
-PAPER:
-GREEN
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLACK, PAPER: GREEN to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60863"></span>60863</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60864"></span>60864</td>
-<td class="instruction">DJNZ <a href="60754.html#60861">Instructions_Page3_GreenLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60754.html#60861">Instructions_Page3_GreenLoop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="60754.html#60861">Instructions_ThirdPage_GreenLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the attribute counter by one and loop back to <a href="60754.html#60861">Instructions_ThirdPage_GreenLoop</a> until these rows are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60866"></span>60866</td>
 <td class="instruction">LD B,96</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=96 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 96 attributes (three rows).</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_Page3_YellowLoop</td>
+<td class="asm-label">Instructions_ThirdPage_YellowLoop</td>
 <td class="address-2"><span id="60868"></span>60868</td>
 <td class="instruction">LD (HL),48</td>
-<td class="comment-1" rowspan="1">Write 48 (INK:
-BLACK,
-PAPER:
-YELLOW
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLACK, PAPER: YELLOW to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60870"></span>60870</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60871"></span>60871</td>
-<td class="instruction">DJNZ <a href="60754.html#60868">Instructions_Page3_YellowLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60754.html#60868">Instructions_Page3_YellowLoop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="60754.html#60868">Instructions_ThirdPage_YellowLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the attribute counter by one and loop back to <a href="60754.html#60868">Instructions_ThirdPage_YellowLoop</a> until these rows are done.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="60873"></span>
 <div class="comments">
 <div class="paragraph">
-Colour the "keys" guide.
+Colour the "keys" guide. The four rows of keys have an empty row between each of them.
 </div>
 </div>
 </td>
@@ -616,73 +578,67 @@ Colour the "keys" guide.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60873"></span>60873</td>
 <td class="instruction">LD HL,22624</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22624 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22624 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60876"></span>60876</td>
 <td class="instruction">LD DE,55</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0055.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to 0055, which is added at the end of each row of keys. This is the 23 columns left on the row, and then the empty row (32).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60879"></span>60879</td>
 <td class="instruction">LD C,4</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=4 (counter; rows of "keys").</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for 4 rows of keys.</td>
 </tr>
 <tr>
 <td class="asm-label">HighlightKeys_RowLoop</td>
 <td class="address-2"><span id="60881"></span>60881</td>
 <td class="instruction">LD B,9</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=9 (counter; nine columns to colour).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 9 columns.</td>
 </tr>
 <tr>
 <td class="asm-label">HighlightKeys_LineLoop</td>
 <td class="address-2"><span id="60883"></span>60883</td>
 <td class="instruction">LD (HL),27</td>
-<td class="comment-1" rowspan="1">Write 27 (INK:
-MAGENTA,
-PAPER:
-MAGENTA
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: MAGENTA, PAPER: MAGENTA to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60885"></span>60885</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60886"></span>60886</td>
 <td class="instruction">DJNZ <a href="60754.html#60883">HighlightKeys_LineLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60754.html#60883">HighlightKeys_LineLoop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="60754.html#60883">HighlightKeys_LineLoop</a> until this row of keys is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60888"></span>60888</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1">Add <span class="register">DE</span> to <span class="register">HL</span> to move us down one whole row (32) and back to the beginning of where we need to colour in (32-9=23 ~ 32+23=55).</td>
+<td class="comment-1" rowspan="1">Move down to the next row of keys.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60889"></span>60889</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="60754.html#60881">HighlightKeys_RowLoop</a> until all of the rows are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60890"></span>60890</td>
 <td class="instruction">JR NZ,<a href="60754.html#60881">HighlightKeys_RowLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="60754.html#60881">HighlightKeys_RowLoop</a> until <span class="register">C</span> is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="60892"></span>
 <div class="comments">
 <div class="paragraph">
-Fill in the gap on the bottom row.
+Leave a gap in the bottom row of keys.
 </div>
 </div>
 </td>
@@ -691,18 +647,13 @@ Fill in the gap on the bottom row.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60892"></span>60892</td>
 <td class="instruction">LD L,36</td>
-<td class="comment-1" rowspan="1">Move the screen buffer pointer.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22820 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60894"></span>60894</td>
 <td class="instruction">LD (HL),9</td>
-<td class="comment-1" rowspan="1">Write 9 (INK:
-BLUE,
-PAPER:
-BLUE
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLUE, PAPER: BLUE to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -718,7 +669,7 @@ Now display the text for page three on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60896"></span>60896</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore the position of the instructions pointer from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the text pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -730,7 +681,7 @@ Now display the text for page three on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60900"></span>60900</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Store the current position in the instructions for the next page later.</td>
+<td class="comment-1" rowspan="1">Stash the text pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -739,7 +690,7 @@ Now display the text for page three on the screen.
 <td class="comment-1" rowspan="1">Debounce using <a href="60390.html">PauseLong</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_InputLoop_Page3</td>
+<td class="asm-label">Instructions_InputLoop_ThirdPage</td>
 <td class="address-2"><span id="60904"></span>60904</td>
 <td class="instruction">CALL <a href="26664.html">KeyboardInput</a></td>
 <td class="comment-1" rowspan="1">Call <a href="26664.html">KeyboardInput</a>.</td>
@@ -748,12 +699,12 @@ Now display the text for page three on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60907"></span>60907</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60754.html#60904">Instructions_InputLoop_Page3</a> until any key is pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60754.html#60904">Instructions_InputLoop_ThirdPage</a> until any key is pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60908"></span>60908</td>
-<td class="instruction">JR Z,<a href="60754.html#60904">Instructions_InputLoop_Page3</a></td>
+<td class="instruction">JR Z,<a href="60754.html#60904">Instructions_InputLoop_ThirdPage</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -770,7 +721,7 @@ Display the instructions for page four.
 </table>
 </div>
 <div class="paragraph">
-Set the attributes.
+Set the attributes. This page is all one colour.
 </div>
 </div>
 </td>
@@ -779,48 +730,37 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60910"></span>60910</td>
 <td class="instruction">LD HL,22592</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22592 (attribute buffer location).</td>
+<td class="comment-1" rowspan="2">Write INK: BLACK, PAPER: YELLOW to 22592 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60913"></span>60913</td>
 <td class="instruction">LD (HL),48</td>
-<td class="comment-1" rowspan="1">Write 48 (INK:
-BLACK,
-PAPER:
-YELLOW
-
-) to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60915"></span>60915</td>
 <td class="instruction">LD DE,22593</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=22593 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the next attribute, 22593 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60918"></span>60918</td>
 <td class="instruction">LD BC,671</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=671.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">BC</span> for the other 671 attributes, which is everything above the footer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60921"></span>60921</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy INK:
-BLACK,
-PAPER:
-YELLOW
-
- to the screen buffer 671 times.</td>
+<td class="comment-1" rowspan="1">Copy INK: BLACK, PAPER: YELLOW to the rest of the page.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="60923"></span>
 <div class="comments">
 <div class="paragraph">
-Now display the text for page four on the screen.
+Now display the text for page four on the screen. This is the last page, so the text pointer isn't needed after this.
 </div>
 </div>
 </td>
@@ -829,7 +769,7 @@ Now display the text for page four on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60923"></span>60923</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore the position of the instructions pointer from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the text pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -844,7 +784,7 @@ Now display the text for page four on the screen.
 <td class="comment-1" rowspan="1">Debounce using <a href="60390.html">PauseLong</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Instructions_InputLoop_Page4</td>
+<td class="asm-label">Instructions_InputLoop_FourthPage</td>
 <td class="address-2"><span id="60930"></span>60930</td>
 <td class="instruction">CALL <a href="26664.html">KeyboardInput</a></td>
 <td class="comment-1" rowspan="1">Call <a href="26664.html">KeyboardInput</a>.</td>
@@ -853,12 +793,12 @@ Now display the text for page four on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60933"></span>60933</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60754.html#60930">Instructions_InputLoop_Page4</a> until any key is pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60754.html#60930">Instructions_InputLoop_FourthPage</a> until any key is pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60934"></span>60934</td>
-<td class="instruction">JR Z,<a href="60754.html#60930">Instructions_InputLoop_Page4</a></td>
+<td class="instruction">JR Z,<a href="60754.html#60930">Instructions_InputLoop_FourthPage</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -879,8 +819,8 @@ Next: <a href="60937.html">60937</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/ED52.html">Switch to hexadecimal</a>.</div>

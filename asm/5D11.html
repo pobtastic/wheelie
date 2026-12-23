@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -87,7 +87,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="5B00.html">5B00</a>
+Prev: <a href="4000.html">4000</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#5d11">Map</a></td>
 <td class="next">
@@ -100,6 +100,9 @@ Next: <a href="5D27.html">5D27</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Moves the game from where it was loaded to where it runs, and then starts it.
+</div>
 </div>
 </td>
 </tr>
@@ -107,7 +110,7 @@ Next: <a href="5D27.html">5D27</a>
 <td class="asm-label">GameEntryPoint</td>
 <td class="address-2"><span id="5d11"></span>5D11</td>
 <td class="instruction">LD HL,$FFFF</td>
-<td class="comment-1" rowspan="2"><span class="register">SP</span>=FFFF.</td>
+<td class="comment-1" rowspan="2">Set <span class="register">SP</span> to FFFF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -115,34 +118,44 @@ Next: <a href="5D27.html">5D27</a>
 <td class="instruction">LD SP,HL</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="5d15"></span>
+<div class="comments">
+<div class="paragraph">
+The game was loaded along with the BASIC program, so find the end of it from the start of the program. It's copied backwards from the end, as it's moving up in memory and the two places overlap.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5d15"></span>5D15</td>
 <td class="instruction">LD HL,($5C53)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C53.html">PROG</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the start of the BASIC program from *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C53.html">PROG</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5d18"></span>5D18</td>
 <td class="instruction">LD BC,$9B94</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=9B94.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to the distance to the last byte of the game, 9B94.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5d1b"></span>5D1B</td>
 <td class="instruction">LD DE,$FE00</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=FE00.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the last byte of where the game runs, <a href="FE00.html">Data_Stack</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5d1e"></span>5D1E</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last byte of the game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5d1f"></span>5D1F</td>
 <td class="instruction">LD BC,$9A01</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=9A01.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">BC</span> of 9A01 bytes, which is everything from <a href="6400.html">GetRandomNumber</a> to <a href="FE00.html">Data_Stack</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,7 +173,7 @@ Next: <a href="5D27.html">5D27</a>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="5B00.html">5B00</a>
+Prev: <a href="4000.html">4000</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#5d11">Map</a></td>
 <td class="next">
@@ -169,8 +182,8 @@ Next: <a href="5D27.html">5D27</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/23825.html">Switch to decimal</a>.</div>

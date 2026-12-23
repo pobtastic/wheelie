@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,6 +101,9 @@ Next: <a href="672D.html">672D</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
+Used by the routines at <a href="672E.html">ScrollAttributes_Left</a> and <a href="678C.html">ScrollAttributes_Right</a>.
+</div>
+<div class="paragraph">
 Fills the edge column which has been newly placed on the screen.
 </div>
 </div>
@@ -110,13 +113,23 @@ Fills the edge column which has been newly placed on the screen.
 <td class="asm-label">FillNewAttributeColumn</td>
 <td class="address-2"><span id="6700"></span>6700</td>
 <td class="instruction">LD DE,$7802</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="7800.html#7802">7802</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the new column of terrain data, <a href="7800.html#7802">ScrollData_VisibleRows</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6703"></span>6703</td>
 <td class="instruction">LD B,$10</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> to process 10 rows.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6705"></span>
+<div class="comments">
+<div class="paragraph">
+The terrain pattern decides the colour.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">FillNewAttributeColumn_Loop</td>
@@ -140,7 +153,7 @@ Fills the edge column which has been newly placed on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6709"></span>6709</td>
 <td class="instruction">CP $0F</td>
-<td class="comment-1" rowspan="4">Jump to <a href="6700.html#6722">SetNewAttributeColumn_Colour</a> if the terrain byte is lower than 0F or higher than 90.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6700.html#6722">SetNewAttributeColumn_Colour</a> if the terrain byte is lower than 0F, or is 90 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -184,7 +197,7 @@ Fills the edge column which has been newly placed on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6717"></span>6717</td>
 <td class="instruction">CP $51</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6700.html#6722">SetNewAttributeColumn_Colour</a> if #the terrain byte is lower than 51.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6700.html#6722">SetNewAttributeColumn_Colour</a> if the terrain byte is lower than 51.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -213,6 +226,16 @@ Fills the edge column which has been newly placed on the screen.
 <td class="address-1"><span id="6721"></span>6721</td>
 <td class="instruction">INC C</td>
 <td class="comment-1" rowspan="1">Increment the colour byte in <span class="register">C</span> by one (to MAGENTA).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6722"></span>
+<div class="comments">
+<div class="paragraph">
+The colour has been picked, so use it.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">SetNewAttributeColumn_Colour</td>
@@ -249,7 +272,7 @@ This is quite clever, and very subtle. It's probably easier here to show example
 <td class="centre" colspan="1" rowspan="1">58FF</td>
 <td class="centre" colspan="1" rowspan="1">591F</td>
 </tr>
-</table> From a quick glance, the following code looks pretty straight-forward, just a little strange: <span class="register">L</span> = <span class="register">L</span> + 20 then <span class="register">H</span> = <span class="register">H</span> + carry - <span class="register">L</span>.
+</table> From a quick glance, the following code looks pretty straight-forward, just a little strange: <span class="register">L</span> = <span class="register">L</span> + 20, then <span class="register">H</span> = <span class="register">H</span> + carry - <span class="register">L</span>.
 </div>
 <div class="paragraph">
 The cleverness here is with the carry flag and the ZX Spectrum attribute buffer layout.
@@ -264,7 +287,7 @@ When adding 20 to <span class="register">L</span> any overflow past FF causes th
 <td class="asm-label"></td>
 <td class="address-1"><span id="6723"></span>6723</td>
 <td class="instruction">LD A,$20</td>
-<td class="comment-1" rowspan="3"><span class="register">L</span>+=20 to move down one position.</td>
+<td class="comment-1" rowspan="3">Move <span class="register">L</span> down one row, by adding 20.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -317,8 +340,8 @@ Next: <a href="672D.html">672D</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/26368.html">Switch to decimal</a>.</div>

@@ -1,0 +1,3879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wheelie: Data at 46336</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Wheelie: Data at 46336. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Data at 46336" />
+<meta property="og:description" content="Wheelie: Data at 46336. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/46336.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/asm/46336.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Wheelie: Data at 46336",
+"name": "Wheelie: Data at 46336",
+"description": "Wheelie: Data at 46336. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Wheelie",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/46336.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Wheelie"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 46336"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/46336.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../wheelie.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46314.html">46314</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46336">Map</a></td>
+<td class="next">
+Next: <a href="47686.html">47686</a>
+</td>
+</tr>
+</table>
+<div class="description">46336: Table: Terrain Routes</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="27030.html">GetTerrainSection</a> to find which section of <a href="47872.html">Table_TerrainSections</a> comes next, for each block in <a href="40448.html">LevelBuffer</a>. The first three rows are for moving right, and the next three are for moving left. Of these, the first is for arriving from the row below, the second is from the same row, and the third is from the row above. Each row holds the routes for pressing down, neither, and up, which are often all the same.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46336"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 0. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-0" src="../../images/udgs/terrain-0.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_TerrainRoutes</td>
+<td class="address-1"><span id="46336"></span>46336</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46339"></span>46339</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46342"></span>46342</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46345"></span>46345</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46348"></span>46348</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46351"></span>46351</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46354"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 1. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-1" src="../../images/udgs/terrain-1.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46354"></span>46354</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46357"></span>46357</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46360"></span>46360</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46363"></span>46363</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46366"></span>46366</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46369"></span>46369</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46372"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 2. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-2" src="../../images/udgs/terrain-2.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46372"></span>46372</td>
+<td class="instruction">DEFB 2,2,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46375"></span>46375</td>
+<td class="instruction">DEFB 2,2,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46378"></span>46378</td>
+<td class="instruction">DEFB 2,2,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46381"></span>46381</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46384"></span>46384</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46387"></span>46387</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46390"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 3. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-3" src="../../images/udgs/terrain-3.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46390"></span>46390</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46393"></span>46393</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46396"></span>46396</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46399"></span>46399</td>
+<td class="instruction">DEFB 5,5,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46402"></span>46402</td>
+<td class="instruction">DEFB 5,5,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46405"></span>46405</td>
+<td class="instruction">DEFB 5,5,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46408"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 4. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-4" src="../../images/udgs/terrain-4.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46408"></span>46408</td>
+<td class="instruction">DEFB 2,2,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46411"></span>46411</td>
+<td class="instruction">DEFB 2,2,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46414"></span>46414</td>
+<td class="instruction">DEFB 2,2,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46417"></span>46417</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46420"></span>46420</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46423"></span>46423</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46426"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 5. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-5" src="../../images/udgs/terrain-5.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46426"></span>46426</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46429"></span>46429</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46432"></span>46432</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46435"></span>46435</td>
+<td class="instruction">DEFB 5,5,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46438"></span>46438</td>
+<td class="instruction">DEFB 5,5,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46441"></span>46441</td>
+<td class="instruction">DEFB 5,5,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46444"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 6. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-6" src="../../images/udgs/terrain-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46444"></span>46444</td>
+<td class="instruction">DEFB 0,0,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: down for <a href="47872.html">0</a>; neither for <a href="47872.html">0</a>; up for <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46447"></span>46447</td>
+<td class="instruction">DEFB 0,0,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: down for <a href="47872.html">0</a>; neither for <a href="47872.html">0</a>; up for <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46450"></span>46450</td>
+<td class="instruction">DEFB 0,0,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: down for <a href="47872.html">0</a>; neither for <a href="47872.html">0</a>; up for <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46453"></span>46453</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46456"></span>46456</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46459"></span>46459</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46462"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 7. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-7" src="../../images/udgs/terrain-7.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46462"></span>46462</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46465"></span>46465</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46468"></span>46468</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46471"></span>46471</td>
+<td class="instruction">DEFB 1,1,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: down for <a href="47872.html#47876">1</a>; neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46474"></span>46474</td>
+<td class="instruction">DEFB 1,1,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: down for <a href="47872.html#47876">1</a>; neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46477"></span>46477</td>
+<td class="instruction">DEFB 1,1,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: down for <a href="47872.html#47876">1</a>; neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46480"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 8. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-8" src="../../images/udgs/terrain-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46480"></span>46480</td>
+<td class="instruction">DEFB 0,0,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: down for <a href="47872.html">0</a>; neither for <a href="47872.html">0</a>; up for <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46483"></span>46483</td>
+<td class="instruction">DEFB 0,0,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: down for <a href="47872.html">0</a>; neither for <a href="47872.html">0</a>; up for <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46486"></span>46486</td>
+<td class="instruction">DEFB 0,0,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: down for <a href="47872.html">0</a>; neither for <a href="47872.html">0</a>; up for <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46489"></span>46489</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46492"></span>46492</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46495"></span>46495</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46498"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 9. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-9" src="../../images/udgs/terrain-9.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46498"></span>46498</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46501"></span>46501</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46504"></span>46504</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46507"></span>46507</td>
+<td class="instruction">DEFB 1,1,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: down for <a href="47872.html#47876">1</a>; neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46510"></span>46510</td>
+<td class="instruction">DEFB 1,1,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: down for <a href="47872.html#47876">1</a>; neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46513"></span>46513</td>
+<td class="instruction">DEFB 1,1,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: down for <a href="47872.html#47876">1</a>; neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46516"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 10. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-10" src="../../images/udgs/terrain-10.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46516"></span>46516</td>
+<td class="instruction">DEFB 6,6,6</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47896">6</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46519"></span>46519</td>
+<td class="instruction">DEFB 6,6,6</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47896">6</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46522"></span>46522</td>
+<td class="instruction">DEFB 6,6,6</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47896">6</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46525"></span>46525</td>
+<td class="instruction">DEFB 7,7,7</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47900">7</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46528"></span>46528</td>
+<td class="instruction">DEFB 7,7,7</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47900">7</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46531"></span>46531</td>
+<td class="instruction">DEFB 7,7,7</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47900">7</a> (down a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46534"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 11. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-11" src="../../images/udgs/terrain-11.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46534"></span>46534</td>
+<td class="instruction">DEFB 8,8,8</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47904">8</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46537"></span>46537</td>
+<td class="instruction">DEFB 8,8,8</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47904">8</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46540"></span>46540</td>
+<td class="instruction">DEFB 8,8,8</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47904">8</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46543"></span>46543</td>
+<td class="instruction">DEFB 9,9,9</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47908">9</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46546"></span>46546</td>
+<td class="instruction">DEFB 9,9,9</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47908">9</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46549"></span>46549</td>
+<td class="instruction">DEFB 9,9,9</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47908">9</a> (up a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46552"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 12. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-12" src="../../images/udgs/terrain-12.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46552"></span>46552</td>
+<td class="instruction">DEFB 10,10,10</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47912">10</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46555"></span>46555</td>
+<td class="instruction">DEFB 10,10,10</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47912">10</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46558"></span>46558</td>
+<td class="instruction">DEFB 10,10,10</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47912">10</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46561"></span>46561</td>
+<td class="instruction">DEFB 11,11,11</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47916">11</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46564"></span>46564</td>
+<td class="instruction">DEFB 11,11,11</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47916">11</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46567"></span>46567</td>
+<td class="instruction">DEFB 11,11,11</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47916">11</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46570"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 13. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-13" src="../../images/udgs/terrain-13.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46570"></span>46570</td>
+<td class="instruction">DEFB 12,12,12</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47920">12</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46573"></span>46573</td>
+<td class="instruction">DEFB 12,12,12</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47920">12</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46576"></span>46576</td>
+<td class="instruction">DEFB 12,12,12</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47920">12</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46579"></span>46579</td>
+<td class="instruction">DEFB 13,13,13</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47924">13</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46582"></span>46582</td>
+<td class="instruction">DEFB 13,13,13</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47924">13</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46585"></span>46585</td>
+<td class="instruction">DEFB 13,13,13</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47924">13</a> (down a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46588"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 14. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-14" src="../../images/udgs/terrain-14.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46588"></span>46588</td>
+<td class="instruction">DEFB 10,10,10</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47912">10</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46591"></span>46591</td>
+<td class="instruction">DEFB 10,10,10</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47912">10</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46594"></span>46594</td>
+<td class="instruction">DEFB 10,10,10</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47912">10</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46597"></span>46597</td>
+<td class="instruction">DEFB 11,11,11</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47916">11</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46600"></span>46600</td>
+<td class="instruction">DEFB 11,11,11</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47916">11</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46603"></span>46603</td>
+<td class="instruction">DEFB 11,11,11</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47916">11</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46606"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 15. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-15" src="../../images/udgs/terrain-15.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46606"></span>46606</td>
+<td class="instruction">DEFB 12,12,12</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47920">12</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46609"></span>46609</td>
+<td class="instruction">DEFB 12,12,12</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47920">12</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46612"></span>46612</td>
+<td class="instruction">DEFB 12,12,12</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47920">12</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46615"></span>46615</td>
+<td class="instruction">DEFB 13,13,13</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47924">13</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46618"></span>46618</td>
+<td class="instruction">DEFB 13,13,13</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47924">13</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46621"></span>46621</td>
+<td class="instruction">DEFB 13,13,13</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47924">13</a> (down a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46624"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 16. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-16" src="../../images/udgs/terrain-16.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46624"></span>46624</td>
+<td class="instruction">DEFB 10,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: down for <a href="47872.html#47912">10</a> (down a row); neither for <a href="47872.html">0</a>; up for <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46627"></span>46627</td>
+<td class="instruction">DEFB 10,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: down for <a href="47872.html#47912">10</a> (down a row); neither for <a href="47872.html">0</a>; up for <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46630"></span>46630</td>
+<td class="instruction">DEFB 10,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: down for <a href="47872.html#47912">10</a> (down a row); neither for <a href="47872.html">0</a>; up for <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46633"></span>46633</td>
+<td class="instruction">DEFB 11,11,11</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47916">11</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46636"></span>46636</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46639"></span>46639</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46642"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 17. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-17" src="../../images/udgs/terrain-17.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46642"></span>46642</td>
+<td class="instruction">DEFB 12,12,12</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47920">12</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46645"></span>46645</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46648"></span>46648</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46651"></span>46651</td>
+<td class="instruction">DEFB 13,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: down for <a href="47872.html#47924">13</a> (down a row); neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46654"></span>46654</td>
+<td class="instruction">DEFB 13,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: down for <a href="47872.html#47924">13</a> (down a row); neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46657"></span>46657</td>
+<td class="instruction">DEFB 13,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: down for <a href="47872.html#47924">13</a> (down a row); neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46660"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 18. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-18" src="../../images/udgs/terrain-18.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46660"></span>46660</td>
+<td class="instruction">DEFB 10,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: down for <a href="47872.html#47912">10</a> (down a row); neither for <a href="47872.html">0</a>; up for <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46663"></span>46663</td>
+<td class="instruction">DEFB 10,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: down for <a href="47872.html#47912">10</a> (down a row); neither for <a href="47872.html">0</a>; up for <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46666"></span>46666</td>
+<td class="instruction">DEFB 10,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: down for <a href="47872.html#47912">10</a> (down a row); neither for <a href="47872.html">0</a>; up for <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46669"></span>46669</td>
+<td class="instruction">DEFB 11,11,11</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47916">11</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46672"></span>46672</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46675"></span>46675</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46678"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 19. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-19" src="../../images/udgs/terrain-19.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46678"></span>46678</td>
+<td class="instruction">DEFB 12,12,12</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47920">12</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46681"></span>46681</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46684"></span>46684</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46687"></span>46687</td>
+<td class="instruction">DEFB 13,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: down for <a href="47872.html#47924">13</a> (down a row); neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46690"></span>46690</td>
+<td class="instruction">DEFB 13,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: down for <a href="47872.html#47924">13</a> (down a row); neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46693"></span>46693</td>
+<td class="instruction">DEFB 13,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: down for <a href="47872.html#47924">13</a> (down a row); neither for <a href="47872.html#47876">1</a>; up for <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46696"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 20. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-20" src="../../images/udgs/terrain-20.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46696"></span>46696</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46699"></span>46699</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46702"></span>46702</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46705"></span>46705</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46708"></span>46708</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46711"></span>46711</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46714"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 21. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-21" src="../../images/udgs/terrain-21.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46714"></span>46714</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46717"></span>46717</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46720"></span>46720</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46723"></span>46723</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46726"></span>46726</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46729"></span>46729</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46732"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 22. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-22" src="../../images/udgs/terrain-22.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46732"></span>46732</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46735"></span>46735</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46738"></span>46738</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46741"></span>46741</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46744"></span>46744</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46747"></span>46747</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46750"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 23. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-23" src="../../images/udgs/terrain-23.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46750"></span>46750</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46753"></span>46753</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46756"></span>46756</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46759"></span>46759</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46762"></span>46762</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46765"></span>46765</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46768"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 24. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-24" src="../../images/udgs/terrain-24.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46768"></span>46768</td>
+<td class="instruction">DEFB 2,2,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46771"></span>46771</td>
+<td class="instruction">DEFB 2,2,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46774"></span>46774</td>
+<td class="instruction">DEFB 2,2,2</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47880">2</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46777"></span>46777</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46780"></span>46780</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46783"></span>46783</td>
+<td class="instruction">DEFB 3,3,3</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47884">3</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46786"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 25. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-25" src="../../images/udgs/terrain-25.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46786"></span>46786</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46789"></span>46789</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46792"></span>46792</td>
+<td class="instruction">DEFB 4,4,4</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47888">4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46795"></span>46795</td>
+<td class="instruction">DEFB 5,5,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46798"></span>46798</td>
+<td class="instruction">DEFB 5,5,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46801"></span>46801</td>
+<td class="instruction">DEFB 5,5,5</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47892">5</a> (up a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46804"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 26. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-26" src="../../images/udgs/terrain-26.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46804"></span>46804</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46807"></span>46807</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46810"></span>46810</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46813"></span>46813</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46816"></span>46816</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46819"></span>46819</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46822"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 27. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-27" src="../../images/udgs/terrain-27.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46822"></span>46822</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46825"></span>46825</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46828"></span>46828</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46831"></span>46831</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46834"></span>46834</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46837"></span>46837</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46840"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 28. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-28" src="../../images/udgs/terrain-28.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46840"></span>46840</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46843"></span>46843</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46846"></span>46846</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46849"></span>46849</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46852"></span>46852</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46855"></span>46855</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46858"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 29. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-29" src="../../images/udgs/terrain-29.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46858"></span>46858</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46861"></span>46861</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46864"></span>46864</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46867"></span>46867</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46870"></span>46870</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46873"></span>46873</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46876"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 30. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-30" src="../../images/udgs/terrain-30.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46876"></span>46876</td>
+<td class="instruction">DEFB 8,8,8</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47904">8</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46879"></span>46879</td>
+<td class="instruction">DEFB 8,8,8</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47904">8</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46882"></span>46882</td>
+<td class="instruction">DEFB 8,8,8</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47904">8</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46885"></span>46885</td>
+<td class="instruction">DEFB 9,9,9</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47908">9</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46888"></span>46888</td>
+<td class="instruction">DEFB 9,9,9</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47908">9</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46891"></span>46891</td>
+<td class="instruction">DEFB 9,9,9</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47908">9</a> (up a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46894"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 31. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-31" src="../../images/udgs/terrain-31.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46894"></span>46894</td>
+<td class="instruction">DEFB 6,6,6</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47896">6</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46897"></span>46897</td>
+<td class="instruction">DEFB 6,6,6</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47896">6</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46900"></span>46900</td>
+<td class="instruction">DEFB 6,6,6</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47896">6</a> (up a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46903"></span>46903</td>
+<td class="instruction">DEFB 7,7,7</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47900">7</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46906"></span>46906</td>
+<td class="instruction">DEFB 7,7,7</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47900">7</a> (down a row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46909"></span>46909</td>
+<td class="instruction">DEFB 7,7,7</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47900">7</a> (down a row).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46912"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 32. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-32" src="../../images/udgs/terrain-32.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46912"></span>46912</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46915"></span>46915</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46918"></span>46918</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46921"></span>46921</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46924"></span>46924</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46927"></span>46927</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46930"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 33. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-33" src="../../images/udgs/terrain-33.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46930"></span>46930</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46933"></span>46933</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46936"></span>46936</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46939"></span>46939</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46942"></span>46942</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46945"></span>46945</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46948"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 34. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-34" src="../../images/udgs/terrain-34.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46948"></span>46948</td>
+<td class="instruction">DEFB 14,14,14</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47928">14</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46951"></span>46951</td>
+<td class="instruction">DEFB 14,14,14</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47928">14</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46954"></span>46954</td>
+<td class="instruction">DEFB 14,14,14</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47928">14</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46957"></span>46957</td>
+<td class="instruction">DEFB 15,15,15</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47932">15</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46960"></span>46960</td>
+<td class="instruction">DEFB 15,15,15</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47932">15</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46963"></span>46963</td>
+<td class="instruction">DEFB 15,15,15</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47932">15</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46966"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 35. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-35" src="../../images/udgs/terrain-35.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46966"></span>46966</td>
+<td class="instruction">DEFB 16,16,16</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47936">16</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46969"></span>46969</td>
+<td class="instruction">DEFB 16,16,16</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47936">16</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46972"></span>46972</td>
+<td class="instruction">DEFB 16,16,16</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47936">16</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46975"></span>46975</td>
+<td class="instruction">DEFB 17,17,17</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47940">17</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46978"></span>46978</td>
+<td class="instruction">DEFB 17,17,17</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47940">17</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46981"></span>46981</td>
+<td class="instruction">DEFB 17,17,17</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47940">17</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46984"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 36. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-36" src="../../images/udgs/terrain-36.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46984"></span>46984</td>
+<td class="instruction">DEFB 14,14,14</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47928">14</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46987"></span>46987</td>
+<td class="instruction">DEFB 14,14,14</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47928">14</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46990"></span>46990</td>
+<td class="instruction">DEFB 14,14,14</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47928">14</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46993"></span>46993</td>
+<td class="instruction">DEFB 15,15,15</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47932">15</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46996"></span>46996</td>
+<td class="instruction">DEFB 15,15,15</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47932">15</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46999"></span>46999</td>
+<td class="instruction">DEFB 15,15,15</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47932">15</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47002"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 37. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-37" src="../../images/udgs/terrain-37.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47002"></span>47002</td>
+<td class="instruction">DEFB 16,16,16</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47936">16</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47005"></span>47005</td>
+<td class="instruction">DEFB 16,16,16</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47936">16</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47008"></span>47008</td>
+<td class="instruction">DEFB 16,16,16</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47936">16</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47011"></span>47011</td>
+<td class="instruction">DEFB 17,17,17</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47940">17</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47014"></span>47014</td>
+<td class="instruction">DEFB 17,17,17</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47940">17</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47017"></span>47017</td>
+<td class="instruction">DEFB 17,17,17</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47940">17</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47020"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 38. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-38" src="../../images/udgs/terrain-38.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47020"></span>47020</td>
+<td class="instruction">DEFB 18,18,18</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47944">18</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47023"></span>47023</td>
+<td class="instruction">DEFB 18,18,18</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47944">18</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47026"></span>47026</td>
+<td class="instruction">DEFB 18,18,18</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47944">18</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47029"></span>47029</td>
+<td class="instruction">DEFB 19,19,19</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47948">19</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47032"></span>47032</td>
+<td class="instruction">DEFB 19,19,19</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47948">19</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47035"></span>47035</td>
+<td class="instruction">DEFB 19,19,19</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47948">19</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47038"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 39. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-39" src="../../images/udgs/terrain-39.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47038"></span>47038</td>
+<td class="instruction">DEFB 20,20,20</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47952">20</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47041"></span>47041</td>
+<td class="instruction">DEFB 20,20,20</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47952">20</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47044"></span>47044</td>
+<td class="instruction">DEFB 20,20,20</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47952">20</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47047"></span>47047</td>
+<td class="instruction">DEFB 21,21,21</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47956">21</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47050"></span>47050</td>
+<td class="instruction">DEFB 21,21,21</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47956">21</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47053"></span>47053</td>
+<td class="instruction">DEFB 21,21,21</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47956">21</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47056"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 40. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-40" src="../../images/udgs/terrain-40.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47056"></span>47056</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47059"></span>47059</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47062"></span>47062</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47065"></span>47065</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47068"></span>47068</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47071"></span>47071</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47074"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 41. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-41" src="../../images/udgs/terrain-41.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47074"></span>47074</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47077"></span>47077</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47080"></span>47080</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47083"></span>47083</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47086"></span>47086</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47089"></span>47089</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47092"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 42. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-42" src="../../images/udgs/terrain-42.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47092"></span>47092</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47095"></span>47095</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47098"></span>47098</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47101"></span>47101</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47104"></span>47104</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47107"></span>47107</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47110"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 43. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-43" src="../../images/udgs/terrain-43.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47110"></span>47110</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47113"></span>47113</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47116"></span>47116</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47119"></span>47119</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47122"></span>47122</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47125"></span>47125</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47128"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 44. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-44" src="../../images/udgs/terrain-44.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47128"></span>47128</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47131"></span>47131</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47134"></span>47134</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47137"></span>47137</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47140"></span>47140</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47143"></span>47143</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47146"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 45. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-45" src="../../images/udgs/terrain-45.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47146"></span>47146</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47149"></span>47149</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47152"></span>47152</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47155"></span>47155</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47158"></span>47158</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47161"></span>47161</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47164"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 46. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-46" src="../../images/udgs/terrain-46.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47164"></span>47164</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47167"></span>47167</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47170"></span>47170</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47173"></span>47173</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47176"></span>47176</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47179"></span>47179</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47182"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 47. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-47" src="../../images/udgs/terrain-47.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47182"></span>47182</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47185"></span>47185</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47188"></span>47188</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47191"></span>47191</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47194"></span>47194</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47197"></span>47197</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47200"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 48. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-48" src="../../images/udgs/terrain-48.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47200"></span>47200</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47203"></span>47203</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47206"></span>47206</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47209"></span>47209</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47212"></span>47212</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47215"></span>47215</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47218"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 49. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-49" src="../../images/udgs/terrain-49.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47218"></span>47218</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47221"></span>47221</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47224"></span>47224</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47227"></span>47227</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47230"></span>47230</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47233"></span>47233</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47236"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 50. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-50" src="../../images/udgs/terrain-50.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47236"></span>47236</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47239"></span>47239</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47242"></span>47242</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47245"></span>47245</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47248"></span>47248</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47251"></span>47251</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47254"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 51. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-51" src="../../images/udgs/terrain-51.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47254"></span>47254</td>
+<td class="instruction">DEFB 34,34,34</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#48008">34</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47257"></span>47257</td>
+<td class="instruction">DEFB 34,34,34</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#48008">34</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47260"></span>47260</td>
+<td class="instruction">DEFB 34,34,34</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#48008">34</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47263"></span>47263</td>
+<td class="instruction">DEFB 35,35,35</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#48012">35</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47266"></span>47266</td>
+<td class="instruction">DEFB 35,35,35</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#48012">35</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47269"></span>47269</td>
+<td class="instruction">DEFB 35,35,35</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#48012">35</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47272"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 52. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-52" src="../../images/udgs/terrain-52.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47272"></span>47272</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47275"></span>47275</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47278"></span>47278</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47281"></span>47281</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47284"></span>47284</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47287"></span>47287</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47290"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 53. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-53" src="../../images/udgs/terrain-53.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47290"></span>47290</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47293"></span>47293</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47296"></span>47296</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47299"></span>47299</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47302"></span>47302</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47305"></span>47305</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47308"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 54. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-54" src="../../images/udgs/terrain-54.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47308"></span>47308</td>
+<td class="instruction">DEFB 22,22,22</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47960">22</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47311"></span>47311</td>
+<td class="instruction">DEFB 22,22,22</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47960">22</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47314"></span>47314</td>
+<td class="instruction">DEFB 22,22,22</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47960">22</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47317"></span>47317</td>
+<td class="instruction">DEFB 23,23,23</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47964">23</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47320"></span>47320</td>
+<td class="instruction">DEFB 23,23,23</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47964">23</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47323"></span>47323</td>
+<td class="instruction">DEFB 23,23,23</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47964">23</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47326"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 55. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-55" src="../../images/udgs/terrain-55.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47326"></span>47326</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47329"></span>47329</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47332"></span>47332</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47335"></span>47335</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47338"></span>47338</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47341"></span>47341</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47344"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 56. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-56" src="../../images/udgs/terrain-56.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47344"></span>47344</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47347"></span>47347</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47350"></span>47350</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47353"></span>47353</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47356"></span>47356</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47359"></span>47359</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47362"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 57. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-57" src="../../images/udgs/terrain-57.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47362"></span>47362</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47365"></span>47365</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47368"></span>47368</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47371"></span>47371</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47374"></span>47374</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47377"></span>47377</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47380"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 58. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-58" src="../../images/udgs/terrain-58.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47380"></span>47380</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47383"></span>47383</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47386"></span>47386</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47389"></span>47389</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47392"></span>47392</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47395"></span>47395</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47398"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 59. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-59" src="../../images/udgs/terrain-59.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47398"></span>47398</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47401"></span>47401</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47404"></span>47404</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47407"></span>47407</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47410"></span>47410</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47413"></span>47413</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47416"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 60. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-60" src="../../images/udgs/terrain-60.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47416"></span>47416</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47419"></span>47419</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47422"></span>47422</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47425"></span>47425</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47428"></span>47428</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47431"></span>47431</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47434"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 61. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-61" src="../../images/udgs/terrain-61.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47434"></span>47434</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47437"></span>47437</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47440"></span>47440</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47443"></span>47443</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47446"></span>47446</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47449"></span>47449</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47452"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 62. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-62" src="../../images/udgs/terrain-62.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47452"></span>47452</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47455"></span>47455</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47458"></span>47458</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47461"></span>47461</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47464"></span>47464</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47467"></span>47467</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47470"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 63. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-63" src="../../images/udgs/terrain-63.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47470"></span>47470</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47473"></span>47473</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47476"></span>47476</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47479"></span>47479</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47482"></span>47482</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47485"></span>47485</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47488"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 64. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-64" src="../../images/udgs/terrain-64.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47488"></span>47488</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47491"></span>47491</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47494"></span>47494</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47497"></span>47497</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47500"></span>47500</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47503"></span>47503</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47506"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 65. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-65" src="../../images/udgs/terrain-65.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47506"></span>47506</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47509"></span>47509</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47512"></span>47512</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47515"></span>47515</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47518"></span>47518</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47521"></span>47521</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47524"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 66. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-66" src="../../images/udgs/terrain-66.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47524"></span>47524</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47527"></span>47527</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47530"></span>47530</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html">0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47533"></span>47533</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47536"></span>47536</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47539"></span>47539</td>
+<td class="instruction">DEFB 1,1,1</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47876">1</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47542"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 67. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-67" src="../../images/udgs/terrain-67.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47542"></span>47542</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47545"></span>47545</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47548"></span>47548</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47551"></span>47551</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47554"></span>47554</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47557"></span>47557</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47560"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 68. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-68" src="../../images/udgs/terrain-68.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47560"></span>47560</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47563"></span>47563</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47566"></span>47566</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47569"></span>47569</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47572"></span>47572</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47575"></span>47575</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47578"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 69. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-69" src="../../images/udgs/terrain-69.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47578"></span>47578</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47581"></span>47581</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47584"></span>47584</td>
+<td class="instruction">DEFB 24,24,24</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47968">24</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47587"></span>47587</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47590"></span>47590</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47593"></span>47593</td>
+<td class="instruction">DEFB 25,25,25</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47972">25</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47596"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 70. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-70" src="../../images/udgs/terrain-70.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47596"></span>47596</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47599"></span>47599</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47602"></span>47602</td>
+<td class="instruction">DEFB 26,26,26</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47976">26</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47605"></span>47605</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47608"></span>47608</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47611"></span>47611</td>
+<td class="instruction">DEFB 27,27,27</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47980">27</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47614"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 71. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-71" src="../../images/udgs/terrain-71.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47614"></span>47614</td>
+<td class="instruction">DEFB 28,28,28</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47984">28</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47617"></span>47617</td>
+<td class="instruction">DEFB 28,28,28</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47984">28</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47620"></span>47620</td>
+<td class="instruction">DEFB 28,28,28</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47984">28</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47623"></span>47623</td>
+<td class="instruction">DEFB 29,29,29</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47988">29</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47626"></span>47626</td>
+<td class="instruction">DEFB 29,29,29</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47988">29</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47629"></span>47629</td>
+<td class="instruction">DEFB 29,29,29</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47988">29</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47632"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 72. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-72" src="../../images/udgs/terrain-72.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47632"></span>47632</td>
+<td class="instruction">DEFB 30,30,30</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#47992">30</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47635"></span>47635</td>
+<td class="instruction">DEFB 30,30,30</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#47992">30</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47638"></span>47638</td>
+<td class="instruction">DEFB 30,30,30</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#47992">30</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47641"></span>47641</td>
+<td class="instruction">DEFB 31,31,31</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#47996">31</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47644"></span>47644</td>
+<td class="instruction">DEFB 31,31,31</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#47996">31</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47647"></span>47647</td>
+<td class="instruction">DEFB 31,31,31</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#47996">31</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47650"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 73. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-73" src="../../images/udgs/terrain-73.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47650"></span>47650</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#48000">32</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47653"></span>47653</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#48000">32</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47656"></span>47656</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#48000">32</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47659"></span>47659</td>
+<td class="instruction">DEFB 33,33,33</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#48004">33</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47662"></span>47662</td>
+<td class="instruction">DEFB 33,33,33</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#48004">33</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47665"></span>47665</td>
+<td class="instruction">DEFB 33,33,33</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#48004">33</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47668"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain block 74. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-74" src="../../images/udgs/terrain-74.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47668"></span>47668</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Moving right, from the row below: always <a href="47872.html#48000">32</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47671"></span>47671</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Moving right, from the same row: always <a href="47872.html#48000">32</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47674"></span>47674</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Moving right, from the row above: always <a href="47872.html#48000">32</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47677"></span>47677</td>
+<td class="instruction">DEFB 33,33,33</td>
+<td class="comment-1" rowspan="1">Moving left, from the row below: always <a href="47872.html#48004">33</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47680"></span>47680</td>
+<td class="instruction">DEFB 33,33,33</td>
+<td class="comment-1" rowspan="1">Moving left, from the same row: always <a href="47872.html#48004">33</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47683"></span>47683</td>
+<td class="instruction">DEFB 33,33,33</td>
+<td class="comment-1" rowspan="1">Moving left, from the row above: always <a href="47872.html#48004">33</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46314.html">46314</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46336">Map</a></td>
+<td class="next">
+Next: <a href="47686.html">47686</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
+<div><a href="../../asm/B500.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,7 +101,7 @@ Next: <a href="68E8.html">68E8</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="6AAC.html">6AAC</a>, <a href="6C00.html">Game_Loop</a>, <a href="6E18.html">Handler_GameOver</a>, <a href="763C.html">Handler_Fuel</a> and <a href="76D7.html">Handler_GhostRider</a>.
+Used by the routines at <a href="6AAC.html">MovePlayerLeft</a>, <a href="6C00.html">Game_Loop</a>, <a href="6E18.html">Handler_PlayerCrash</a>, <a href="763C.html">Handler_Fuel</a> and <a href="76D7.html">Handler_Objects</a>.
 </div>
 </div>
 </td>
@@ -136,7 +136,7 @@ Whilst this routine is clearing sprites, the data is stored per character block,
 <td class="asm-label"></td>
 <td class="address-1"><span id="68b2"></span>68B2</td>
 <td class="instruction">LD HL,($781C)</td>
-<td class="comment-1" rowspan="1">Load *<a href="781C.html">SpriteBackgroundBuffer_Pointer</a> into <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the end of the saved data, using *<a href="781C.html">SpriteBackgroundBuffer_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -151,10 +151,20 @@ Whilst this routine is clearing sprites, the data is stored per character block,
 <td class="comment-1" rowspan="1">Set a "clear" value (00) in <span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="68b8"></span>
+<div class="comments">
+<div class="paragraph">
+Each block has 07 bytes of saved data, which are read backwards: the attribute buffer address, the attribute, and then four pixel lines.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">RemoveSingleSpriteBlock_Loop</td>
 <td class="address-2"><span id="68b8"></span>68B8</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="4">Load <span class="register">DE</span> with the attribute buffer address of the sprite block.</td>
+<td class="comment-1" rowspan="4">Fetch the attribute buffer address of the block into <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,7 +185,7 @@ Whilst this routine is clearing sprites, the data is stored per character block,
 <td class="asm-label"></td>
 <td class="address-1"><span id="68bc"></span>68BC</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="2">Fetch the background attribute value.</td>
+<td class="comment-1" rowspan="2">Fetch the background attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -186,20 +196,20 @@ Whilst this routine is clearing sprites, the data is stored per character block,
 <td class="asm-label"></td>
 <td class="address-1"><span id="68be"></span>68BE</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write the background attribute value to the attribute buffer address held in <span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Write the background attribute back to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68bf"></span>68BF</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Move to next buffer entry.</td>
+<td class="comment-1" rowspan="1">Move to the last of the saved pixel lines.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="68c0"></span>
 <div class="comments">
 <div class="paragraph">
-Convert the attribute address to the corresponding screen buffer address.
+Convert the attribute address to the screen buffer address of the bottom pixel line in the same block.
 </div>
 </div>
 </td>
@@ -208,7 +218,7 @@ Convert the attribute address to the corresponding screen buffer address.
 <td class="asm-label"></td>
 <td class="address-1"><span id="68c0"></span>68C0</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="2">Taking the attribute buffer high byte, subtract 11.</td>
+<td class="comment-1" rowspan="2">Subtract 11 from the high byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,157 +229,146 @@ Convert the attribute address to the corresponding screen buffer address.
 <td class="asm-label"></td>
 <td class="address-1"><span id="68c3"></span>68C3</td>
 <td class="instruction">OR %00000111</td>
-<td class="comment-1" rowspan="1">Adjust for the screen buffer memory layout.</td>
+<td class="comment-1" rowspan="1">Set bits 0-2, for the bottom pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68c5"></span>68C5</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1">Write this back into <span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">Store the new high byte in <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68c6"></span>68C6</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the screen buffer address into <span class="register">HL</span>, and the saved data into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="68c7"></span>
+<div class="comments">
+<div class="paragraph">
+The background only uses every other pixel line, so the lines in between just need to be cleared.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68c7"></span>68C7</td>
 <td class="instruction">LD (HL),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="22">Work up from the bottom of the block, clearing one pixel line and then restoring the next one from the saved data, for all 08 lines.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68c8"></span>68C8</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">H</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68c9"></span>68C9</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68ca"></span>68CA</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68cb"></span>68CB</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68cc"></span>68CC</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">H</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68cd"></span>68CD</td>
 <td class="instruction">LD (HL),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68ce"></span>68CE</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">H</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68cf"></span>68CF</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d0"></span>68D0</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d1"></span>68D1</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d2"></span>68D2</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">H</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d3"></span>68D3</td>
 <td class="instruction">LD (HL),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d4"></span>68D4</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">H</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d5"></span>68D5</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d6"></span>68D6</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d7"></span>68D7</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d8"></span>68D8</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">H</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68d9"></span>68D9</td>
 <td class="instruction">LD (HL),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68da"></span>68DA</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">H</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68db"></span>68DB</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68dc"></span>68DC</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="68dd"></span>68DD</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the saved data back into <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -391,7 +390,7 @@ All sprite blocks are now reverted!
 <td class="asm-label"></td>
 <td class="address-1"><span id="68e0"></span>68E0</td>
 <td class="instruction">LD ($781C),HL</td>
-<td class="comment-1" rowspan="1">Update the buffer position at *<a href="781C.html">SpriteBackgroundBuffer_Pointer</a>.</td>
+<td class="comment-1" rowspan="1">Write the start of the saved data back to *<a href="781C.html">SpriteBackgroundBuffer_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -423,8 +422,8 @@ Next: <a href="68E8.html">68E8</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/26797.html">Switch to decimal</a>.</div>

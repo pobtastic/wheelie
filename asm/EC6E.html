@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -122,7 +122,7 @@ Used by the routine at <a href="ECAB.html">CheckPassword</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec76"></span>EC76</td>
 <td class="instruction">LD HL,$5C3B</td>
-<td class="comment-1" rowspan="2">Reset bit 5 of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3B.html">FLAGS</a> which resets "when a new key has been pressed".</td>
+<td class="comment-1" rowspan="2">Reset bit 5 of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3B.html">FLAGS</a>, which resets "when a new key has been pressed".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -154,13 +154,23 @@ Check which key was pressed.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec7f"></span>EC7F</td>
 <td class="instruction">LD A,($5C08)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C08.html">*LAST_K</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the last key pressed from *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C08.html">LAST_K</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec82"></span>
+<div class="comments">
+<div class="paragraph">
+The jump lands one byte into the instruction at <a href="EC6E.html">PlayerTypedInput</a>, which looks like a mistake. The bytes there are run as a different instruction, which writes 07 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3B.html">FLAGS</a> instead of setting the cursor type.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec82"></span>EC82</td>
 <td class="instruction">CP $80</td>
-<td class="comment-1" rowspan="2">Jump to EC6F if the ASCII value of the pressed key is 80 or higher (anything higher is invalid).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EC6E.html">EC6F</a> if the ASCII value of the pressed key is 80 or higher (anything higher is invalid).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -171,7 +181,7 @@ Check which key was pressed.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec86"></span>EC86</td>
 <td class="instruction">CP $60</td>
-<td class="comment-1" rowspan="2">Return if the ASCII value is 60 or lower.</td>
+<td class="comment-1" rowspan="2">Return if the ASCII value is lower than 60.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -203,8 +213,8 @@ Next: <a href="EC8C.html">EC8C</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/60526.html">Switch to decimal</a>.</div>

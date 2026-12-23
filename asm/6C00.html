@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -103,6 +103,9 @@ Next: <a href="6CAA.html">6CAA</a>
 <div class="paragraph">
 Used by the routines at <a href="EBF3.html">WaitForNextFrame</a> and <a href="EC00.html">FrameSyncCheck</a>.
 </div>
+<div class="paragraph">
+Runs once for each frame. When the playarea is due to move it updates everything, and on the frames in between it only handles the controls and the objects.
+</div>
 </div>
 </td>
 </tr>
@@ -110,25 +113,33 @@ Used by the routines at <a href="EBF3.html">WaitForNextFrame</a> and <a href="EC
 <td class="asm-label">Game_Loop</td>
 <td class="address-2"><span id="6c00"></span>6C00</td>
 <td class="instruction">LD A,($782B)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="782B.html">782B</a>.</td>
+<td class="comment-1" rowspan="3">Flip bit 0 of *<a href="782B.html">AlternateFrameFlag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c03"></span>6C03</td>
 <td class="instruction">XOR %00000001</td>
-<td class="comment-1" rowspan="1">Flip bit 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c05"></span>6C05</td>
 <td class="instruction">LD ($782B),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> back to *<a href="782B.html">782B</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c08"></span>
+<div class="comments">
+<div class="paragraph">
+The game loop is often jumped to from the middle of other routines, so throw away anything they left on the stack.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c08"></span>6C08</td>
 <td class="instruction">LD HL,$FFFF</td>
-<td class="comment-1" rowspan="2"><span class="register">SP</span>=FFFF.</td>
+<td class="comment-1" rowspan="2">Set <span class="register">SP</span> to FFFF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -136,478 +147,570 @@ Used by the routines at <a href="EBF3.html">WaitForNextFrame</a> and <a href="EC
 <td class="instruction">LD SP,HL</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6c0c"></span>
+<div class="comments">
+<div class="paragraph">
+Work out when the next frame starts, and count down to the next time the playarea moves.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c0c"></span>6C0C</td>
 <td class="instruction">LD A,($5C78)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a>.</td>
+<td class="comment-1" rowspan="2">Set <span class="register">A</span> to the value which *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a> will have when the next frame starts.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c0f"></span>6C0F</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c10"></span>6C10</td>
 <td class="instruction">LD HL,$781A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="781A.html">781A</a>.</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="781A.html">MovementDelay</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c13"></span>6C13</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c14"></span>6C14</td>
 <td class="instruction">LD L,$5A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=5A.</td>
+<td class="comment-1" rowspan="2">Write the next frame to *<a href="785A.html">FrameCount</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c16"></span>6C16</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c17"></span>6C17</td>
-<td class="instruction">JR NZ,<a href="6C00.html#6c73">Game_Loop_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6C00.html#6c73">Game_Loop_4</a> if *<span class="register">HL</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="6C00.html#6c73">Game_Loop_BetweenMoves</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6C00.html#6c73">Game_Loop_BetweenMoves</a> if the playarea isn't due to move yet.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c19"></span>
+<div class="comments">
+<div class="paragraph">
+Moving the playarea takes longer than one frame, so allow two frames for it.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c19"></span>6C19</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Add one to *<a href="785A.html">FrameCount</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c1a"></span>6C1A</td>
 <td class="instruction">LD L,$2B</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=2B.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="782B.html">AlternateFrameFlag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c1c"></span>6C1C</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Flip bit 0 of *<a href="782B.html">AlternateFrameFlag</a> again, to account for the extra frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c1d"></span>6C1D</td>
 <td class="instruction">XOR %00000001</td>
-<td class="comment-1" rowspan="1">Flip bit 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c1f"></span>6C1F</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c20"></span>6C20</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">No operation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c21"></span>6C21</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c22"></span>6C22</td>
 <td class="instruction">LD A,$02</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="7824.html">DrawSpritesFlag</a>, as the sprites are drawn along with the playarea.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c24"></span>6C24</td>
 <td class="instruction">LD ($7824),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c27"></span>6C27</td>
 <td class="instruction">LD A,($782A)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="6E18.html">Handler_PlayerCrash</a> if *<a href="782A.html">Action</a> is not zero (the player has crashed).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c2a"></span>6C2A</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c2b"></span>6C2B</td>
-<td class="instruction">JP NZ,<a href="6E18.html">Handler_GameOver</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JP NZ,<a href="6E18.html">Handler_PlayerCrash</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c2e"></span>
+<div class="comments">
+<div class="paragraph">
+Move the playarea, in the opposite direction to the player.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c2e"></span>6C2E</td>
 <td class="instruction">CALL <a href="68AD.html">RemoveSprites</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="68AD.html">RemoveSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c31"></span>6C31</td>
 <td class="instruction">LD A,($7822)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="6C00.html#6c43">Game_Loop_MoveLeft</a> if the player is moving left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c34"></span>6C34</td>
 <td class="instruction">BIT 7,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c36"></span>6C36</td>
-<td class="instruction">JR Z,<a href="6C00.html#6c43">Game_Loop_0</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="6C00.html#6c43">Game_Loop_MoveLeft</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c38"></span>6C38</td>
 <td class="instruction">CALL <a href="659C.html">ScrollPlayarea_Left</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="659C.html">ScrollPlayarea_Left</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c3b"></span>6C3B</td>
 <td class="instruction">CALL <a href="67E9.html">DrawPlayarea</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="67E9.html">DrawPlayarea</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c3e"></span>6C3E</td>
-<td class="instruction">CALL <a href="6A00.html">$6A00</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="6A00.html">MovePlayerRight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6A00.html">MovePlayerRight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c41"></span>6C41</td>
-<td class="instruction">JR <a href="6C00.html#6c4c">Game_Loop_1</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR <a href="6C00.html#6c4c">Game_Loop_Update</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6C00.html#6c4c">Game_Loop_Update</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Game_Loop_0</td>
+<td class="routine-comment" colspan="5">
+<span id="6c43"></span>
+<div class="comments">
+<div class="paragraph">
+The player is moving left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Loop_MoveLeft</td>
 <td class="address-2"><span id="6c43"></span>6C43</td>
 <td class="instruction">CALL <a href="6650.html">ScrollPlayarea_Right</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="6650.html">ScrollPlayarea_Right</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c46"></span>6C46</td>
 <td class="instruction">CALL <a href="67E9.html">DrawPlayarea</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="67E9.html">DrawPlayarea</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c49"></span>6C49</td>
-<td class="instruction">CALL <a href="6AAC.html">$6AAC</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="6AAC.html">MovePlayerLeft</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6AAC.html">MovePlayerLeft</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Game_Loop_1</td>
+<td class="routine-comment" colspan="5">
+<span id="6c4c"></span>
+<div class="comments">
+<div class="paragraph">
+The playarea has moved, so now update everything on it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Loop_Update</td>
 <td class="address-2"><span id="6c4c"></span>6C4C</td>
-<td class="instruction">CALL <a href="72C3.html">$72C3</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="72C3.html">UpdateObjects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72C3.html">UpdateObjects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c4f"></span>6C4F</td>
-<td class="instruction">CALL <a href="7311.html">$7311</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="7311.html">DrawSprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7311.html">DrawSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c52"></span>6C52</td>
 <td class="instruction">CALL <a href="6B48.html">GetControls</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="6B48.html">GetControls</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c55"></span>6C55</td>
 <td class="instruction">CALL <a href="6B4C.html">Handler_PlayerMovement</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="6B4C.html">Handler_PlayerMovement</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c58"></span>
+<div class="comments">
+<div class="paragraph">
+Work out when to move the playarea next. The faster the player is moving, the shorter the delay.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c58"></span>6C58</td>
 <td class="instruction">LD A,($7822)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Fetch the speed from *<a href="7822.html">Speed</a>, and flip it if the player is moving right, so that a lower number is always faster.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c5b"></span>6C5B</td>
 <td class="instruction">BIT 7,A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c5d"></span>6C5D</td>
-<td class="instruction">JR Z,<a href="6C00.html#6c60">Game_Loop_2</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="6C00.html#6c60">Game_Loop_CalculateDelay</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c5f"></span>6C5F</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label">Game_Loop_2</td>
+<td class="routine-comment" colspan="5">
+<span id="6c60"></span>
+<div class="comments">
+<div class="paragraph">
+A lower number is now always faster.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Loop_CalculateDelay</td>
 <td class="address-2"><span id="6c60"></span>6C60</td>
 <td class="instruction">SUB $66</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Subtract 66, without going below 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c62"></span>6C62</td>
-<td class="instruction">JR NC,<a href="6C00.html#6c65">Game_Loop_3</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR NC,<a href="6C00.html#6c65">Game_Loop_StoreDelay</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c64"></span>6C64</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label">Game_Loop_3</td>
+<td class="routine-comment" colspan="5">
+<span id="6c65"></span>
+<div class="comments">
+<div class="paragraph">
+Convert the speed into a number of frames.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Loop_StoreDelay</td>
 <td class="address-2"><span id="6c65"></span>6C65</td>
 <td class="instruction">SRL A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Divide this by 04, add one, and write it to *<a href="781A.html">MovementDelay</a>. This is the number of frames to wait before the playarea moves again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c67"></span>6C67</td>
 <td class="instruction">SRL A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c69"></span>6C69</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c6a"></span>6C6A</td>
 <td class="instruction">LD ($781A),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c6d"></span>6C6D</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">No operation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c6e"></span>6C6E</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c6f"></span>6C6F</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c70"></span>6C70</td>
 <td class="instruction">CALL <a href="763C.html">Handler_Fuel</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="763C.html">Handler_Fuel</a>. This never returns, as it jumps to the game loop on the next frame.</td>
 </tr>
 <tr>
-<td class="asm-label">Game_Loop_4</td>
+<td class="routine-comment" colspan="5">
+<span id="6c73"></span>
+<div class="comments">
+<div class="paragraph">
+The playarea isn't moving on this frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Loop_BetweenMoves</td>
 <td class="address-2"><span id="6c73"></span>6C73</td>
 <td class="instruction">LD A,($782B)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="6C00.html#6c8f">Game_Loop_DrawSprites</a> if *<a href="782B.html">AlternateFrameFlag</a> is not zero, which is on every other frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c76"></span>6C76</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c77"></span>6C77</td>
-<td class="instruction">JR NZ,<a href="6C00.html#6c8f">Game_Loop_6</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="6C00.html#6c8f">Game_Loop_DrawSprites</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c79"></span>6C79</td>
 <td class="instruction">LD A,($782A)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="6C00.html#6c88">Game_Loop_RequestDraw</a> if *<a href="782A.html">Action</a> is not zero (the player has crashed).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c7c"></span>6C7C</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c7d"></span>6C7D</td>
-<td class="instruction">JR NZ,<a href="6C00.html#6c88">Game_Loop_5</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="6C00.html#6c88">Game_Loop_RequestDraw</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c7f"></span>6C7F</td>
-<td class="instruction">CALL <a href="72C3.html">$72C3</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="72C3.html">UpdateObjects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="72C3.html">UpdateObjects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c82"></span>6C82</td>
 <td class="instruction">CALL <a href="6B48.html">GetControls</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="6B48.html">GetControls</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c85"></span>6C85</td>
 <td class="instruction">CALL <a href="6B4C.html">Handler_PlayerMovement</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="6B4C.html">Handler_PlayerMovement</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Game_Loop_5</td>
+<td class="routine-comment" colspan="5">
+<span id="6c88"></span>
+<div class="comments">
+<div class="paragraph">
+Everything has been updated, so draw it on the next frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Loop_RequestDraw</td>
 <td class="address-2"><span id="6c88"></span>6C88</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="7824.html">DrawSpritesFlag</a>, so that the sprites are drawn on the next frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c89"></span>6C89</td>
 <td class="instruction">LD ($7824),A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c8c"></span>6C8C</td>
-<td class="instruction">CALL <a href="6D49.html#6d50">$6D50</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="6D49.html#6d50">PlayEngineSound_TestAction</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6D49.html#6d50">PlayEngineSound_TestAction</a>. This never returns, as it jumps to the game loop on the next frame.</td>
 </tr>
 <tr>
-<td class="asm-label">Game_Loop_6</td>
+<td class="routine-comment" colspan="5">
+<span id="6c8f"></span>
+<div class="comments">
+<div class="paragraph">
+This is the frame after an update, so draw the sprites in their new positions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Loop_DrawSprites</td>
 <td class="address-2"><span id="6c8f"></span>6C8F</td>
 <td class="instruction">LD A,($7824)</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="6C00.html#6c9b">Game_Loop_WaitForFrame</a> if *<a href="7824.html">DrawSpritesFlag</a> is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c92"></span>6C92</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c93"></span>6C93</td>
-<td class="instruction">JR NZ,<a href="6C00.html#6c9b">Game_Loop_7</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="6C00.html#6c9b">Game_Loop_WaitForFrame</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c95"></span>6C95</td>
 <td class="instruction">CALL <a href="68AD.html">RemoveSprites</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="68AD.html">RemoveSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c98"></span>6C98</td>
-<td class="instruction">CALL <a href="7311.html">$7311</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="7311.html">DrawSprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7311.html">DrawSprites</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Game_Loop_7</td>
+<td class="routine-comment" colspan="5">
+<span id="6c9b"></span>
+<div class="comments">
+<div class="paragraph">
+This frame is done.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Game_Loop_WaitForFrame</td>
 <td class="address-2"><span id="6c9b"></span>6C9B</td>
-<td class="instruction">CALL <a href="6D49.html#6d50">$6D50</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">CALL <a href="6D49.html#6d50">PlayEngineSound_TestAction</a></td>
+<td class="comment-1" rowspan="1">Call <a href="6D49.html#6d50">PlayEngineSound_TestAction</a>. This never returns, as it jumps to the game loop on the next frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6c9e"></span>
+<div class="comments">
+<div class="paragraph">
+Unused. Nothing gets here, as the call above never returns.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c9e"></span>6C9E</td>
 <td class="instruction">HALT</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Wait for the next frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6c9f"></span>6C9F</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="11">No operation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca0"></span>6CA0</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca1"></span>6CA1</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca2"></span>6CA2</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca3"></span>6CA3</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca4"></span>6CA4</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca5"></span>6CA5</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca6"></span>6CA6</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca7"></span>6CA7</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca8"></span>6CA8</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6ca9"></span>6CA9</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -622,8 +725,8 @@ Next: <a href="6CAA.html">6CAA</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/27648.html">Switch to decimal</a>.</div>

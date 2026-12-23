@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -103,6 +103,9 @@ Next: <a href="ECAB.html">ECAB</a>
 <div class="paragraph">
 Used by the routine at <a href="ED52.html">DisplayInstructions</a>.
 </div>
+<div class="paragraph">
+Prints one page of instructions, which is 0280 characters long. It's split into three parts, as each third of the screen has to be printed separately.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -113,6 +116,25 @@ Used by the routine at <a href="ED52.html">DisplayInstructions</a>.
 <td class="register-desc">Instructions page pointer</td>
 </tr>
 </table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the next page</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec8e"></span>
+<div class="comments">
+<div class="paragraph">
+Print the top third, which leaves room for the banner.
+</div>
+</div>
 </td>
 </tr>
 <tr>
@@ -125,7 +147,7 @@ Used by the routine at <a href="ED52.html">DisplayInstructions</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec8f"></span>EC8F</td>
 <td class="instruction">LD DE,$4060</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=4060 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 4060 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -137,13 +159,23 @@ Used by the routine at <a href="ED52.html">DisplayInstructions</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec93"></span>EC93</td>
 <td class="instruction">LD B,$A0</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=A0 (counter; length of text).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of A0 characters (five rows).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec95"></span>EC95</td>
 <td class="instruction">CALL <a href="74D3.html">Print_Loop</a></td>
 <td class="comment-1" rowspan="1">Call <a href="74D3.html">Print_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ec98"></span>
+<div class="comments">
+<div class="paragraph">
+Print the middle third. The counter is already zero, which prints 0100 characters (eight rows).
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,7 +187,7 @@ Used by the routine at <a href="ED52.html">DisplayInstructions</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec99"></span>EC99</td>
 <td class="instruction">LD DE,$4800</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=4800 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 4800 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -170,6 +202,16 @@ Used by the routine at <a href="ED52.html">DisplayInstructions</a>.
 <td class="comment-1" rowspan="1">Call <a href="74D3.html">Print_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="eca0"></span>
+<div class="comments">
+<div class="paragraph">
+Print the bottom third, which leaves room for the footer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eca0"></span>ECA0</td>
 <td class="instruction">EXX</td>
@@ -179,7 +221,7 @@ Used by the routine at <a href="ED52.html">DisplayInstructions</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="eca1"></span>ECA1</td>
 <td class="instruction">LD DE,$5000</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=5000 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 5000 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -191,7 +233,7 @@ Used by the routine at <a href="ED52.html">DisplayInstructions</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="eca5"></span>ECA5</td>
 <td class="instruction">LD B,$E0</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=E0 (counter; length of text).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of E0 characters (seven rows).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -218,8 +260,8 @@ Next: <a href="ECAB.html">ECAB</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/60558.html">Switch to decimal</a>.</div>

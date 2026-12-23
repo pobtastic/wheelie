@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,7 +95,7 @@ Next: <a href="29584.html">29584</a>
 </td>
 </tr>
 </table>
-<div class="description">29457: Routine at 7311</div>
+<div class="description">29457: Draw Sprites</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -103,10 +103,14 @@ Next: <a href="29584.html">29584</a>
 <div class="paragraph">
 Used by the routine at <a href="27648.html">Game_Loop</a>.
 </div>
+<div class="paragraph">
+Draws the player, the objects, the ghostrider and the finish flag.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">DrawSprites</td>
 <td class="address-2"><span id="29457"></span>29457</td>
 <td class="instruction">CALL <a href="27437.html">Handler_PlayerSprite</a></td>
 <td class="comment-1" rowspan="1">Call <a href="27437.html">Handler_PlayerSprite</a>.</td>
@@ -116,369 +120,472 @@ Used by the routine at <a href="27648.html">Game_Loop</a>.
 <span id="29460"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="30423.html">Handler_GhostRider</a>.
+This entry point is used by the routine at <a href="30423.html">Handler_Objects</a>.
+</div>
+<div class="paragraph">
+The crash effect at <a href="30423.html#30559">Crash</a> starts from here, as it draws the player separately.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">DrawSprites_Objects</td>
 <td class="address-2"><span id="29460"></span>29460</td>
-<td class="instruction">CALL <a href="29038.html">29038</a></td>
-<td class="comment-1" rowspan="1">Call <a href="29038.html">29038</a>.</td>
+<td class="instruction">CALL <a href="29038.html">DrawObjects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="29038.html">DrawObjects</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="29463"></span>
+<div class="comments">
+<div class="paragraph">
+Work out how far the screen is from the start of the level, in half columns. Each block of the level is 8 of these wide, and each section of 32 blocks is 0256.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29463"></span>29463</td>
 <td class="instruction">LD HL,(30743)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="30743.html">Current_ScreenPosition</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="30743.html">Current_ScreenPosition</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29466"></span>29466</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="5">Rotate the low byte left three positions, which multiplies the block column by 8 and moves the section number into bits 0-2.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29467"></span>29467</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="3">RLCA.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29468"></span>29468</td>
 <td class="instruction">RLCA</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29469"></span>29469</td>
 <td class="instruction">RLCA</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29470"></span>29470</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29471"></span>29471</td>
 <td class="instruction">AND %00000111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+<td class="comment-1" rowspan="1">Keep only the section number (bits 0-2).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29473"></span>29473</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the section number in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29474"></span>29474</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the rotated low byte again.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29475"></span>29475</td>
 <td class="instruction">AND %11111000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-7.</td>
+<td class="comment-1" rowspan="1">Keep only the block column (bits 3-7).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29477"></span>29477</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store this in <span class="register">L</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29478"></span>29478</td>
 <td class="instruction">LD A,(30745)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30745.html">ScrollPhase_Counter</a>.</td>
+<td class="comment-1" rowspan="3">Add *<a href="30745.html">ScrollPhase_Counter</a>, which is how far the screen has scrolled into this block.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29481"></span>29481</td>
 <td class="instruction">ADD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">L</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29482"></span>29482</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29483"></span>29483</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the screen position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29484"></span>29484</td>
 <td class="instruction">LD H,248</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=248.</td>
+<td class="comment-1" rowspan="1">Start <span class="register">H</span> one step before zero, as the loop always runs at least once.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29486"></span>29486</td>
 <td class="instruction">LD DE,2048</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=2048.</td>
+<td class="comment-1" rowspan="1">Every 5 rows of the level buffer hold 8 sections, which is 2048 half columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29489"></span>29489</td>
 <td class="instruction">SUB 153</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=153.</td>
+<td class="comment-1" rowspan="1">Subtract 153 to give the row in the level buffer, which is one step too high for the same reason.</td>
 </tr>
 <tr>
+<td class="asm-label">DrawSprites_RowLoop</td>
 <td class="address-2"><span id="29491"></span>29491</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Add 2048 half columns.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29492"></span>29492</td>
 <td class="instruction">SUB 5</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=5.</td>
+<td class="comment-1" rowspan="1">Move back 5 rows.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29494"></span>29494</td>
-<td class="instruction">JR NZ,<a href="29457.html#29491">29491</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29457.html#29491">29491</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="29457.html#29491">DrawSprites_RowLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="29457.html#29491">DrawSprites_RowLoop</a> until there are no rows left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29496"></span>29496</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="3">Add the section number to the high byte of the distance.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29497"></span>29497</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29498"></span>29498</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29499"></span>29499</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the distance on the stack.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="29500"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the ghostrider, if it's on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29500"></span>29500</td>
 <td class="instruction">LD DE,8</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0008.</td>
+<td class="comment-1" rowspan="2">Subtract 0008 so that the ghostrider is still drawn while it's partly past the left-hand side of the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29503"></span>29503</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29505"></span>29505</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Move the result into <span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29506"></span>29506</td>
 <td class="instruction">LD HL,(30785)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="30785.html">30785</a>.</td>
+<td class="comment-1" rowspan="2">Subtract this from *<a href="30785.html">GhostriderPosition</a>, to give the ghostrider's distance from there.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29509"></span>29509</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29511"></span>29511</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3">Jump to <a href="29457.html#29548">29548</a> if <span class="register">H</span> is not zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="29457.html#29548">DrawSprites_FinishFlag</a> if the ghostrider is nowhere near the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29512"></span>29512</td>
 <td class="instruction">AND A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29513"></span>29513</td>
-<td class="instruction">JR NZ,<a href="29457.html#29548">29548</a></td>
+<td class="instruction">JR NZ,<a href="29457.html#29548">DrawSprites_FinishFlag</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29515"></span>29515</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="29457.html#29548">DrawSprites_FinishFlag</a> if the ghostrider is past the right-hand side of the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29516"></span>29516</td>
 <td class="instruction">CP 80</td>
-<td class="comment-1" rowspan="2">Jump to <a href="29457.html#29548">29548</a> if <span class="register">A</span> is higher than 80.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29518"></span>29518</td>
-<td class="instruction">JR NC,<a href="29457.html#29548">29548</a></td>
+<td class="instruction">JR NC,<a href="29457.html#29548">DrawSprites_FinishFlag</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29520"></span>29520</td>
 <td class="instruction">SUB 8</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=8.</td>
+<td class="comment-1" rowspan="1">Take the 8 half columns back off again.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29522"></span>29522</td>
 <td class="instruction">SRA A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Halve the distance to give the column. The remainder goes into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29524"></span>29524</td>
 <td class="instruction">LD C,68</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=INK:
-GREEN,
-PAPER:
-BLACK
-(BRIGHT)
-.</td>
+<td class="comment-1" rowspan="1">Set the ghostrider's colour to INK: GREEN, PAPER: BLACK (BRIGHT).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29526"></span>29526</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the column in <span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29527"></span>29527</td>
 <td class="instruction">LD D,11</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=11.</td>
+<td class="comment-1" rowspan="1">Set the row to 11.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29529"></span>29529</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
+<td class="comment-1" rowspan="1">Start with the ghostrider sprite (0). This doesn't affect the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29531"></span>29531</td>
 <td class="instruction">ADC A,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Add the remainder, so there's a different frame for each half column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29533"></span>29533</td>
-<td class="instruction">CALL <a href="30423.html">Handler_GhostRider</a></td>
-<td class="comment-1" rowspan="1">Call <a href="30423.html">Handler_GhostRider</a>.</td>
+<td class="instruction">CALL <a href="30423.html">Handler_Objects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="30423.html">Handler_Objects</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="29536"></span>
+<div class="comments">
+<div class="paragraph">
+This never happens, as <a href="30423.html">Handler_Objects</a> has always cleared <a href="30757.html">SpriteState</a> by now. The race is started by <a href="30423.html">Handler_Objects</a> instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29536"></span>29536</td>
 <td class="instruction">LD A,(30757)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="29457.html#29548">29548</a> if *<a href="30757.html">SpriteState</a> is not equal to 68.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="29457.html#29548">DrawSprites_FinishFlag</a> if *<a href="30757.html">SpriteState</a> is not equal to 68.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29539"></span>29539</td>
 <td class="instruction">CP 68</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29541"></span>29541</td>
-<td class="instruction">JR NZ,<a href="29457.html#29548">29548</a></td>
+<td class="instruction">JR NZ,<a href="29457.html#29548">DrawSprites_FinishFlag</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29543"></span>29543</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Write 1 to *<a href="30784.html">30784</a>.</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="30784.html">RaceFlag</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29545"></span>29545</td>
 <td class="instruction">LD (30784),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="29548"></span>
+<div class="comments">
+<div class="paragraph">
+The finish flag is only there during the race. It's 128 half columns from the start of the level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DrawSprites_FinishFlag</td>
 <td class="address-2"><span id="29548"></span>29548</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the distance from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29549"></span>29549</td>
 <td class="instruction">LD A,(30784)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="30784.html">30784</a> is zero.</td>
+<td class="comment-1" rowspan="3">Return if the race hasn't started yet.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29552"></span>29552</td>
 <td class="instruction">AND A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29553"></span>29553</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29554"></span>29554</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3">Return if <span class="register">H</span> is not zero.</td>
+<td class="comment-1" rowspan="3">Return if the screen isn't in the first section of the level.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29555"></span>29555</td>
 <td class="instruction">AND A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29556"></span>29556</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29557"></span>29557</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3">Return if <span class="register">L</span> is higher than 128.</td>
+<td class="comment-1" rowspan="3">Return if the finish flag is past the left-hand side of the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29558"></span>29558</td>
 <td class="instruction">CP 128</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29560"></span>29560</td>
 <td class="instruction">RET NC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29561"></span>29561</td>
 <td class="instruction">LD A,128</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=128.</td>
+<td class="comment-1" rowspan="2">Subtract the distance from 128, to give the position of the finish flag on the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29563"></span>29563</td>
 <td class="instruction">SUB L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">L</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29564"></span>29564</td>
 <td class="instruction">NOP</td>
 <td class="comment-1" rowspan="5">No operation.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29565"></span>29565</td>
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29566"></span>29566</td>
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29567"></span>29567</td>
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29568"></span>29568</td>
 <td class="instruction">NOP</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29569"></span>29569</td>
 <td class="instruction">LD C,71</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=71.</td>
+<td class="comment-1" rowspan="1">Set the colour of the finish flag to INK: WHITE, PAPER: BLACK (BRIGHT).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29571"></span>29571</td>
 <td class="instruction">LD D,11</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=11.</td>
+<td class="comment-1" rowspan="1">Set the row to 11.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29573"></span>29573</td>
 <td class="instruction">SRA A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Halve the distance to give the column. The remainder goes into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29575"></span>29575</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the column in <span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29576"></span>29576</td>
 <td class="instruction">LD A,64</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=64.</td>
+<td class="comment-1" rowspan="1">Start with the finish flag sprite (64). This doesn't affect the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29578"></span>29578</td>
 <td class="instruction">ADC A,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Add the remainder, so there's a different frame for each half column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29580"></span>29580</td>
-<td class="instruction">CALL <a href="30423.html">Handler_GhostRider</a></td>
-<td class="comment-1" rowspan="1">Call <a href="30423.html">Handler_GhostRider</a>.</td>
+<td class="instruction">CALL <a href="30423.html">Handler_Objects</a></td>
+<td class="comment-1" rowspan="1">Call <a href="30423.html">Handler_Objects</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29583"></span>29583</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -496,8 +603,8 @@ Next: <a href="29584.html">29584</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/7311.html">Switch to hexadecimal</a>.</div>

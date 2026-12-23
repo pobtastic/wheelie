@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -103,6 +103,9 @@ Next: <a href="27468.html">27468</a>
 <div class="paragraph">
 Used by the routine at <a href="27648.html">Game_Loop</a>.
 </div>
+<div class="paragraph">
+Reads the player's input, using whichever control method is in use.
+</div>
 </div>
 </td>
 </tr>
@@ -110,13 +113,13 @@ Used by the routine at <a href="27648.html">Game_Loop</a>.
 <td class="asm-label">GetControls</td>
 <td class="address-2"><span id="27464"></span>27464</td>
 <td class="instruction">LD HL,(30764)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="30764.html">ControlMethod_Pointer</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the address of the control method from *<a href="30764.html">ControlMethod_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27467"></span>27467</td>
 <td class="instruction">JP (HL)</td>
-<td class="comment-1" rowspan="1">Jump to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Jump to the control method.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -131,8 +134,8 @@ Next: <a href="27468.html">27468</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6B48.html">Switch to hexadecimal</a>.</div>

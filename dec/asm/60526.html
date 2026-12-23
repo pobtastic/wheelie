@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -110,19 +110,19 @@ Used by the routine at <a href="60587.html">CheckPassword</a>.
 <td class="asm-label">PlayerTypedInput</td>
 <td class="address-2"><span id="60526"></span>60526</td>
 <td class="instruction">LD (IY+7),0</td>
-<td class="comment-1" rowspan="1">Write 0 (cursor type "C", "K" or "L") to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C41.html">MODE</a>.</td>
+<td class="comment-1" rowspan="1">Write 0 (cursor type "C", "K" or "L") to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23617.html">MODE</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60530"></span>60530</td>
 <td class="instruction">SET 3,(IY+48)</td>
-<td class="comment-1" rowspan="1">Set CAPS LOCK on, using bit 3 of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C6A.html">FLAGS2</a>.</td>
+<td class="comment-1" rowspan="1">Set CAPS LOCK on, using bit 3 of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23658.html">FLAGS2</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60534"></span>60534</td>
 <td class="instruction">LD HL,23611</td>
-<td class="comment-1" rowspan="2">Reset bit 5 of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3B.html">FLAGS</a> which resets "when a new key has been pressed".</td>
+<td class="comment-1" rowspan="2">Reset bit 5 of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23611.html">FLAGS</a>, which resets "when a new key has been pressed".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -154,13 +154,23 @@ Check which key was pressed.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60543"></span>60543</td>
 <td class="instruction">LD A,(23560)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C08.html">*LAST_K</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the last key pressed from *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23560.html">LAST_K</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60546"></span>
+<div class="comments">
+<div class="paragraph">
+The jump lands one byte into the instruction at <a href="60526.html">PlayerTypedInput</a>, which looks like a mistake. The bytes there are run as a different instruction, which writes 7 to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23611.html">FLAGS</a> instead of setting the cursor type.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60546"></span>60546</td>
 <td class="instruction">CP 128</td>
-<td class="comment-1" rowspan="2">Jump to 60527 if the ASCII value of the pressed key is 128 or higher (anything higher is invalid).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60526.html">60527</a> if the ASCII value of the pressed key is 128 or higher (anything higher is invalid).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -171,7 +181,7 @@ Check which key was pressed.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60550"></span>60550</td>
 <td class="instruction">CP 96</td>
-<td class="comment-1" rowspan="2">Return if the ASCII value is 96 or lower.</td>
+<td class="comment-1" rowspan="2">Return if the ASCII value is lower than 96.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -203,8 +213,8 @@ Next: <a href="60556.html">60556</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/EC6E.html">Switch to hexadecimal</a>.</div>

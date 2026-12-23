@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,7 +95,7 @@ Next: <a href="64A4.html">64A4</a>
 </td>
 </tr>
 </table>
-<div class="description">6440: Initialise Game Objects</div>
+<div class="description">6440: Join Level Sections</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -103,14 +103,17 @@ Next: <a href="64A4.html">64A4</a>
 <div class="paragraph">
 Used by the routine at <a href="6500.html">InitialiseLevel</a>.
 </div>
+<div class="paragraph">
+Joins up the ground between each section of the level. The path can leave a section, and enter the next, on any one of three rows, so <a href="B400.html">Data_LevelSectionJoins</a> has a join for each of the 09 combinations.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameObjects</td>
+<td class="asm-label">JoinLevelSections</td>
 <td class="address-2"><span id="6440"></span>6440</td>
 <td class="instruction">LD A,$0A</td>
-<td class="comment-1" rowspan="1">Set the number of game objects to process (0A).</td>
+<td class="comment-1" rowspan="1">Start with the 0A random sections.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -122,97 +125,116 @@ Used by the routine at <a href="6500.html">InitialiseLevel</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6443"></span>6443</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> of the number of game objects.</td>
+<td class="comment-1" rowspan="1">Store this in <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6444"></span>6444</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="1">This isn't needed, as <span class="register">B</span> is overwritten before it's used.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6445"></span>6445</td>
 <td class="instruction">INC C</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Add one, as 0C sections have 0B joins between them.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6446"></span>6446</td>
 <td class="instruction">LD HL,$A01E</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9E00.html">A01E</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the third row of the first section, two columns from its right-hand side, <a href="9E00.html">A01E</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameObjects_0</td>
+<td class="routine-comment" colspan="5">
+<span id="6449"></span>
+<div class="comments">
+<div class="paragraph">
+Find the row which the path leaves this section on. The path is block 01, so taking one off gives zero. This spoils the level buffer, but the join overwrites it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JoinLevelSections_Loop</td>
 <td class="address-2"><span id="6449"></span>6449</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the level buffer position on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="644a"></span>644A</td>
 <td class="instruction">LD DE,$B400</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="B400.html">B400</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the joins which leave on the third row, <a href="B400.html">Data_LevelSectionJoins</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="644d"></span>644D</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Take one off the block on the third row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="644e"></span>644E</td>
-<td class="instruction">JR Z,<a href="6440.html#6458">InitialiseGameObjects_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6458">InitialiseGameObjects_1</a> if *<span class="register">HL</span> is zero.</td>
+<td class="instruction">JR Z,<a href="6440.html#6458">JoinLevelSections_FindNextSection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6458">JoinLevelSections_FindNextSection</a> if the path leaves on the third row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6450"></span>6450</td>
 <td class="instruction">LD E,$24</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=24.</td>
+<td class="comment-1" rowspan="1">Move to the joins which leave on the fourth row, <a href="B400.html#b424">Data_LevelSectionJoins_FourthRow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6452"></span>6452</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6453"></span>6453</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Take one off the block on the fourth row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6454"></span>6454</td>
-<td class="instruction">JR Z,<a href="6440.html#6458">InitialiseGameObjects_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6458">InitialiseGameObjects_1</a> if *<span class="register">HL</span> is zero.</td>
+<td class="instruction">JR Z,<a href="6440.html#6458">JoinLevelSections_FindNextSection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6458">JoinLevelSections_FindNextSection</a> if the path leaves on the fourth row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6456"></span>6456</td>
 <td class="instruction">LD E,$48</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=48.</td>
+<td class="comment-1" rowspan="1">The path must leave on the fifth row, so move to those joins instead, <a href="B400.html#b448">Data_LevelSectionJoins_FifthRow</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameObjects_1</td>
+<td class="routine-comment" colspan="5">
+<span id="6458"></span>
+<div class="comments">
+<div class="paragraph">
+Find the row which the path enters the next section on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JoinLevelSections_FindNextSection</td>
 <td class="address-2"><span id="6458"></span>6458</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the level buffer position from the stack, but keep a copy there.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6459"></span>6459</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="645a"></span>645A</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">L</span> by two.</td>
+<td class="comment-1" rowspan="2">Move right two columns, to the start of the next section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -222,14 +244,14 @@ Used by the routine at <a href="6500.html">InitialiseLevel</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="645c"></span>645C</td>
-<td class="instruction">JR NZ,<a href="6440.html#6462">InitialiseGameObjects_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6462">InitialiseGameObjects_2</a> if <span class="register">L</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="6440.html#6462">JoinLevelSections_TestEntry</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6462">JoinLevelSections_TestEntry</a> if this is still in the same group of 05 rows.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="645e"></span>645E</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3"><span class="register">H</span>+=05.</td>
+<td class="comment-1" rowspan="3">Move down to the other group of 05 rows.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -242,69 +264,88 @@ Used by the routine at <a href="6500.html">InitialiseLevel</a>.
 <td class="instruction">LD H,A</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameObjects_2</td>
+<td class="routine-comment" colspan="5">
+<span id="6462"></span>
+<div class="comments">
+<div class="paragraph">
+This is the start of the next section. The path is block 01 again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JoinLevelSections_TestEntry</td>
 <td class="address-2"><span id="6462"></span>6462</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right to the second column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6463"></span>6463</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Set <span class="register">A</span> to zero if the path enters on the third row, which is also the offset of the join to use.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6464"></span>6464</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6465"></span>6465</td>
-<td class="instruction">JR Z,<a href="6440.html#6470">InitialiseGameObjects_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6470">InitialiseGameObjects_3</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="6440.html#6470">JoinLevelSections_SetSource</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6470">JoinLevelSections_SetSource</a> if the path enters on the third row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6467"></span>6467</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6468"></span>6468</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Set the zero flag if the path enters on the fourth row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6469"></span>6469</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="646a"></span>646A</td>
 <td class="instruction">LD A,$0C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0C.</td>
+<td class="comment-1" rowspan="1">Set the offset to the second join (0C).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="646c"></span>646C</td>
-<td class="instruction">JR Z,<a href="6440.html#6470">InitialiseGameObjects_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6470">InitialiseGameObjects_3</a> if <span class="register">A</span> was zero on line <a href="6440.html#6469">6469</a>.</td>
+<td class="instruction">JR Z,<a href="6440.html#6470">JoinLevelSections_SetSource</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6470">JoinLevelSections_SetSource</a> if the path enters on the fourth row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="646e"></span>646E</td>
 <td class="instruction">LD A,$18</td>
-<td class="comment-1" rowspan="3"><span class="register">E</span>+=18.</td>
+<td class="comment-1" rowspan="1">The path must enter on the fifth row, so set the offset to the third join (18).</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameObjects_3</td>
+<td class="routine-comment" colspan="5">
+<span id="6470"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the join to the level buffer. It's three columns wide and four rows tall, and is stored a column at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">JoinLevelSections_SetSource</td>
 <td class="address-2"><span id="6470"></span>6470</td>
 <td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="2">Add the offset to the join address.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -315,55 +356,64 @@ Used by the routine at <a href="6500.html">InitialiseLevel</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6472"></span>6472</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the level buffer position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6473"></span>6473</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move up to the second row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6474"></span>6474</td>
 <td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=04.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 04 rows.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameObjects_4</td>
+<td class="asm-label">JoinLevelSections_LeftLoop</td>
 <td class="address-2"><span id="6476"></span>6476</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Copy a block to the level buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6477"></span>6477</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6478"></span>6478</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6479"></span>6479</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next block of the join.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="647a"></span>647A</td>
-<td class="instruction">DJNZ <a href="6440.html#6476">InitialiseGameObjects_4</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6440.html#6476">InitialiseGameObjects_4</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="6440.html#6476">JoinLevelSections_LeftLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="6440.html#6476">JoinLevelSections_LeftLoop</a> until the first column is done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="647c"></span>
+<div class="comments">
+<div class="paragraph">
+The second column is the last one in this section.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="647c"></span>647C</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="4">Decrease <span class="register">H</span> by four.</td>
+<td class="comment-1" rowspan="4">Move back up to the second row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -384,67 +434,76 @@ Used by the routine at <a href="6500.html">InitialiseLevel</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6480"></span>6480</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6481"></span>6481</td>
 <td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=04.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 04 rows.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameObjects_5</td>
+<td class="asm-label">JoinLevelSections_MiddleLoop</td>
 <td class="address-2"><span id="6483"></span>6483</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Copy a block to the level buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6484"></span>6484</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6485"></span>6485</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6486"></span>6486</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next block of the join.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6487"></span>6487</td>
-<td class="instruction">DJNZ <a href="6440.html#6483">InitialiseGameObjects_5</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6440.html#6483">InitialiseGameObjects_5</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="6440.html#6483">JoinLevelSections_MiddleLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="6440.html#6483">JoinLevelSections_MiddleLoop</a> until the second column is done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6489"></span>
+<div class="comments">
+<div class="paragraph">
+The third column is the first one in the next section.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6489"></span>6489</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one more row, to the second row of the other group of 05 rows.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="648a"></span>648A</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="648b"></span>648B</td>
-<td class="instruction">JR Z,<a href="6440.html#6491">InitialiseGameObjects_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6491">InitialiseGameObjects_6</a> if <span class="register">L</span> is zero.</td>
+<td class="instruction">JR Z,<a href="6440.html#6491">JoinLevelSections_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6491">JoinLevelSections_Right</a> if the next section is in the other group of 05 rows.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="648d"></span>648D</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3"><span class="register">H</span>-=05.</td>
+<td class="comment-1" rowspan="3">It isn't, so move back up 05 rows.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -457,46 +516,65 @@ Used by the routine at <a href="6500.html">InitialiseLevel</a>.
 <td class="instruction">LD H,A</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameObjects_6</td>
-<td class="address-2"><span id="6491"></span>6491</td>
-<td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=04.</td>
+<td class="routine-comment" colspan="5">
+<span id="6491"></span>
+<div class="comments">
+<div class="paragraph">
+This is now the first column of the next section.
+</div>
+</div>
+</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseGameObjects_7</td>
+<td class="asm-label">JoinLevelSections_Right</td>
+<td class="address-2"><span id="6491"></span>6491</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 04 rows.</td>
+</tr>
+<tr>
+<td class="asm-label">JoinLevelSections_RightLoop</td>
 <td class="address-2"><span id="6493"></span>6493</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Copy a block to the level buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6494"></span>6494</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6495"></span>6495</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6496"></span>6496</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next block of the join.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6497"></span>6497</td>
-<td class="instruction">DJNZ <a href="6440.html#6493">InitialiseGameObjects_7</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6440.html#6493">InitialiseGameObjects_7</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="6440.html#6493">JoinLevelSections_RightLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="6440.html#6493">JoinLevelSections_RightLoop</a> until the third column is done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="6499"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the end of the next section.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6499"></span>6499</td>
 <td class="instruction">DEC H</td>
-<td class="comment-1" rowspan="3">Decrease <span class="register">H</span> by three.</td>
+<td class="comment-1" rowspan="3">Move back up to the third row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -512,7 +590,7 @@ Used by the routine at <a href="6500.html">InitialiseLevel</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="649c"></span>649C</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3"><span class="register">L</span>+=1E.</td>
+<td class="comment-1" rowspan="3">Move right 1E columns.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -528,13 +606,13 @@ Used by the routine at <a href="6500.html">InitialiseLevel</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="64a0"></span>64A0</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the join counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="64a1"></span>64A1</td>
-<td class="instruction">JR NZ,<a href="6440.html#6449">InitialiseGameObjects_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6440.html#6449">InitialiseGameObjects_0</a> until <span class="register">C</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="6440.html#6449">JoinLevelSections_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="6440.html#6449">JoinLevelSections_Loop</a> until all the sections are joined up.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -555,8 +633,8 @@ Next: <a href="64A4.html">64A4</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/25664.html">Switch to decimal</a>.</div>

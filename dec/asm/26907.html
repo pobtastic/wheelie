@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -101,7 +101,7 @@ Next: <a href="26923.html">26923</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="27016.html">27016</a>.
+Saves the attribute beneath a sprite block and then colours the block in.
 </div>
 </div>
 <table class="input">
@@ -110,7 +110,7 @@ Used by the routine at <a href="27016.html">27016</a>.
 </tr>
 <tr>
 <td class="register">A</td>
-<td class="register-desc">Sprite data</td>
+<td class="register-desc">The attribute which is already there</td>
 </tr>
 <tr>
 <td class="register">B'</td>
@@ -121,12 +121,8 @@ Used by the routine at <a href="27016.html">27016</a>.
 <td class="register-desc">Sprite attribute</td>
 </tr>
 <tr>
-<td class="register">D'</td>
-<td class="register-desc">Sprite Y position</td>
-</tr>
-<tr>
-<td class="register">E'</td>
-<td class="register-desc">Sprite X position</td>
+<td class="register">DE'</td>
+<td class="register-desc">Attribute buffer address</td>
 </tr>
 <tr>
 <td class="register">HL'</td>
@@ -134,7 +130,7 @@ Used by the routine at <a href="27016.html">27016</a>.
 </tr>
 <tr>
 <td class="register">HL</td>
-<td class="register-desc">Attribute buffer pointer</td>
+<td class="register-desc">Attribute buffer address</td>
 </tr>
 </table>
 </td>
@@ -143,55 +139,62 @@ Used by the routine at <a href="27016.html">27016</a>.
 <td class="asm-label">ColouriseSprite</td>
 <td class="address-2"><span id="26907"></span>26907</td>
 <td class="instruction">INC B</td>
-<td class="comment-1" rowspan="1">Increment the sprite block counter in <span class="register">B'</span> by one.</td>
+<td class="comment-1" rowspan="1">Add one to the sprite block counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26908"></span>26908</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write the sprite data to the sprite background buffer.</td>
+<td class="comment-1" rowspan="2">Save the old attribute in <a href="45568.html">SpriteBackgroundBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26909"></span>26909</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the sprite background buffer by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26910"></span>26910</td>
 <td class="instruction">LD (HL),E</td>
-<td class="comment-1" rowspan="1">Write the sprite X position to the sprite background buffer.</td>
+<td class="comment-1" rowspan="2">Save the low byte of the attribute buffer address.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26911"></span>26911</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the sprite background buffer by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26912"></span>26912</td>
 <td class="instruction">LD (HL),D</td>
-<td class="comment-1" rowspan="1">Write the sprite Y position to the sprite background buffer.</td>
+<td class="comment-1" rowspan="2">Save the high byte of the attribute buffer address.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26913"></span>26913</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the sprite background buffer by one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="26914"></span>
+<div class="comments">
+<div class="paragraph">
+The terrain is never INK: WHITE, PAPER: BLACK but the player is, so if this is what was already here then the player is beneath this sprite.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26914"></span>26914</td>
 <td class="instruction">CP 7</td>
-<td class="comment-1" rowspan="1">Check if this is a special sprite (type 7).</td>
+<td class="comment-1" rowspan="1">Compare the old attribute with INK: WHITE, PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26916"></span>26916</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1">Load the sprite attribute from <span class="register">C'</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the sprite attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -209,13 +212,13 @@ Used by the routine at <a href="27016.html">27016</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26919"></span>26919</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if this isn't a special type 7 sprite (from line <a href="26907.html#26914">26914</a>).</td>
+<td class="comment-1" rowspan="1">Return if the player isn't here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26920"></span>26920</td>
-<td class="instruction">JP <a href="29682.html">29682</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29682.html">29682</a>.</td>
+<td class="instruction">JP <a href="29682.html">DetectCollision</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="29682.html">DetectCollision</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -230,8 +233,8 @@ Next: <a href="26923.html">26923</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/691B.html">Switch to hexadecimal</a>.</div>

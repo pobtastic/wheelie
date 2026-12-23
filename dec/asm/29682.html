@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,7 +95,7 @@ Next: <a href="29726.html">29726</a>
 </td>
 </tr>
 </table>
-<div class="description">29682: Routine at 73F2</div>
+<div class="description">29682: Detect Collision</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -103,175 +103,234 @@ Next: <a href="29726.html">29726</a>
 <div class="paragraph">
 Used by the routine at <a href="26907.html">ColouriseSprite</a>.
 </div>
+<div class="paragraph">
+Checks if the sprite block which was just drawn overlaps the player, by comparing it to the pixels which were saved from beneath it. <a href="30757.html">SpriteState</a> counts how many of the pixel lines overlap.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
 <th colspan="2">Input</th>
 </tr>
 <tr>
-<td class="register">B</td>
-<td class="register-desc"></td>
+<td class="register">BC</td>
+<td class="register-desc">Points just past the 8 bytes of the sprite block</td>
 </tr>
 <tr>
-<td class="register">C</td>
-<td class="register-desc"></td>
+<td class="register">HL'</td>
+<td class="register-desc">Points just past the 7 bytes which were saved in <a href="45568.html">SpriteBackgroundBuffer</a></td>
 </tr>
 </table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">DetectCollision</td>
 <td class="address-2"><span id="29682"></span>29682</td>
 <td class="instruction">LD A,(30757)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30757.html">SpriteState</a>.</td>
+<td class="comment-1" rowspan="3">Return if an overlap has already been found.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29685"></span>29685</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is not zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29686"></span>29686</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="29687"></span>
+<div class="comments">
+<div class="paragraph">
+Only every other pixel line of the background is used, so there are 4 lines to check.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29687"></span>29687</td>
 <td class="instruction">LD HL,65528</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="64000.html#65528">65528</a>.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the start of the sprite block, 8 bytes before <span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29690"></span>29690</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29691"></span>29691</td>
 <td class="instruction">EXX</td>
 <td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29692"></span>29692</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3"><span class="register">L'</span>-=7.</td>
+<td class="comment-1" rowspan="6">Move <span class="register">HL'</span> back 7 bytes, to the first saved line of background.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29693"></span>29693</td>
 <td class="instruction">SUB 7</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29695"></span>29695</td>
 <td class="instruction">LD L,A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29696"></span>29696</td>
 <td class="instruction">SBC A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29697"></span>29697</td>
 <td class="instruction">ADD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">H'</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29698"></span>29698</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H'</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29699"></span>29699</td>
 <td class="instruction">LD DE,1024</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=1024.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">D'</span> of 4 lines, and start the count of overlapping lines in <span class="register">E'</span> at zero.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="29702"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the sprite's pixels from the background. If this changes the background then they overlap.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DetectCollision_Loop</td>
 <td class="address-2"><span id="29702"></span>29702</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL'</span>.</td>
+<td class="comment-1" rowspan="1">Fetch this line of the background.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29703"></span>29703</td>
 <td class="instruction">EXX</td>
 <td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29704"></span>29704</td>
 <td class="instruction">OR (HL)</td>
-<td class="comment-1" rowspan="1">Set the bits from *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Clear every pixel which is also set in this line of the sprite.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29705"></span>29705</td>
 <td class="instruction">XOR (HL)</td>
-<td class="comment-1" rowspan="1">Flip the bits according to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29706"></span>29706</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">HL</span> by two.</td>
+<td class="comment-1" rowspan="2">Move down two lines of the sprite.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29707"></span>29707</td>
 <td class="instruction">INC HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29708"></span>29708</td>
 <td class="instruction">EXX</td>
 <td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29709"></span>29709</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="29682.html#29713">29713</a> if <span class="register">A</span> is equal to *<span class="register">HL'</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="29682.html#29713">DetectCollision_Next</a> if the background is still the same.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29710"></span>29710</td>
-<td class="instruction">JR Z,<a href="29682.html#29713">29713</a></td>
+<td class="instruction">JR Z,<a href="29682.html#29713">DetectCollision_Next</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29712"></span>29712</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E'</span> by one.</td>
+<td class="comment-1" rowspan="1">Add one to the count of overlapping lines.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="29713"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DetectCollision_Next</td>
 <td class="address-2"><span id="29713"></span>29713</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL'</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next line of the background.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29714"></span>29714</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D'</span> by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="29682.html#29702">DetectCollision_Loop</a> until all of the lines have been checked.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29715"></span>29715</td>
-<td class="instruction">JR NZ,<a href="29682.html#29702">29702</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29682.html#29702">29702</a> if <span class="register">D'</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="29682.html#29702">DetectCollision_Loop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29717"></span>29717</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="3">Increment <span class="register">HL'</span> by three.</td>
+<td class="comment-1" rowspan="3">Skip the attribute and its address, which puts <span class="register">HL'</span> back where it started.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29718"></span>29718</td>
 <td class="instruction">INC HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29719"></span>29719</td>
 <td class="instruction">INC HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29720"></span>29720</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="2">Write <span class="register">E'</span> to *<a href="30757.html">SpriteState</a>.</td>
+<td class="comment-1" rowspan="2">Write the count of overlapping lines to *<a href="30757.html">SpriteState</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29721"></span>29721</td>
 <td class="instruction">LD (30757),A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29724"></span>29724</td>
 <td class="instruction">EXX</td>
 <td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29725"></span>29725</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -289,8 +348,8 @@ Next: <a href="29726.html">29726</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/73F2.html">Switch to hexadecimal</a>.</div>

@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -101,11 +101,10 @@ Next: <a href="29977.html">29977</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-<table class="default">
-<tr>
-<td class="centre" colspan="1" rowspan="1"><img alt="game" src="../../images/scr/game.png" /></td>
-</tr>
-</table>
+Used by the routine at <a href="29184.html">InitialiseNewLevel</a>.
+</div>
+<div class="paragraph">
+Prints the name of the current level.
 </div>
 </div>
 </td>
@@ -115,7 +114,14 @@ Next: <a href="29977.html">29977</a>
 <span id="29916"></span>
 <div class="comments">
 <div class="paragraph">
-This looks confusing but it's basically <span class="register">HL</span>=48032+(level*28).
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="game" src="../../images/scr/game.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Each level name uses 28 bytes, so point <span class="register">HL</span> at <a href="48032.html">Messaging_TheBouncingHedgehogs</a>+(level*28). This is worked out as 4+8+16 times the level number.
 </div>
 <div class="paragraph">
 <table class="default">
@@ -170,7 +176,7 @@ This looks confusing but it's basically <span class="register">HL</span>=48032+(
 <tr>
 <td class="centre" colspan="1" rowspan="1">7</td>
 <td class="centre" colspan="1" rowspan="1"><a href="48032.html#48228">48228</a></td>
-<td class="centre" colspan="1" rowspan="1">INK: YELLOW, PAPER: RED (BRIGHT) FLASH: ON</td>
+<td class="centre" colspan="1" rowspan="1">INK: YELLOW, PAPER: RED (BRIGHT) (FLASH: ON)</td>
 <td class="centre" colspan="1" rowspan="1">ABANDON <br />&#160;&#160;&#160;ALL&#160;&#160;&#160;<br />&#160;&#160;HOPE!&#160;&#160;</td>
 </tr>
 </table>
@@ -182,13 +188,13 @@ This looks confusing but it's basically <span class="register">HL</span>=48032+(
 <td class="asm-label">PrintLevelName</td>
 <td class="address-2"><span id="29916"></span>29916</td>
 <td class="instruction">LD A,(30752)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30752.html">CurrentLevel</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the current level from *<a href="30752.html">CurrentLevel</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29919"></span>29919</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="2"><span class="register">A</span>*=4.</td>
+<td class="comment-1" rowspan="3">Store the level * 4 in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -199,25 +205,23 @@ This looks confusing but it's basically <span class="register">HL</span>=48032+(
 <td class="asm-label"></td>
 <td class="address-1"><span id="29921"></span>29921</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span> (level*4).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29922"></span>29922</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>*=2.</td>
+<td class="comment-1" rowspan="2">Store the level * 8 in <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29923"></span>29923</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span> (level*8).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29924"></span>29924</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="5"><span class="register">L</span>=160+<span class="register">H</span>+<span class="register">L</span>+(level*16).</td>
+<td class="comment-1" rowspan="5">Add both of these to the level * 16 and the low byte of <a href="48032.html">Messaging_TheBouncingHedgehogs</a>, to complete the low byte in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -243,7 +247,7 @@ This looks confusing but it's basically <span class="register">HL</span>=48032+(
 <td class="asm-label"></td>
 <td class="address-1"><span id="29930"></span>29930</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="3"><span class="register">H</span>=187+carry.</td>
+<td class="comment-1" rowspan="3">Set <span class="register">H</span> to the high byte of <a href="48032.html">Messaging_TheBouncingHedgehogs</a>, adding one if the low byte went past 255.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -256,62 +260,62 @@ This looks confusing but it's basically <span class="register">HL</span>=48032+(
 <td class="instruction">LD H,A</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="29935"></span>29935</td>
-<td class="instruction">LD DE,23127</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=23127 (attribute buffer location).</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="29938"></span>29938</td>
-<td class="instruction">LD C,3</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=3 (counter; three lines).</td>
-</tr>
-<tr>
-<td class="asm-label">LevelName_ColourLineLoop</td>
-<td class="address-2"><span id="29940"></span>29940</td>
-<td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="29941"></span>29941</td>
-<td class="instruction">LD B,9</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=9 (counter; length of each line).</td>
-</tr>
-<tr>
-<td class="asm-label">LevelName_ColourLoop</td>
-<td class="address-2"><span id="29943"></span>29943</td>
-<td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">DE</span>.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="29944"></span>29944</td>
-<td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="29945"></span>29945</td>
-<td class="instruction">DJNZ <a href="29916.html#29943">LevelName_ColourLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="29916.html#29943">LevelName_ColourLoop</a> until counter is zero.</td>
-</tr>
-<tr>
 <td class="routine-comment" colspan="5">
-<span id="29947"></span>
+<span id="29935"></span>
 <div class="comments">
 <div class="paragraph">
-Move down one line (and reset the position - 9+23=32).
+Colour the space for the name on the panel. It has three lines, which are each 9 characters long.
 </div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="asm-label"></td>
+<td class="address-1"><span id="29935"></span>29935</td>
+<td class="instruction">LD DE,23127</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 23127 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29938"></span>29938</td>
+<td class="instruction">LD C,3</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for 3 lines.</td>
+</tr>
+<tr>
+<td class="asm-label">LevelName_ColourLineLoop</td>
+<td class="address-2"><span id="29940"></span>29940</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the attribute, which is the first byte of the level name.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29941"></span>29941</td>
+<td class="instruction">LD B,9</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 9 characters.</td>
+</tr>
+<tr>
+<td class="asm-label">LevelName_ColourLoop</td>
+<td class="address-2"><span id="29943"></span>29943</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Write the attribute to the attribute buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29944"></span>29944</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Move on to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29945"></span>29945</td>
+<td class="instruction">DJNZ <a href="29916.html#29943">LevelName_ColourLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="29916.html#29943">LevelName_ColourLoop</a> until this line is done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29947"></span>29947</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3"><span class="register">E</span>+=23.</td>
+<td class="comment-1" rowspan="3">Move down one line, and back to the first column (9+23=32).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -327,19 +331,28 @@ Move down one line (and reset the position - 9+23=32).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29951"></span>29951</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="29916.html#29940">LevelName_ColourLineLoop</a> until all three lines are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29952"></span>29952</td>
 <td class="instruction">JR NZ,<a href="29916.html#29940">LevelName_ColourLineLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29916.html#29940">LevelName_ColourLineLoop</a> until <span class="register">C</span> is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29954"></span>
+<div class="comments">
+<div class="paragraph">
+Print the name.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29954"></span>29954</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move past the attribute, to the first character of the name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -351,7 +364,7 @@ Move down one line (and reset the position - 9+23=32).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29956"></span>29956</td>
 <td class="instruction">LD DE,20567</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=20567 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 20567 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -363,13 +376,13 @@ Move down one line (and reset the position - 9+23=32).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29960"></span>29960</td>
 <td class="instruction">LD C,3</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=3 (counter; three lines).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for 3 lines.</td>
 </tr>
 <tr>
 <td class="asm-label">PrintLevelName_Loop</td>
 <td class="address-2"><span id="29962"></span>29962</td>
 <td class="instruction">LD B,9</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=9 (counter; length of each line).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 9 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -382,7 +395,7 @@ Move down one line (and reset the position - 9+23=32).
 <span id="29967"></span>
 <div class="comments">
 <div class="paragraph">
-Move down one line (and reset the position - 9+23=32).
+Move down one line, and back to the first column (9+23=32).
 </div>
 </div>
 </td>
@@ -397,7 +410,7 @@ Move down one line (and reset the position - 9+23=32).
 <td class="asm-label"></td>
 <td class="address-1"><span id="29968"></span>29968</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3"><span class="register">E'</span>+=23.</td>
+<td class="comment-1" rowspan="3">Add 23 to the low byte of the screen position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -416,26 +429,15 @@ Move down one line (and reset the position - 9+23=32).
 <td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="29973"></span>
-<div class="comments">
-<div class="paragraph">
-Have we printed all three lines of the level name yet?
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29973"></span>29973</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="29916.html#29962">PrintLevelName_Loop</a> until all three lines have been printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29974"></span>29974</td>
 <td class="instruction">JR NZ,<a href="29916.html#29962">PrintLevelName_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29916.html#29962">PrintLevelName_Loop</a> until <span class="register">C</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -456,8 +458,8 @@ Next: <a href="29977.html">29977</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/74DC.html">Switch to hexadecimal</a>.</div>

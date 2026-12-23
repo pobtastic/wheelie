@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wheelie: Data at 31744</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Wheelie: Data at 31744. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Data at 31744" />
+<meta property="og:description" content="Wheelie: Data at 31744. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/31744.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/asm/31744.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Wheelie: Data at 31744",
+"name": "Wheelie: Data at 31744",
+"description": "Wheelie: Data at 31744. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Wheelie",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/31744.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Wheelie"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 31744"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/31744.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../wheelie.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30976.html">30976</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31744">Map</a></td>
+<td class="next">
+Next: <a href="32768.html">32768</a>
+</td>
+</tr>
+</table>
+<div class="description">31744: Data: Terrain Patterns</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Each pattern is half a character block (4 pixels) wide, and has 4 bytes: one for every other pixel line. Only bits 0-3 are used. The blocks in <a href="32768.html">Graphics_Terrain</a> are made from these. <a href="26368.html">FillNewAttributeColumn</a> picks the colour from the pattern number.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="31744"></span>
+<div class="comments">
+<div class="paragraph">
+The ground, along with the patterns from <a href="31744.html#32320">Data_TerrainPatterns_RestOfGround</a> onwards. GREEN.
+</div>
+<div class="paragraph">
+The pattern number is also the picture. Each pair of bits is one line, from bits 6-7 for the top line down to bits 0-1 for the bottom one. The higher bit of the pair is the second pixel, and the lower bit is the fourth. The only ground patterns which don't follow this are 14 and 171-177.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TerrainPatterns</td>
+<td class="address-1"><span id="31744"></span>31744</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">0: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-0" src="../../images/udgs/terrain-pattern-0.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31748"></span>31748</td>
+<td class="instruction">DEFB 0,0,0,1</td>
+<td class="comment-1" rowspan="1">1: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-1" src="../../images/udgs/terrain-pattern-1.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31752"></span>31752</td>
+<td class="instruction">DEFB 0,0,0,4</td>
+<td class="comment-1" rowspan="1">2: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-2" src="../../images/udgs/terrain-pattern-2.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31756"></span>31756</td>
+<td class="instruction">DEFB 0,0,0,5</td>
+<td class="comment-1" rowspan="1">3: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-3" src="../../images/udgs/terrain-pattern-3.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31760"></span>31760</td>
+<td class="instruction">DEFB 0,0,1,0</td>
+<td class="comment-1" rowspan="1">4: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-4" src="../../images/udgs/terrain-pattern-4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31764"></span>31764</td>
+<td class="instruction">DEFB 0,0,1,1</td>
+<td class="comment-1" rowspan="1">5: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-5" src="../../images/udgs/terrain-pattern-5.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31768"></span>31768</td>
+<td class="instruction">DEFB 0,0,1,4</td>
+<td class="comment-1" rowspan="1">6: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-6" src="../../images/udgs/terrain-pattern-6.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31772"></span>31772</td>
+<td class="instruction">DEFB 0,0,1,5</td>
+<td class="comment-1" rowspan="1">7: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-7" src="../../images/udgs/terrain-pattern-7.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31776"></span>31776</td>
+<td class="instruction">DEFB 0,0,4,0</td>
+<td class="comment-1" rowspan="1">8: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-8" src="../../images/udgs/terrain-pattern-8.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31780"></span>31780</td>
+<td class="instruction">DEFB 0,0,4,1</td>
+<td class="comment-1" rowspan="1">9: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-9" src="../../images/udgs/terrain-pattern-9.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31784"></span>31784</td>
+<td class="instruction">DEFB 0,0,4,4</td>
+<td class="comment-1" rowspan="1">10: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-10" src="../../images/udgs/terrain-pattern-10.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31788"></span>31788</td>
+<td class="instruction">DEFB 0,0,4,5</td>
+<td class="comment-1" rowspan="1">11: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-11" src="../../images/udgs/terrain-pattern-11.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31792"></span>31792</td>
+<td class="instruction">DEFB 0,0,5,0</td>
+<td class="comment-1" rowspan="1">12: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-12" src="../../images/udgs/terrain-pattern-12.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31796"></span>31796</td>
+<td class="instruction">DEFB 0,0,5,1</td>
+<td class="comment-1" rowspan="1">13: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-13" src="../../images/udgs/terrain-pattern-13.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31800"></span>31800</td>
+<td class="instruction">DEFB 0,5,5,5</td>
+<td class="comment-1" rowspan="1">14: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-14" src="../../images/udgs/terrain-pattern-14.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="31804"></span>
+<div class="comments">
+<div class="paragraph">
+The "ICE" signs, and one of the buses. CYAN.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31804"></span>31804</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">15: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-15" src="../../images/udgs/terrain-pattern-15.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31808"></span>31808</td>
+<td class="instruction">DEFB 12,12,12,12</td>
+<td class="comment-1" rowspan="1">16: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-16" src="../../images/udgs/terrain-pattern-16.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31812"></span>31812</td>
+<td class="instruction">DEFB 12,12,12,0</td>
+<td class="comment-1" rowspan="1">17: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-17" src="../../images/udgs/terrain-pattern-17.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31816"></span>31816</td>
+<td class="instruction">DEFB 7,12,12,12</td>
+<td class="comment-1" rowspan="1">18: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-18" src="../../images/udgs/terrain-pattern-18.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31820"></span>31820</td>
+<td class="instruction">DEFB 12,7,0,0</td>
+<td class="comment-1" rowspan="1">19: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-19" src="../../images/udgs/terrain-pattern-19.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31824"></span>31824</td>
+<td class="instruction">DEFB 11,2,3,2</td>
+<td class="comment-1" rowspan="1">20: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-20" src="../../images/udgs/terrain-pattern-20.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31828"></span>31828</td>
+<td class="instruction">DEFB 3,8,0,0</td>
+<td class="comment-1" rowspan="1">21: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-21" src="../../images/udgs/terrain-pattern-21.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31832"></span>31832</td>
+<td class="instruction">DEFB 12,0,8,0</td>
+<td class="comment-1" rowspan="1">22: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-22" src="../../images/udgs/terrain-pattern-22.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31836"></span>31836</td>
+<td class="instruction">DEFB 12,0,0,0</td>
+<td class="comment-1" rowspan="1">23: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-23" src="../../images/udgs/terrain-pattern-23.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31840"></span>31840</td>
+<td class="instruction">DEFB 8,9,9,9</td>
+<td class="comment-1" rowspan="1">24: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-24" src="../../images/udgs/terrain-pattern-24.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31844"></span>31844</td>
+<td class="instruction">DEFB 9,0,0,0</td>
+<td class="comment-1" rowspan="1">25: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-25" src="../../images/udgs/terrain-pattern-25.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31848"></span>31848</td>
+<td class="instruction">DEFB 15,8,8,8</td>
+<td class="comment-1" rowspan="1">26: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-26" src="../../images/udgs/terrain-pattern-26.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31852"></span>31852</td>
+<td class="instruction">DEFB 8,15,0,0</td>
+<td class="comment-1" rowspan="1">27: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-27" src="../../images/udgs/terrain-pattern-27.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31856"></span>31856</td>
+<td class="instruction">DEFB 3,3,3,3</td>
+<td class="comment-1" rowspan="1">28: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-28" src="../../images/udgs/terrain-pattern-28.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31860"></span>31860</td>
+<td class="instruction">DEFB 3,3,3,0</td>
+<td class="comment-1" rowspan="1">29: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-29" src="../../images/udgs/terrain-pattern-29.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31864"></span>31864</td>
+<td class="instruction">DEFB 15,0,0,12</td>
+<td class="comment-1" rowspan="1">30: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-30" src="../../images/udgs/terrain-pattern-30.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31868"></span>31868</td>
+<td class="instruction">DEFB 0,0,15,0</td>
+<td class="comment-1" rowspan="1">31: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-31" src="../../images/udgs/terrain-pattern-31.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31872"></span>31872</td>
+<td class="instruction">DEFB 0,1,1,1</td>
+<td class="comment-1" rowspan="1">32: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-32" src="../../images/udgs/terrain-pattern-32.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31876"></span>31876</td>
+<td class="instruction">DEFB 15,15,8,8</td>
+<td class="comment-1" rowspan="1">33: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-33" src="../../images/udgs/terrain-pattern-33.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31880"></span>31880</td>
+<td class="instruction">DEFB 15,15,1,1</td>
+<td class="comment-1" rowspan="1">34: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-34" src="../../images/udgs/terrain-pattern-34.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31884"></span>31884</td>
+<td class="instruction">DEFB 15,15,3,3</td>
+<td class="comment-1" rowspan="1">35: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-35" src="../../images/udgs/terrain-pattern-35.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31888"></span>31888</td>
+<td class="instruction">DEFB 0,8,8,8</td>
+<td class="comment-1" rowspan="1">36: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-36" src="../../images/udgs/terrain-pattern-36.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31892"></span>31892</td>
+<td class="instruction">DEFB 1,1,1,1</td>
+<td class="comment-1" rowspan="1">37: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-37" src="../../images/udgs/terrain-pattern-37.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31896"></span>31896</td>
+<td class="instruction">DEFB 8,8,8,8</td>
+<td class="comment-1" rowspan="1">38: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-38" src="../../images/udgs/terrain-pattern-38.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31900"></span>31900</td>
+<td class="instruction">DEFB 15,12,15,15</td>
+<td class="comment-1" rowspan="1">39: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-39" src="../../images/udgs/terrain-pattern-39.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31904"></span>31904</td>
+<td class="instruction">DEFB 15,8,15,15</td>
+<td class="comment-1" rowspan="1">40: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-40" src="../../images/udgs/terrain-pattern-40.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31908"></span>31908</td>
+<td class="instruction">DEFB 15,6,15,15</td>
+<td class="comment-1" rowspan="1">41: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-41" src="../../images/udgs/terrain-pattern-41.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31912"></span>31912</td>
+<td class="instruction">DEFB 15,11,15,15</td>
+<td class="comment-1" rowspan="1">42: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-42" src="../../images/udgs/terrain-pattern-42.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31916"></span>31916</td>
+<td class="instruction">DEFB 15,13,11,15</td>
+<td class="comment-1" rowspan="1">43: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-43" src="../../images/udgs/terrain-pattern-43.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31920"></span>31920</td>
+<td class="instruction">DEFB 15,10,6,15</td>
+<td class="comment-1" rowspan="1">44: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-44" src="../../images/udgs/terrain-pattern-44.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31924"></span>31924</td>
+<td class="instruction">DEFB 0,0,0,15</td>
+<td class="comment-1" rowspan="1">45: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-45" src="../../images/udgs/terrain-pattern-45.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31928"></span>31928</td>
+<td class="instruction">DEFB 15,0,0,15</td>
+<td class="comment-1" rowspan="1">46: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-46" src="../../images/udgs/terrain-pattern-46.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31932"></span>31932</td>
+<td class="instruction">DEFB 15,12,12,15</td>
+<td class="comment-1" rowspan="1">47: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-47" src="../../images/udgs/terrain-pattern-47.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31936"></span>31936</td>
+<td class="instruction">DEFB 15,15,15,15</td>
+<td class="comment-1" rowspan="1">48: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-48" src="../../images/udgs/terrain-pattern-48.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31940"></span>31940</td>
+<td class="instruction">DEFB 11,11,11,11</td>
+<td class="comment-1" rowspan="1">49: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-49" src="../../images/udgs/terrain-pattern-49.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31944"></span>31944</td>
+<td class="instruction">DEFB 8,4,4,4</td>
+<td class="comment-1" rowspan="1">50: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-50" src="../../images/udgs/terrain-pattern-50.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31948"></span>31948</td>
+<td class="instruction">DEFB 1,1,0,0</td>
+<td class="comment-1" rowspan="1">51: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-51" src="../../images/udgs/terrain-pattern-51.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31952"></span>31952</td>
+<td class="instruction">DEFB 15,11,1,0</td>
+<td class="comment-1" rowspan="1">52: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-52" src="../../images/udgs/terrain-pattern-52.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31956"></span>31956</td>
+<td class="instruction">DEFB 15,6,12,0</td>
+<td class="comment-1" rowspan="1">53: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-53" src="../../images/udgs/terrain-pattern-53.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31960"></span>31960</td>
+<td class="instruction">DEFB 15,15,0,0</td>
+<td class="comment-1" rowspan="1">54: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-54" src="../../images/udgs/terrain-pattern-54.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31964"></span>31964</td>
+<td class="instruction">DEFB 15,14,0,0</td>
+<td class="comment-1" rowspan="1">55: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-55" src="../../images/udgs/terrain-pattern-55.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31968"></span>31968</td>
+<td class="instruction">DEFB 15,11,7,0</td>
+<td class="comment-1" rowspan="1">56: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-56" src="../../images/udgs/terrain-pattern-56.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31972"></span>31972</td>
+<td class="instruction">DEFB 14,11,0,0</td>
+<td class="comment-1" rowspan="1">57: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-57" src="../../images/udgs/terrain-pattern-57.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31976"></span>31976</td>
+<td class="instruction">DEFB 4,15,0,0</td>
+<td class="comment-1" rowspan="1">58: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-58" src="../../images/udgs/terrain-pattern-58.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31980"></span>31980</td>
+<td class="instruction">DEFB 8,8,0,0</td>
+<td class="comment-1" rowspan="1">59: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-59" src="../../images/udgs/terrain-pattern-59.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31984"></span>31984</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">60: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-60" src="../../images/udgs/terrain-pattern-60.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="31988"></span>
+<div class="comments">
+<div class="paragraph">
+One of the cars. YELLOW.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31988"></span>31988</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">61: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-61" src="../../images/udgs/terrain-pattern-61.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31992"></span>31992</td>
+<td class="instruction">DEFB 15,11,13,3</td>
+<td class="comment-1" rowspan="1">62: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-62" src="../../images/udgs/terrain-pattern-62.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="31996"></span>31996</td>
+<td class="instruction">DEFB 0,0,0,3</td>
+<td class="comment-1" rowspan="1">63: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-63" src="../../images/udgs/terrain-pattern-63.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32000"></span>32000</td>
+<td class="instruction">DEFB 15,8,7,8</td>
+<td class="comment-1" rowspan="1">64: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-64" src="../../images/udgs/terrain-pattern-64.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32004"></span>32004</td>
+<td class="instruction">DEFB 0,7,8,0</td>
+<td class="comment-1" rowspan="1">65: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-65" src="../../images/udgs/terrain-pattern-65.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32008"></span>32008</td>
+<td class="instruction">DEFB 15,0,15,0</td>
+<td class="comment-1" rowspan="1">66: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-66" src="../../images/udgs/terrain-pattern-66.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32012"></span>32012</td>
+<td class="instruction">DEFB 0,15,0,0</td>
+<td class="comment-1" rowspan="1">67: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-67" src="../../images/udgs/terrain-pattern-67.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32016"></span>32016</td>
+<td class="instruction">DEFB 15,4,15,0</td>
+<td class="comment-1" rowspan="1">68: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-68" src="../../images/udgs/terrain-pattern-68.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32020"></span>32020</td>
+<td class="instruction">DEFB 0,15,1,1</td>
+<td class="comment-1" rowspan="1">69: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-69" src="../../images/udgs/terrain-pattern-69.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32024"></span>32024</td>
+<td class="instruction">DEFB 0,0,8,12</td>
+<td class="comment-1" rowspan="1">70: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-70" src="../../images/udgs/terrain-pattern-70.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32028"></span>32028</td>
+<td class="instruction">DEFB 15,14,5,14</td>
+<td class="comment-1" rowspan="1">71: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-71" src="../../images/udgs/terrain-pattern-71.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32032"></span>32032</td>
+<td class="instruction">DEFB 14,2,14,0</td>
+<td class="comment-1" rowspan="1">72: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-72" src="../../images/udgs/terrain-pattern-72.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32036"></span>32036</td>
+<td class="instruction">DEFB 1,1,1,1</td>
+<td class="comment-1" rowspan="1">73: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-73" src="../../images/udgs/terrain-pattern-73.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32040"></span>32040</td>
+<td class="instruction">DEFB 0,3,4,8</td>
+<td class="comment-1" rowspan="1">74: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-74" src="../../images/udgs/terrain-pattern-74.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32044"></span>32044</td>
+<td class="instruction">DEFB 15,3,15,12</td>
+<td class="comment-1" rowspan="1">75: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-75" src="../../images/udgs/terrain-pattern-75.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32048"></span>32048</td>
+<td class="instruction">DEFB 0,15,0,7</td>
+<td class="comment-1" rowspan="1">76: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-76" src="../../images/udgs/terrain-pattern-76.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32052"></span>32052</td>
+<td class="instruction">DEFB 15,15,15,0</td>
+<td class="comment-1" rowspan="1">77: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-77" src="../../images/udgs/terrain-pattern-77.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32056"></span>32056</td>
+<td class="instruction">DEFB 0,15,0,12</td>
+<td class="comment-1" rowspan="1">78: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-78" src="../../images/udgs/terrain-pattern-78.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32060"></span>32060</td>
+<td class="instruction">DEFB 0,8,4,2</td>
+<td class="comment-1" rowspan="1">79: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-79" src="../../images/udgs/terrain-pattern-79.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32064"></span>32064</td>
+<td class="instruction">DEFB 15,9,15,7</td>
+<td class="comment-1" rowspan="1">80: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-80" src="../../images/udgs/terrain-pattern-80.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32068"></span>
+<div class="comments">
+<div class="paragraph">
+The other bus. RED.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32068"></span>32068</td>
+<td class="instruction">DEFB 1,1,0,1</td>
+<td class="comment-1" rowspan="1">81: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-81" src="../../images/udgs/terrain-pattern-81.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32072"></span>32072</td>
+<td class="instruction">DEFB 0,1,1,1</td>
+<td class="comment-1" rowspan="1">82: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-82" src="../../images/udgs/terrain-pattern-82.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32076"></span>32076</td>
+<td class="instruction">DEFB 15,15,8,8</td>
+<td class="comment-1" rowspan="1">83: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-83" src="../../images/udgs/terrain-pattern-83.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32080"></span>32080</td>
+<td class="instruction">DEFB 15,15,1,1</td>
+<td class="comment-1" rowspan="1">84: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-84" src="../../images/udgs/terrain-pattern-84.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32084"></span>32084</td>
+<td class="instruction">DEFB 15,15,3,3</td>
+<td class="comment-1" rowspan="1">85: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-85" src="../../images/udgs/terrain-pattern-85.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32088"></span>32088</td>
+<td class="instruction">DEFB 0,8,8,8</td>
+<td class="comment-1" rowspan="1">86: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-86" src="../../images/udgs/terrain-pattern-86.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32092"></span>32092</td>
+<td class="instruction">DEFB 1,1,1,1</td>
+<td class="comment-1" rowspan="1">87: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-87" src="../../images/udgs/terrain-pattern-87.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32096"></span>32096</td>
+<td class="instruction">DEFB 8,8,8,8</td>
+<td class="comment-1" rowspan="1">88: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-88" src="../../images/udgs/terrain-pattern-88.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32100"></span>32100</td>
+<td class="instruction">DEFB 15,12,15,15</td>
+<td class="comment-1" rowspan="1">89: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-89" src="../../images/udgs/terrain-pattern-89.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32104"></span>32104</td>
+<td class="instruction">DEFB 15,8,15,15</td>
+<td class="comment-1" rowspan="1">90: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-90" src="../../images/udgs/terrain-pattern-90.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32108"></span>32108</td>
+<td class="instruction">DEFB 15,6,15,15</td>
+<td class="comment-1" rowspan="1">91: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-91" src="../../images/udgs/terrain-pattern-91.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32112"></span>32112</td>
+<td class="instruction">DEFB 15,11,15,15</td>
+<td class="comment-1" rowspan="1">92: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-92" src="../../images/udgs/terrain-pattern-92.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32116"></span>32116</td>
+<td class="instruction">DEFB 15,13,11,15</td>
+<td class="comment-1" rowspan="1">93: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-93" src="../../images/udgs/terrain-pattern-93.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32120"></span>32120</td>
+<td class="instruction">DEFB 15,10,6,15</td>
+<td class="comment-1" rowspan="1">94: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-94" src="../../images/udgs/terrain-pattern-94.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32124"></span>32124</td>
+<td class="instruction">DEFB 0,0,0,15</td>
+<td class="comment-1" rowspan="1">95: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-95" src="../../images/udgs/terrain-pattern-95.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32128"></span>32128</td>
+<td class="instruction">DEFB 15,0,0,15</td>
+<td class="comment-1" rowspan="1">96: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-96" src="../../images/udgs/terrain-pattern-96.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32132"></span>32132</td>
+<td class="instruction">DEFB 15,12,12,15</td>
+<td class="comment-1" rowspan="1">97: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-97" src="../../images/udgs/terrain-pattern-97.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32136"></span>32136</td>
+<td class="instruction">DEFB 15,15,15,15</td>
+<td class="comment-1" rowspan="1">98: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-98" src="../../images/udgs/terrain-pattern-98.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32140"></span>32140</td>
+<td class="instruction">DEFB 11,11,11,11</td>
+<td class="comment-1" rowspan="1">99: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-99" src="../../images/udgs/terrain-pattern-99.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32144"></span>32144</td>
+<td class="instruction">DEFB 8,4,4,4</td>
+<td class="comment-1" rowspan="1">100: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-100" src="../../images/udgs/terrain-pattern-100.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32148"></span>32148</td>
+<td class="instruction">DEFB 1,1,0,0</td>
+<td class="comment-1" rowspan="1">101: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-101" src="../../images/udgs/terrain-pattern-101.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32152"></span>32152</td>
+<td class="instruction">DEFB 15,11,1,0</td>
+<td class="comment-1" rowspan="1">102: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-102" src="../../images/udgs/terrain-pattern-102.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32156"></span>32156</td>
+<td class="instruction">DEFB 15,6,12,0</td>
+<td class="comment-1" rowspan="1">103: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-103" src="../../images/udgs/terrain-pattern-103.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32160"></span>32160</td>
+<td class="instruction">DEFB 15,15,0,0</td>
+<td class="comment-1" rowspan="1">104: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-104" src="../../images/udgs/terrain-pattern-104.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32164"></span>32164</td>
+<td class="instruction">DEFB 15,14,0,0</td>
+<td class="comment-1" rowspan="1">105: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-105" src="../../images/udgs/terrain-pattern-105.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32168"></span>32168</td>
+<td class="instruction">DEFB 15,11,7,0</td>
+<td class="comment-1" rowspan="1">106: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-106" src="../../images/udgs/terrain-pattern-106.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32172"></span>32172</td>
+<td class="instruction">DEFB 14,11,0,0</td>
+<td class="comment-1" rowspan="1">107: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-107" src="../../images/udgs/terrain-pattern-107.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32176"></span>32176</td>
+<td class="instruction">DEFB 4,15,0,0</td>
+<td class="comment-1" rowspan="1">108: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-108" src="../../images/udgs/terrain-pattern-108.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32180"></span>32180</td>
+<td class="instruction">DEFB 8,8,0,0</td>
+<td class="comment-1" rowspan="1">109: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-109" src="../../images/udgs/terrain-pattern-109.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32184"></span>32184</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">110: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-110" src="../../images/udgs/terrain-pattern-110.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32188"></span>
+<div class="comments">
+<div class="paragraph">
+The "GAS" sign, and the other car. MAGENTA.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32188"></span>32188</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+<td class="comment-1" rowspan="1">111: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-111" src="../../images/udgs/terrain-pattern-111.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32192"></span>32192</td>
+<td class="instruction">DEFB 15,11,13,3</td>
+<td class="comment-1" rowspan="1">112: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-112" src="../../images/udgs/terrain-pattern-112.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32196"></span>32196</td>
+<td class="instruction">DEFB 0,0,0,3</td>
+<td class="comment-1" rowspan="1">113: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-113" src="../../images/udgs/terrain-pattern-113.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32200"></span>32200</td>
+<td class="instruction">DEFB 15,8,7,8</td>
+<td class="comment-1" rowspan="1">114: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-114" src="../../images/udgs/terrain-pattern-114.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32204"></span>32204</td>
+<td class="instruction">DEFB 0,7,8,0</td>
+<td class="comment-1" rowspan="1">115: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-115" src="../../images/udgs/terrain-pattern-115.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32208"></span>32208</td>
+<td class="instruction">DEFB 15,0,15,0</td>
+<td class="comment-1" rowspan="1">116: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-116" src="../../images/udgs/terrain-pattern-116.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32212"></span>32212</td>
+<td class="instruction">DEFB 0,15,0,0</td>
+<td class="comment-1" rowspan="1">117: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-117" src="../../images/udgs/terrain-pattern-117.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32216"></span>32216</td>
+<td class="instruction">DEFB 15,4,15,0</td>
+<td class="comment-1" rowspan="1">118: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-118" src="../../images/udgs/terrain-pattern-118.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32220"></span>32220</td>
+<td class="instruction">DEFB 0,15,1,1</td>
+<td class="comment-1" rowspan="1">119: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-119" src="../../images/udgs/terrain-pattern-119.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32224"></span>32224</td>
+<td class="instruction">DEFB 0,0,8,12</td>
+<td class="comment-1" rowspan="1">120: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-120" src="../../images/udgs/terrain-pattern-120.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32228"></span>32228</td>
+<td class="instruction">DEFB 15,14,5,14</td>
+<td class="comment-1" rowspan="1">121: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-121" src="../../images/udgs/terrain-pattern-121.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32232"></span>32232</td>
+<td class="instruction">DEFB 14,2,14,0</td>
+<td class="comment-1" rowspan="1">122: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-122" src="../../images/udgs/terrain-pattern-122.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32236"></span>32236</td>
+<td class="instruction">DEFB 1,1,1,1</td>
+<td class="comment-1" rowspan="1">123: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-123" src="../../images/udgs/terrain-pattern-123.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32240"></span>32240</td>
+<td class="instruction">DEFB 0,3,4,8</td>
+<td class="comment-1" rowspan="1">124: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-124" src="../../images/udgs/terrain-pattern-124.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32244"></span>32244</td>
+<td class="instruction">DEFB 15,3,15,12</td>
+<td class="comment-1" rowspan="1">125: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-125" src="../../images/udgs/terrain-pattern-125.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32248"></span>32248</td>
+<td class="instruction">DEFB 0,15,0,7</td>
+<td class="comment-1" rowspan="1">126: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-126" src="../../images/udgs/terrain-pattern-126.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32252"></span>32252</td>
+<td class="instruction">DEFB 15,15,15,0</td>
+<td class="comment-1" rowspan="1">127: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-127" src="../../images/udgs/terrain-pattern-127.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32256"></span>32256</td>
+<td class="instruction">DEFB 0,15,0,12</td>
+<td class="comment-1" rowspan="1">128: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-128" src="../../images/udgs/terrain-pattern-128.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32260"></span>32260</td>
+<td class="instruction">DEFB 0,8,4,2</td>
+<td class="comment-1" rowspan="1">129: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-129" src="../../images/udgs/terrain-pattern-129.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32264"></span>32264</td>
+<td class="instruction">DEFB 15,9,15,7</td>
+<td class="comment-1" rowspan="1">130: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-130" src="../../images/udgs/terrain-pattern-130.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32268"></span>32268</td>
+<td class="instruction">DEFB 0,7,8,11</td>
+<td class="comment-1" rowspan="1">131: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-131" src="../../images/udgs/terrain-pattern-131.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32272"></span>32272</td>
+<td class="instruction">DEFB 9,7,0,0</td>
+<td class="comment-1" rowspan="1">132: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-132" src="../../images/udgs/terrain-pattern-132.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32276"></span>32276</td>
+<td class="instruction">DEFB 0,1,2,3</td>
+<td class="comment-1" rowspan="1">133: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-133" src="../../images/udgs/terrain-pattern-133.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32280"></span>32280</td>
+<td class="instruction">DEFB 2,2,0,0</td>
+<td class="comment-1" rowspan="1">134: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-134" src="../../images/udgs/terrain-pattern-134.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32284"></span>32284</td>
+<td class="instruction">DEFB 0,8,4,12</td>
+<td class="comment-1" rowspan="1">135: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-135" src="../../images/udgs/terrain-pattern-135.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32288"></span>32288</td>
+<td class="instruction">DEFB 4,4,0,0</td>
+<td class="comment-1" rowspan="1">136: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-136" src="../../images/udgs/terrain-pattern-136.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32292"></span>32292</td>
+<td class="instruction">DEFB 0,15,8,15</td>
+<td class="comment-1" rowspan="1">137: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-137" src="../../images/udgs/terrain-pattern-137.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32296"></span>32296</td>
+<td class="instruction">DEFB 1,15,0,0</td>
+<td class="comment-1" rowspan="1">138: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-138" src="../../images/udgs/terrain-pattern-138.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32300"></span>32300</td>
+<td class="instruction">DEFB 4,0,4,5</td>
+<td class="comment-1" rowspan="1">139: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-139" src="../../images/udgs/terrain-pattern-139.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32304"></span>32304</td>
+<td class="instruction">DEFB 4,0,5,0</td>
+<td class="comment-1" rowspan="1">140: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-140" src="../../images/udgs/terrain-pattern-140.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32308"></span>32308</td>
+<td class="instruction">DEFB 4,0,5,1</td>
+<td class="comment-1" rowspan="1">141: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-141" src="../../images/udgs/terrain-pattern-141.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32312"></span>32312</td>
+<td class="instruction">DEFB 4,0,5,4</td>
+<td class="comment-1" rowspan="1">142: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-142" src="../../images/udgs/terrain-pattern-142.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32316"></span>32316</td>
+<td class="instruction">DEFB 4,0,5,5</td>
+<td class="comment-1" rowspan="1">143: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-143" src="../../images/udgs/terrain-pattern-143.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32320"></span>
+<div class="comments">
+<div class="paragraph">
+The rest of the ground, which follows the same rule as <a href="31744.html">Data_TerrainPatterns</a>. GREEN. Not every combination is needed, so 90 of the ground patterns aren't used by any block.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Data_TerrainPatterns_RestOfGround</td>
+<td class="address-1"><span id="32320"></span>32320</td>
+<td class="instruction">DEFB 4,1,0,0</td>
+<td class="comment-1" rowspan="1">144: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-144" src="../../images/udgs/terrain-pattern-144.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32324"></span>32324</td>
+<td class="instruction">DEFB 4,1,0,1</td>
+<td class="comment-1" rowspan="1">145: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-145" src="../../images/udgs/terrain-pattern-145.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32328"></span>32328</td>
+<td class="instruction">DEFB 4,1,0,4</td>
+<td class="comment-1" rowspan="1">146: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-146" src="../../images/udgs/terrain-pattern-146.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32332"></span>32332</td>
+<td class="instruction">DEFB 4,1,0,5</td>
+<td class="comment-1" rowspan="1">147: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-147" src="../../images/udgs/terrain-pattern-147.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32336"></span>32336</td>
+<td class="instruction">DEFB 4,1,1,0</td>
+<td class="comment-1" rowspan="1">148: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-148" src="../../images/udgs/terrain-pattern-148.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32340"></span>32340</td>
+<td class="instruction">DEFB 4,1,1,1</td>
+<td class="comment-1" rowspan="1">149: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-149" src="../../images/udgs/terrain-pattern-149.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32344"></span>32344</td>
+<td class="instruction">DEFB 4,1,1,4</td>
+<td class="comment-1" rowspan="1">150: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-150" src="../../images/udgs/terrain-pattern-150.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32348"></span>32348</td>
+<td class="instruction">DEFB 4,1,1,5</td>
+<td class="comment-1" rowspan="1">151: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-151" src="../../images/udgs/terrain-pattern-151.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32352"></span>32352</td>
+<td class="instruction">DEFB 4,1,4,0</td>
+<td class="comment-1" rowspan="1">152: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-152" src="../../images/udgs/terrain-pattern-152.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32356"></span>32356</td>
+<td class="instruction">DEFB 4,1,4,1</td>
+<td class="comment-1" rowspan="1">153: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-153" src="../../images/udgs/terrain-pattern-153.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32360"></span>32360</td>
+<td class="instruction">DEFB 4,1,4,4</td>
+<td class="comment-1" rowspan="1">154: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-154" src="../../images/udgs/terrain-pattern-154.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32364"></span>32364</td>
+<td class="instruction">DEFB 4,1,4,5</td>
+<td class="comment-1" rowspan="1">155: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-155" src="../../images/udgs/terrain-pattern-155.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32368"></span>32368</td>
+<td class="instruction">DEFB 4,1,5,0</td>
+<td class="comment-1" rowspan="1">156: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-156" src="../../images/udgs/terrain-pattern-156.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32372"></span>32372</td>
+<td class="instruction">DEFB 4,1,5,1</td>
+<td class="comment-1" rowspan="1">157: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-157" src="../../images/udgs/terrain-pattern-157.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32376"></span>32376</td>
+<td class="instruction">DEFB 4,1,5,4</td>
+<td class="comment-1" rowspan="1">158: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-158" src="../../images/udgs/terrain-pattern-158.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32380"></span>32380</td>
+<td class="instruction">DEFB 4,1,5,5</td>
+<td class="comment-1" rowspan="1">159: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-159" src="../../images/udgs/terrain-pattern-159.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32384"></span>32384</td>
+<td class="instruction">DEFB 4,4,0,0</td>
+<td class="comment-1" rowspan="1">160: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-160" src="../../images/udgs/terrain-pattern-160.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32388"></span>32388</td>
+<td class="instruction">DEFB 4,4,0,1</td>
+<td class="comment-1" rowspan="1">161: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-161" src="../../images/udgs/terrain-pattern-161.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32392"></span>32392</td>
+<td class="instruction">DEFB 4,4,0,4</td>
+<td class="comment-1" rowspan="1">162: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-162" src="../../images/udgs/terrain-pattern-162.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32396"></span>32396</td>
+<td class="instruction">DEFB 4,4,0,5</td>
+<td class="comment-1" rowspan="1">163: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-163" src="../../images/udgs/terrain-pattern-163.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32400"></span>32400</td>
+<td class="instruction">DEFB 4,4,1,0</td>
+<td class="comment-1" rowspan="1">164: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-164" src="../../images/udgs/terrain-pattern-164.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32404"></span>32404</td>
+<td class="instruction">DEFB 4,4,1,1</td>
+<td class="comment-1" rowspan="1">165: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-165" src="../../images/udgs/terrain-pattern-165.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32408"></span>32408</td>
+<td class="instruction">DEFB 4,4,1,4</td>
+<td class="comment-1" rowspan="1">166: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-166" src="../../images/udgs/terrain-pattern-166.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32412"></span>32412</td>
+<td class="instruction">DEFB 4,4,1,5</td>
+<td class="comment-1" rowspan="1">167: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-167" src="../../images/udgs/terrain-pattern-167.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32416"></span>32416</td>
+<td class="instruction">DEFB 4,4,4,0</td>
+<td class="comment-1" rowspan="1">168: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-168" src="../../images/udgs/terrain-pattern-168.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32420"></span>32420</td>
+<td class="instruction">DEFB 4,4,4,1</td>
+<td class="comment-1" rowspan="1">169: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-169" src="../../images/udgs/terrain-pattern-169.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32424"></span>32424</td>
+<td class="instruction">DEFB 4,4,4,4</td>
+<td class="comment-1" rowspan="1">170: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-170" src="../../images/udgs/terrain-pattern-170.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32428"></span>32428</td>
+<td class="instruction">DEFB 0,1,5,5</td>
+<td class="comment-1" rowspan="1">171: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-171" src="../../images/udgs/terrain-pattern-171.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32432"></span>32432</td>
+<td class="instruction">DEFB 0,4,5,5</td>
+<td class="comment-1" rowspan="1">172: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-172" src="../../images/udgs/terrain-pattern-172.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32436"></span>32436</td>
+<td class="instruction">DEFB 1,1,1,1</td>
+<td class="comment-1" rowspan="1">173: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-173" src="../../images/udgs/terrain-pattern-173.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32440"></span>32440</td>
+<td class="instruction">DEFB 1,4,0,0</td>
+<td class="comment-1" rowspan="1">174: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-174" src="../../images/udgs/terrain-pattern-174.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32444"></span>32444</td>
+<td class="instruction">DEFB 1,5,1,0</td>
+<td class="comment-1" rowspan="1">175: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-175" src="../../images/udgs/terrain-pattern-175.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32448"></span>32448</td>
+<td class="instruction">DEFB 1,5,5,5</td>
+<td class="comment-1" rowspan="1">176: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-176" src="../../images/udgs/terrain-pattern-176.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32452"></span>32452</td>
+<td class="instruction">DEFB 4,0,0,0</td>
+<td class="comment-1" rowspan="1">177: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-177" src="../../images/udgs/terrain-pattern-177.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32456"></span>32456</td>
+<td class="instruction">DEFB 4,5,0,4</td>
+<td class="comment-1" rowspan="1">178: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-178" src="../../images/udgs/terrain-pattern-178.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32460"></span>32460</td>
+<td class="instruction">DEFB 4,5,0,5</td>
+<td class="comment-1" rowspan="1">179: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-179" src="../../images/udgs/terrain-pattern-179.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32464"></span>32464</td>
+<td class="instruction">DEFB 4,5,1,0</td>
+<td class="comment-1" rowspan="1">180: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-180" src="../../images/udgs/terrain-pattern-180.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32468"></span>32468</td>
+<td class="instruction">DEFB 4,5,1,1</td>
+<td class="comment-1" rowspan="1">181: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-181" src="../../images/udgs/terrain-pattern-181.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32472"></span>32472</td>
+<td class="instruction">DEFB 4,5,1,4</td>
+<td class="comment-1" rowspan="1">182: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-182" src="../../images/udgs/terrain-pattern-182.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32476"></span>32476</td>
+<td class="instruction">DEFB 4,5,1,5</td>
+<td class="comment-1" rowspan="1">183: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-183" src="../../images/udgs/terrain-pattern-183.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32480"></span>32480</td>
+<td class="instruction">DEFB 4,5,4,0</td>
+<td class="comment-1" rowspan="1">184: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-184" src="../../images/udgs/terrain-pattern-184.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32484"></span>32484</td>
+<td class="instruction">DEFB 4,5,4,1</td>
+<td class="comment-1" rowspan="1">185: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-185" src="../../images/udgs/terrain-pattern-185.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32488"></span>32488</td>
+<td class="instruction">DEFB 4,5,4,4</td>
+<td class="comment-1" rowspan="1">186: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-186" src="../../images/udgs/terrain-pattern-186.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32492"></span>32492</td>
+<td class="instruction">DEFB 4,5,4,5</td>
+<td class="comment-1" rowspan="1">187: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-187" src="../../images/udgs/terrain-pattern-187.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32496"></span>32496</td>
+<td class="instruction">DEFB 4,5,5,0</td>
+<td class="comment-1" rowspan="1">188: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-188" src="../../images/udgs/terrain-pattern-188.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32500"></span>32500</td>
+<td class="instruction">DEFB 4,5,5,1</td>
+<td class="comment-1" rowspan="1">189: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-189" src="../../images/udgs/terrain-pattern-189.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32504"></span>32504</td>
+<td class="instruction">DEFB 4,5,5,4</td>
+<td class="comment-1" rowspan="1">190: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-190" src="../../images/udgs/terrain-pattern-190.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32508"></span>32508</td>
+<td class="instruction">DEFB 4,5,5,5</td>
+<td class="comment-1" rowspan="1">191: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-191" src="../../images/udgs/terrain-pattern-191.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32512"></span>32512</td>
+<td class="instruction">DEFB 5,0,0,0</td>
+<td class="comment-1" rowspan="1">192: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-192" src="../../images/udgs/terrain-pattern-192.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32516"></span>32516</td>
+<td class="instruction">DEFB 5,0,0,1</td>
+<td class="comment-1" rowspan="1">193: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-193" src="../../images/udgs/terrain-pattern-193.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32520"></span>32520</td>
+<td class="instruction">DEFB 5,0,0,4</td>
+<td class="comment-1" rowspan="1">194: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-194" src="../../images/udgs/terrain-pattern-194.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32524"></span>32524</td>
+<td class="instruction">DEFB 5,0,0,5</td>
+<td class="comment-1" rowspan="1">195: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-195" src="../../images/udgs/terrain-pattern-195.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32528"></span>32528</td>
+<td class="instruction">DEFB 5,0,1,0</td>
+<td class="comment-1" rowspan="1">196: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-196" src="../../images/udgs/terrain-pattern-196.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32532"></span>32532</td>
+<td class="instruction">DEFB 5,0,1,1</td>
+<td class="comment-1" rowspan="1">197: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-197" src="../../images/udgs/terrain-pattern-197.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32536"></span>32536</td>
+<td class="instruction">DEFB 5,0,1,4</td>
+<td class="comment-1" rowspan="1">198: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-198" src="../../images/udgs/terrain-pattern-198.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32540"></span>32540</td>
+<td class="instruction">DEFB 5,0,1,5</td>
+<td class="comment-1" rowspan="1">199: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-199" src="../../images/udgs/terrain-pattern-199.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32544"></span>32544</td>
+<td class="instruction">DEFB 5,0,4,0</td>
+<td class="comment-1" rowspan="1">200: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-200" src="../../images/udgs/terrain-pattern-200.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32548"></span>32548</td>
+<td class="instruction">DEFB 5,0,4,1</td>
+<td class="comment-1" rowspan="1">201: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-201" src="../../images/udgs/terrain-pattern-201.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32552"></span>32552</td>
+<td class="instruction">DEFB 5,0,4,4</td>
+<td class="comment-1" rowspan="1">202: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-202" src="../../images/udgs/terrain-pattern-202.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32556"></span>32556</td>
+<td class="instruction">DEFB 5,0,4,5</td>
+<td class="comment-1" rowspan="1">203: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-203" src="../../images/udgs/terrain-pattern-203.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32560"></span>32560</td>
+<td class="instruction">DEFB 5,0,5,0</td>
+<td class="comment-1" rowspan="1">204: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-204" src="../../images/udgs/terrain-pattern-204.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32564"></span>32564</td>
+<td class="instruction">DEFB 5,0,5,1</td>
+<td class="comment-1" rowspan="1">205: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-205" src="../../images/udgs/terrain-pattern-205.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32568"></span>32568</td>
+<td class="instruction">DEFB 5,0,5,4</td>
+<td class="comment-1" rowspan="1">206: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-206" src="../../images/udgs/terrain-pattern-206.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32572"></span>32572</td>
+<td class="instruction">DEFB 5,0,5,5</td>
+<td class="comment-1" rowspan="1">207: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-207" src="../../images/udgs/terrain-pattern-207.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32576"></span>32576</td>
+<td class="instruction">DEFB 5,1,0,0</td>
+<td class="comment-1" rowspan="1">208: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-208" src="../../images/udgs/terrain-pattern-208.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32580"></span>32580</td>
+<td class="instruction">DEFB 5,1,0,1</td>
+<td class="comment-1" rowspan="1">209: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-209" src="../../images/udgs/terrain-pattern-209.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32584"></span>32584</td>
+<td class="instruction">DEFB 5,1,0,4</td>
+<td class="comment-1" rowspan="1">210: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-210" src="../../images/udgs/terrain-pattern-210.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32588"></span>32588</td>
+<td class="instruction">DEFB 5,1,0,5</td>
+<td class="comment-1" rowspan="1">211: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-211" src="../../images/udgs/terrain-pattern-211.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32592"></span>32592</td>
+<td class="instruction">DEFB 5,1,1,0</td>
+<td class="comment-1" rowspan="1">212: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-212" src="../../images/udgs/terrain-pattern-212.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32596"></span>32596</td>
+<td class="instruction">DEFB 5,1,1,1</td>
+<td class="comment-1" rowspan="1">213: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-213" src="../../images/udgs/terrain-pattern-213.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32600"></span>32600</td>
+<td class="instruction">DEFB 5,1,1,4</td>
+<td class="comment-1" rowspan="1">214: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-214" src="../../images/udgs/terrain-pattern-214.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32604"></span>32604</td>
+<td class="instruction">DEFB 5,1,1,5</td>
+<td class="comment-1" rowspan="1">215: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-215" src="../../images/udgs/terrain-pattern-215.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32608"></span>32608</td>
+<td class="instruction">DEFB 5,1,4,0</td>
+<td class="comment-1" rowspan="1">216: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-216" src="../../images/udgs/terrain-pattern-216.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32612"></span>32612</td>
+<td class="instruction">DEFB 5,1,4,1</td>
+<td class="comment-1" rowspan="1">217: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-217" src="../../images/udgs/terrain-pattern-217.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32616"></span>32616</td>
+<td class="instruction">DEFB 5,1,4,4</td>
+<td class="comment-1" rowspan="1">218: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-218" src="../../images/udgs/terrain-pattern-218.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32620"></span>32620</td>
+<td class="instruction">DEFB 5,1,4,5</td>
+<td class="comment-1" rowspan="1">219: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-219" src="../../images/udgs/terrain-pattern-219.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32624"></span>32624</td>
+<td class="instruction">DEFB 5,1,5,0</td>
+<td class="comment-1" rowspan="1">220: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-220" src="../../images/udgs/terrain-pattern-220.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32628"></span>32628</td>
+<td class="instruction">DEFB 5,1,5,1</td>
+<td class="comment-1" rowspan="1">221: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-221" src="../../images/udgs/terrain-pattern-221.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32632"></span>32632</td>
+<td class="instruction">DEFB 5,1,5,4</td>
+<td class="comment-1" rowspan="1">222: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-222" src="../../images/udgs/terrain-pattern-222.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32636"></span>32636</td>
+<td class="instruction">DEFB 5,1,5,5</td>
+<td class="comment-1" rowspan="1">223: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-223" src="../../images/udgs/terrain-pattern-223.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32640"></span>32640</td>
+<td class="instruction">DEFB 5,4,0,0</td>
+<td class="comment-1" rowspan="1">224: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-224" src="../../images/udgs/terrain-pattern-224.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32644"></span>32644</td>
+<td class="instruction">DEFB 5,4,0,1</td>
+<td class="comment-1" rowspan="1">225: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-225" src="../../images/udgs/terrain-pattern-225.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32648"></span>32648</td>
+<td class="instruction">DEFB 5,4,0,4</td>
+<td class="comment-1" rowspan="1">226: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-226" src="../../images/udgs/terrain-pattern-226.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32652"></span>32652</td>
+<td class="instruction">DEFB 5,4,0,5</td>
+<td class="comment-1" rowspan="1">227: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-227" src="../../images/udgs/terrain-pattern-227.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32656"></span>32656</td>
+<td class="instruction">DEFB 5,4,1,0</td>
+<td class="comment-1" rowspan="1">228: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-228" src="../../images/udgs/terrain-pattern-228.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32660"></span>32660</td>
+<td class="instruction">DEFB 5,4,1,1</td>
+<td class="comment-1" rowspan="1">229: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-229" src="../../images/udgs/terrain-pattern-229.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32664"></span>32664</td>
+<td class="instruction">DEFB 5,4,1,4</td>
+<td class="comment-1" rowspan="1">230: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-230" src="../../images/udgs/terrain-pattern-230.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32668"></span>32668</td>
+<td class="instruction">DEFB 5,4,1,5</td>
+<td class="comment-1" rowspan="1">231: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-231" src="../../images/udgs/terrain-pattern-231.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32672"></span>32672</td>
+<td class="instruction">DEFB 5,4,4,0</td>
+<td class="comment-1" rowspan="1">232: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-232" src="../../images/udgs/terrain-pattern-232.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32676"></span>32676</td>
+<td class="instruction">DEFB 5,4,4,1</td>
+<td class="comment-1" rowspan="1">233: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-233" src="../../images/udgs/terrain-pattern-233.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32680"></span>32680</td>
+<td class="instruction">DEFB 5,4,4,4</td>
+<td class="comment-1" rowspan="1">234: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-234" src="../../images/udgs/terrain-pattern-234.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32684"></span>32684</td>
+<td class="instruction">DEFB 5,4,4,5</td>
+<td class="comment-1" rowspan="1">235: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-235" src="../../images/udgs/terrain-pattern-235.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32688"></span>32688</td>
+<td class="instruction">DEFB 5,4,5,0</td>
+<td class="comment-1" rowspan="1">236: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-236" src="../../images/udgs/terrain-pattern-236.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32692"></span>32692</td>
+<td class="instruction">DEFB 5,4,5,1</td>
+<td class="comment-1" rowspan="1">237: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-237" src="../../images/udgs/terrain-pattern-237.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32696"></span>32696</td>
+<td class="instruction">DEFB 5,4,5,4</td>
+<td class="comment-1" rowspan="1">238: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-238" src="../../images/udgs/terrain-pattern-238.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32700"></span>32700</td>
+<td class="instruction">DEFB 5,4,5,5</td>
+<td class="comment-1" rowspan="1">239: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-239" src="../../images/udgs/terrain-pattern-239.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32704"></span>32704</td>
+<td class="instruction">DEFB 5,5,0,0</td>
+<td class="comment-1" rowspan="1">240: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-240" src="../../images/udgs/terrain-pattern-240.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32708"></span>32708</td>
+<td class="instruction">DEFB 5,5,0,1</td>
+<td class="comment-1" rowspan="1">241: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-241" src="../../images/udgs/terrain-pattern-241.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32712"></span>32712</td>
+<td class="instruction">DEFB 5,5,0,4</td>
+<td class="comment-1" rowspan="1">242: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-242" src="../../images/udgs/terrain-pattern-242.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32716"></span>32716</td>
+<td class="instruction">DEFB 5,5,0,5</td>
+<td class="comment-1" rowspan="1">243: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-243" src="../../images/udgs/terrain-pattern-243.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32720"></span>32720</td>
+<td class="instruction">DEFB 5,5,1,0</td>
+<td class="comment-1" rowspan="1">244: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-244" src="../../images/udgs/terrain-pattern-244.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32724"></span>32724</td>
+<td class="instruction">DEFB 5,5,1,1</td>
+<td class="comment-1" rowspan="1">245: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-245" src="../../images/udgs/terrain-pattern-245.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32728"></span>32728</td>
+<td class="instruction">DEFB 5,5,1,4</td>
+<td class="comment-1" rowspan="1">246: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-246" src="../../images/udgs/terrain-pattern-246.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32732"></span>32732</td>
+<td class="instruction">DEFB 5,5,1,5</td>
+<td class="comment-1" rowspan="1">247: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-247" src="../../images/udgs/terrain-pattern-247.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32736"></span>32736</td>
+<td class="instruction">DEFB 5,5,4,0</td>
+<td class="comment-1" rowspan="1">248: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-248" src="../../images/udgs/terrain-pattern-248.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32740"></span>32740</td>
+<td class="instruction">DEFB 5,5,4,1</td>
+<td class="comment-1" rowspan="1">249: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-249" src="../../images/udgs/terrain-pattern-249.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32744"></span>32744</td>
+<td class="instruction">DEFB 5,5,4,4</td>
+<td class="comment-1" rowspan="1">250: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-250" src="../../images/udgs/terrain-pattern-250.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32748"></span>32748</td>
+<td class="instruction">DEFB 5,5,4,5</td>
+<td class="comment-1" rowspan="1">251: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-251" src="../../images/udgs/terrain-pattern-251.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32752"></span>32752</td>
+<td class="instruction">DEFB 5,5,5,0</td>
+<td class="comment-1" rowspan="1">252: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-252" src="../../images/udgs/terrain-pattern-252.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32756"></span>32756</td>
+<td class="instruction">DEFB 5,5,5,1</td>
+<td class="comment-1" rowspan="1">253: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-253" src="../../images/udgs/terrain-pattern-253.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32760"></span>32760</td>
+<td class="instruction">DEFB 5,5,5,4</td>
+<td class="comment-1" rowspan="1">254: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-254" src="../../images/udgs/terrain-pattern-254.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32764"></span>32764</td>
+<td class="instruction">DEFB 5,5,5,5</td>
+<td class="comment-1" rowspan="1">255: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="terrain-pattern-255" src="../../images/udgs/terrain-pattern-255.png" /></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30976.html">30976</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31744">Map</a></td>
+<td class="next">
+Next: <a href="32768.html">32768</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
+<div><a href="../../asm/7C00.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

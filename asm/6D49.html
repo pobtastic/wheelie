@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,247 +95,352 @@ Next: <a href="6D96.html">6D96</a>
 </td>
 </tr>
 </table>
-<div class="description">6D49: Routine at 6D49</div>
+<div class="description">6D49: Play Engine Sound</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="6AAC.html">6AAC</a> and <a href="76D7.html">Handler_GhostRider</a>.
+Used by the routines at <a href="6AAC.html">MovePlayerLeft</a> and <a href="76D7.html">Handler_Objects</a>.
+</div>
+<div class="paragraph">
+Fills the rest of the frame with sound. This doesn't return, because <a href="EC00.html">FrameSyncCheck</a> jumps to the game loop as soon as the next frame starts.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">PlayEngineSound</td>
 <td class="address-2"><span id="6d49"></span>6D49</td>
 <td class="instruction">LD A,($5C78)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a>.</td>
+<td class="comment-1" rowspan="3">Set *<a href="785A.html">FrameCount</a> to the value which *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a> will have when the next frame starts.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d4c"></span>6D4C</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d4d"></span>6D4D</td>
 <td class="instruction">LD ($785A),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="785A.html">FrameCount</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="6d50"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="6C00.html">Game_Loop</a>, <a href="6E18.html">Handler_GameOver</a> and <a href="763C.html">Handler_Fuel</a>.
+This entry point is used by the routines at <a href="6C00.html">Game_Loop</a>, <a href="6E18.html">Handler_PlayerCrash</a> and <a href="763C.html">Handler_Fuel</a>.
+</div>
+<div class="paragraph">
+Pick between noise and the engine. Whichever it is plays in an endless loop, which only stops when <a href="EC00.html">FrameSyncCheck</a> finds that the next frame has started.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">PlayEngineSound_TestAction</td>
 <td class="address-2"><span id="6d50"></span>6D50</td>
 <td class="instruction">LD HL,$782A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="782A.html">Action</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="782A.html">Action</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d53"></span>6D53</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="6D49.html#6d5e">6D5E</a> if *<span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="6D49.html#6d5e">PlayNoise</a> if the player has crashed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d54"></span>6D54</td>
 <td class="instruction">AND A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d55"></span>6D55</td>
-<td class="instruction">JR NZ,<a href="6D49.html#6d5e">$6D5E</a></td>
+<td class="instruction">JR NZ,<a href="6D49.html#6d5e">PlayNoise</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d57"></span>6D57</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="6D49.html#6d77">PlayEngine</a> if *<a href="7829.html">BrakingFlag</a> is zero (the player isn't braking).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d58"></span>6D58</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="6D49.html#6d77">6D77</a> if *<span class="register">HL</span> is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d59"></span>6D59</td>
 <td class="instruction">AND A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d5a"></span>6D5A</td>
-<td class="instruction">JR Z,<a href="6D49.html#6d77">$6D77</a></td>
+<td class="instruction">JR Z,<a href="6D49.html#6d77">PlayEngine</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d5c"></span>6D5C</td>
 <td class="instruction">LD A,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=02.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 02, for the sound of the brakes.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6d5e"></span>
+<div class="comments">
+<div class="paragraph">
+Play noise for crashing or braking. Bits 0-2 of <span class="register">A</span> also set the border, so it's RED while the player is braking.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/brakes.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/brakes.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayNoise</td>
 <td class="address-2"><span id="6d5e"></span>6D5E</td>
 <td class="instruction">LD L,$CC</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=CC.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="78CC.html">Data_EngineSound</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d60"></span>6D60</td>
 <td class="instruction">LD B,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=02.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 02 notes.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6d62"></span>
+<div class="comments">
+<div class="paragraph">
+Each note is a length, followed by a delay which sets the pitch.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayNoise_NoteLoop</td>
 <td class="address-2"><span id="6d62"></span>6D62</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the length of the note.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d63"></span>6D63</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the delay.</td>
 </tr>
 <tr>
+<td class="asm-label">PlayNoise_CycleLoop</td>
 <td class="address-2"><span id="6d64"></span>6D64</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the delay.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d65"></span>6D65</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">OUT FE</td>
+<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker (port FE).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d67"></span>6D67</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip bits 4.</td>
+<td class="comment-1" rowspan="1">Flip the speaker bit (bit 4) for next time.</td>
 </tr>
 <tr>
+<td class="asm-label">PlayNoise_DelayLoop</td>
 <td class="address-2"><span id="6d69"></span>6D69</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="2">Count the delay down to zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d6a"></span>6D6A</td>
-<td class="instruction">JR NZ,<a href="6D49.html#6d69">$6D69</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6D49.html#6d69">6D69</a> until <span class="register">E</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="6D49.html#6d69">PlayNoise_DelayLoop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d6c"></span>6D6C</td>
 <td class="instruction">CALL <a href="EC00.html">FrameSyncCheck</a></td>
 <td class="comment-1" rowspan="1">Call <a href="EC00.html">FrameSyncCheck</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d6f"></span>6D6F</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="6D49.html#6d64">PlayNoise_CycleLoop</a> until the note has finished.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d70"></span>6D70</td>
-<td class="instruction">JR NZ,<a href="6D49.html#6d64">$6D64</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6D49.html#6d64">6D64</a> until <span class="register">D</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="6D49.html#6d64">PlayNoise_CycleLoop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d72"></span>6D72</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next note.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d73"></span>6D73</td>
-<td class="instruction">DJNZ <a href="6D49.html#6d62">$6D62</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6D49.html#6d62">6D62</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="6D49.html#6d62">PlayNoise_NoteLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the note counter by one and loop back to <a href="6D49.html#6d62">PlayNoise_NoteLoop</a> until both notes have been played.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d75"></span>6D75</td>
-<td class="instruction">JR <a href="6D49.html#6d5e">$6D5E</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6D49.html#6d5e">6D5E</a>.</td>
+<td class="instruction">JR <a href="6D49.html#6d5e">PlayNoise</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6D49.html#6d5e">PlayNoise</a> to start again.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6d77"></span>
+<div class="comments">
+<div class="paragraph">
+The bike is running normally, so play the engine. The pitch depends on the revs.
+</div>
+<div class="paragraph">
+This is from a standing start, up to full speed.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/engine.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/engine.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayEngine</td>
 <td class="address-2"><span id="6d77"></span>6D77</td>
 <td class="instruction">LD A,($7835)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7835.html">7835</a>.</td>
+<td class="comment-1" rowspan="3">Set <span class="register">C</span> to *<a href="7835.html">EngineRevs</a> minus 9B. This gets smaller as the revs rise, which makes the pitch higher.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d7a"></span>6D7A</td>
 <td class="instruction">SUB $9B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=9B.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d7c"></span>6D7C</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6d7d"></span>
+<div class="comments">
+<div class="paragraph">
+Every byte of <a href="78CC.html">Data_EngineSound</a> is used as a delay here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayEngine_Loop</td>
 <td class="address-2"><span id="6d7d"></span>6D7D</td>
 <td class="instruction">LD D,$14</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=14.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">D</span> for 14 delays.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d7f"></span>6D7F</td>
 <td class="instruction">LD L,$CC</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=CC.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="78CC.html">Data_EngineSound</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d81"></span>6D81</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Start with the speaker off, and the border set to BLACK.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6d82"></span>
+<div class="comments">
+<div class="paragraph">
+Flip the speaker once for each delay.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayEngine_NoteLoop</td>
 <td class="address-2"><span id="6d82"></span>6D82</td>
 <td class="instruction">LD B,C</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the number of times to repeat the delay.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d83"></span>6D83</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">OUT FE</td>
+<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker (port FE).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d85"></span>6D85</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip bits 4.</td>
+<td class="comment-1" rowspan="1">Flip the speaker bit (bit 4) for next time.</td>
 </tr>
 <tr>
+<td class="asm-label">PlayEngine_CycleLoop</td>
 <td class="address-2"><span id="6d87"></span>6D87</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the delay.</td>
 </tr>
 <tr>
+<td class="asm-label">PlayEngine_DelayLoop</td>
 <td class="address-2"><span id="6d88"></span>6D88</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="2">Count the delay down to zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d89"></span>6D89</td>
-<td class="instruction">JR NZ,<a href="6D49.html#6d88">$6D88</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6D49.html#6d88">6D88</a> until <span class="register">E</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="6D49.html#6d88">PlayEngine_DelayLoop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d8b"></span>6D8B</td>
 <td class="instruction">CALL <a href="EC00.html">FrameSyncCheck</a></td>
 <td class="comment-1" rowspan="1">Call <a href="EC00.html">FrameSyncCheck</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d8e"></span>6D8E</td>
-<td class="instruction">DJNZ <a href="6D49.html#6d87">$6D87</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="6D49.html#6d87">6D87</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="6D49.html#6d87">PlayEngine_CycleLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the repeat counter by one and loop back to <a href="6D49.html#6d87">PlayEngine_CycleLoop</a> until it's zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d90"></span>6D90</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next delay.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d91"></span>6D91</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="6D49.html#6d82">PlayEngine_NoteLoop</a> until all of the delays have been used.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d92"></span>6D92</td>
-<td class="instruction">JR NZ,<a href="6D49.html#6d82">$6D82</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6D49.html#6d82">6D82</a> until <span class="register">D</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="6D49.html#6d82">PlayEngine_NoteLoop</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6d94"></span>6D94</td>
-<td class="instruction">JR <a href="6D49.html#6d7d">$6D7D</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6D49.html#6d7d">6D7D</a>.</td>
+<td class="instruction">JR <a href="6D49.html#6d7d">PlayEngine_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6D49.html#6d7d">PlayEngine_Loop</a> to start again.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -350,8 +455,8 @@ Next: <a href="6D96.html">6D96</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/27977.html">Switch to decimal</a>.</div>

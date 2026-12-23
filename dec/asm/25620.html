@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,13 +95,16 @@ Next: <a href="25636.html">25636</a>
 </td>
 </tr>
 </table>
-<div class="description">25620: Set Random Number Seed?</div>
+<div class="description">25620: Set Random Number Seed</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
 Used by the routine at <a href="59406.html">InitialiseGame</a>.
+</div>
+<div class="paragraph">
+Uses the frame counter to pick a random place to start from in <a href="30976.html">Table_RandomNumbers</a>.
 </div>
 </div>
 </td>
@@ -110,33 +113,47 @@ Used by the routine at <a href="59406.html">InitialiseGame</a>.
 <td class="asm-label">SetRandomNumberSeed</td>
 <td class="address-2"><span id="25620"></span>25620</td>
 <td class="instruction">LD HL,(23672)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25623"></span>25623</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="6"><span class="register">H</span>=random number between 121-123.</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the frame counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25624"></span>25624</td>
 <td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25626"></span>25626</td>
 <td class="instruction">JR NZ,<a href="25620.html#25629">SkipNonZero</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="25620.html#25629">SkipNonZero</a> if this isn't zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25628"></span>25628</td>
 <td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Use 1 instead of zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25629"></span>
+<div class="comments">
+<div class="paragraph">
+Convert this to a page from 121 to 123.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">SkipNonZero</td>
 <td class="address-2"><span id="25629"></span>25629</td>
 <td class="instruction">ADD A,120</td>
+<td class="comment-1" rowspan="2">Add 120, and store the page in <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -147,7 +164,7 @@ Used by the routine at <a href="59406.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="25632"></span>25632</td>
 <td class="instruction">LD (30750),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30750.html">RandomNumberSeed</a>.</td>
+<td class="comment-1" rowspan="1">Write the position to *<a href="30750.html">RandomNumberSeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -168,8 +185,8 @@ Next: <a href="25636.html">25636</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6414.html">Switch to hexadecimal</a>.</div>

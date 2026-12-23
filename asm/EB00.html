@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Wheelie: Data at EB00</title>
+<title>Wheelie: Routine at EB00</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Wheelie: Data at EB00. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Wheelie: Data at EB00" />
-<meta property="og:description" content="Wheelie: Data at EB00. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Wheelie: Routine at EB00. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Routine at EB00" />
+<meta property="og:description" content="Wheelie: Routine at EB00. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/EB00.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Wheelie: Data at EB00",
-"name": "Wheelie: Data at EB00",
-"description": "Wheelie: Data at EB00. Complete ZX Spectrum RAM disassembly.",
+"headline": "Wheelie: Routine at EB00",
+"name": "Wheelie: Routine at EB00",
+"description": "Wheelie: Routine at EB00. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at EB00"
+"name": "Routine at EB00"
 ,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/EB00.html"
 }
 ]
@@ -75,13 +75,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-b">
+<body class="Asm-c">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -91,71 +91,339 @@ Prev: <a href="E900.html">E900</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#eb00">Map</a></td>
 <td class="next">
-Next: <a href="EB43.html">EB43</a>
+Next: <a href="EB41.html">EB41</a>
 </td>
 </tr>
 </table>
-<div class="description">EB00: User-Defined Keys Input</div>
+<div class="description">EB00: Get User-Defined Keys Input</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Reads the player's input when using either the AGF interface or keys chosen by the player.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">The player's input</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb00"></span>
+<div class="comments">
+<div class="paragraph">
+Set the keyboard up to read the next keypress.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="asm-label">UserDefinedKeysInput</td>
-<td class="address-1"><span id="eb00"></span>EB00</td>
-<td class="instruction">DEFB $FD,$36,$07,$00,$FD,$CB,$30,$DE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="address-2"><span id="eb00"></span>EB00</td>
+<td class="instruction">LD (IY+$07),$00</td>
+<td class="comment-1" rowspan="1">Write 00 (cursor type "C", "K" or "L") to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C41.html">MODE</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb04"></span>EB04</td>
+<td class="instruction">SET 3,(IY+$30)</td>
+<td class="comment-1" rowspan="1">Set CAPS LOCK on, using bit 3 of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C6A.html">FLAGS2</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb08"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the last key pressed, or use 00 if there hasn't been a new one.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb08"></span>EB08</td>
-<td class="instruction">DEFB $21,$3B,$5C,$AF,$CB,$6E,$CB,$AE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">LD HL,$5C3B</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3B.html">FLAGS</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb0b"></span>EB0B</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Start with no key being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb0c"></span>EB0C</td>
+<td class="instruction">BIT 5,(HL)</td>
+<td class="comment-1" rowspan="1">Test if a new key has been pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb0e"></span>EB0E</td>
+<td class="instruction">RES 5,(HL)</td>
+<td class="comment-1" rowspan="1">Reset the "new key" flag, ready for the next keypress.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb10"></span>EB10</td>
-<td class="instruction">DEFB $2E,$08,$28,$01,$7E,$21,$53,$78</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">LD L,$08</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C08.html">LAST_K</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb12"></span>EB12</td>
+<td class="instruction">JR Z,<a href="EB00.html#eb15">UserDefinedKeysInput_TestLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="EB00.html#eb15">UserDefinedKeysInput_TestLeft</a> if there isn't a new keypress.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb14"></span>EB14</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the key which was pressed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb15"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the key to each of the controls chosen by the player. The directions are described at <a href="7828.html">PlayerInput</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UserDefinedKeysInput_TestLeft</td>
+<td class="address-2"><span id="eb15"></span>EB15</td>
+<td class="instruction">LD HL,$7853</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7853.html">UserDefinedKeyMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb18"></span>EB18</td>
-<td class="instruction">DEFB $06,$00,$00,$00,$00,$00,$00,$BE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1">Start with no directions set in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb1a"></span>EB1A</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="5">No operation.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb1b"></span>EB1B</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb1c"></span>EB1C</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb1d"></span>EB1D</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb1e"></span>EB1E</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb1f"></span>EB1F</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EB00.html#eb24">UserDefinedKeysInput_TestRight</a> if this isn't the key for left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb20"></span>EB20</td>
-<td class="instruction">DEFB $20,$02,$06,$02,$2C,$BE,$20,$02</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="EB00.html#eb24">UserDefinedKeysInput_TestRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb22"></span>EB22</td>
+<td class="instruction">LD B,$02</td>
+<td class="comment-1" rowspan="1">Set the direction to left (02).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb24"></span>
+<div class="comments">
+<div class="paragraph">
+Test the key for right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UserDefinedKeysInput_TestRight</td>
+<td class="address-2"><span id="eb24"></span>EB24</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move to the next control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb25"></span>EB25</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EB00.html#eb2a">UserDefinedKeysInput_TestUp</a> if this isn't the key for right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb26"></span>EB26</td>
+<td class="instruction">JR NZ,<a href="EB00.html#eb2a">UserDefinedKeysInput_TestUp</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb28"></span>EB28</td>
-<td class="instruction">DEFB $06,$01,$2C,$BE,$20,$02,$06,$08</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">LD B,$01</td>
+<td class="comment-1" rowspan="1">Set the direction to right (01).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb2a"></span>
+<div class="comments">
+<div class="paragraph">
+Test the key for up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UserDefinedKeysInput_TestUp</td>
+<td class="address-2"><span id="eb2a"></span>EB2A</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move to the next control.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="eb30"></span>EB30</td>
-<td class="instruction">DEFB $2C,$BE,$20,$02,$06,$04,$2C,$BE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="address-1"><span id="eb2b"></span>EB2B</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EB00.html#eb30">UserDefinedKeysInput_TestDown</a> if this isn't the key for up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb2c"></span>EB2C</td>
+<td class="instruction">JR NZ,<a href="EB00.html#eb30">UserDefinedKeysInput_TestDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb2e"></span>EB2E</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set the direction to up (08).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb30"></span>
+<div class="comments">
+<div class="paragraph">
+Test the key for down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UserDefinedKeysInput_TestDown</td>
+<td class="address-2"><span id="eb30"></span>EB30</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move to the next control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb31"></span>EB31</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EB00.html#eb36">UserDefinedKeysInput_TestFreeze</a> if this isn't the key for down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb32"></span>EB32</td>
+<td class="instruction">JR NZ,<a href="EB00.html#eb36">UserDefinedKeysInput_TestFreeze</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb34"></span>EB34</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1">Set the direction to down (04).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb36"></span>
+<div class="comments">
+<div class="paragraph">
+Test the key for freeze.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UserDefinedKeysInput_TestFreeze</td>
+<td class="address-2"><span id="eb36"></span>EB36</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move to the next control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb37"></span>EB37</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="EB00.html#eb3c">UserDefinedKeysInput_Combine</a> if this isn't the key for freeze.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb38"></span>EB38</td>
-<td class="instruction">DEFB $20,$02,$06,$10,$2C,$7E,$B0,$70</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="EB00.html#eb3c">UserDefinedKeysInput_Combine</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb3a"></span>EB3A</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1">Set the input to freeze (10).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="eb3c"></span>
+<div class="comments">
+<div class="paragraph">
+Combine this with the previous input, so that each keypress is returned twice.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UserDefinedKeysInput_Combine</td>
+<td class="address-2"><span id="eb3c"></span>EB3C</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7858.html">PreviousKeysInput</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb3d"></span>EB3D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Fetch the previous input, and add the new input to it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb3e"></span>EB3E</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb3f"></span>EB3F</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1">Store only the new input, ready for the next time.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="eb40"></span>EB40</td>
-<td class="instruction">DEFB $C9,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -165,13 +433,13 @@ Prev: <a href="E900.html">E900</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#eb00">Map</a></td>
 <td class="next">
-Next: <a href="EB43.html">EB43</a>
+Next: <a href="EB41.html">EB41</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/60160.html">Switch to decimal</a>.</div>

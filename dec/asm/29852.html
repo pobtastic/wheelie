@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -103,6 +103,9 @@ Next: <a href="29865.html">29865</a>
 <div class="paragraph">
 Used by the routines at <a href="30122.html">PrintGameDisplay</a>, <a href="59406.html">InitialiseGame</a>, <a href="60387.html">ClearScreen_Pause</a> and <a href="60587.html">CheckPassword</a>.
 </div>
+<div class="paragraph">
+Clears both the screen and the attributes.
+</div>
 </div>
 </td>
 </tr>
@@ -110,25 +113,35 @@ Used by the routines at <a href="30122.html">PrintGameDisplay</a>, <a href="5940
 <td class="asm-label">ClearScreen</td>
 <td class="address-2"><span id="29852"></span>29852</td>
 <td class="instruction">LD HL,16384</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="16384.html">16384</a> (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 16384 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29855"></span>29855</td>
 <td class="instruction">LD (HL),L</td>
-<td class="comment-1" rowspan="1">Write 0 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write 0 to the first byte. The low byte of the address is used for this, as it's already zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29856"></span>
+<div class="comments">
+<div class="paragraph">
+Copy each byte to the next one along, so that the zero spreads through the whole screen. This copies one byte more than it needs to, so it also clears the first byte after the attribute buffer.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29856"></span>29856</td>
 <td class="instruction">LD BC,6912</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=6912.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">BC</span> of 6912 bytes.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29859"></span>29859</td>
 <td class="instruction">LD D,H</td>
-<td class="comment-1" rowspan="3"><span class="register">DE</span>=<span class="register">HL</span>+1.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the byte after <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,7 +157,7 @@ Used by the routines at <a href="30122.html">PrintGameDisplay</a>, <a href="5940
 <td class="asm-label"></td>
 <td class="address-1"><span id="29862"></span>29862</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy 0 across both the screen and attribute buffers.</td>
+<td class="comment-1" rowspan="1">Clear the screen and attribute buffers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -165,8 +178,8 @@ Next: <a href="29865.html">29865</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/749C.html">Switch to hexadecimal</a>.</div>

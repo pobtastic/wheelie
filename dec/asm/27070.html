@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,58 +95,89 @@ Next: <a href="27122.html">27122</a>
 </td>
 </tr>
 </table>
-<div class="description">27070: Routine at 69BE</div>
+<div class="description">27070: Get Vertical Movement</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Returns whether leaving this terrain section moves up a row (255), down a row (1), or stays on the same row (0).
 </div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Terrain section pointer</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Vertical movement</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">GetVerticalMovement</td>
 <td class="address-2"><span id="27070"></span>27070</td>
 <td class="instruction">LD DE,2</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0002.</td>
+<td class="comment-1" rowspan="2">Move to the third byte of the terrain section.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27073"></span>27073</td>
 <td class="instruction">ADD HL,DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27074"></span>27074</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the third byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27075"></span>27075</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="1">Rotate the "up" bit (bit 7) into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27076"></span>27076</td>
 <td class="instruction">SBC A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 255 if the "up" bit was set, or 0 if not.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27077"></span>27077</td>
 <td class="instruction">RET C</td>
-<td class="comment-1" rowspan="1">Return if {} is lower.</td>
+<td class="comment-1" rowspan="1">Return if this section moves up a row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27078"></span>27078</td>
 <td class="instruction">BIT 6,(HL)</td>
-<td class="comment-1" rowspan="2">Return if bit 6 of *<span class="register">HL</span> is zero.</td>
+<td class="comment-1" rowspan="2">Return if this section stays on the same row (the "down" bit, bit 6, isn't set).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27080"></span>27080</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27081"></span>27081</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 1, to move down a row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27082"></span>27082</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -156,131 +187,173 @@ Next: <a href="27122.html">27122</a>
 <span id="27083"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="27136.html">27136</a> and <a href="27308.html">27308</a>.
+This entry point is used by the routines at <a href="27136.html">MovePlayerRight</a> and <a href="27308.html">MovePlayerLeft</a>.
+</div>
+<div class="paragraph">
+Moves the player on to the next part of the level. <span class="register">BC</span> is 0001 when moving right, or 65535 when moving left.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">MoveToNextTerrain</td>
 <td class="address-2"><span id="27083"></span>27083</td>
-<td class="instruction">CALL <a href="27070.html#27070">27070</a></td>
-<td class="comment-1" rowspan="1">Call <a href="27070.html">27070</a>.</td>
+<td class="instruction">CALL <a href="27070.html#27070">GetVerticalMovement</a></td>
+<td class="comment-1" rowspan="1">Call <a href="27070.html">GetVerticalMovement</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27086"></span>27086</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the vertical movement in <span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27087"></span>27087</td>
 <td class="instruction">LD HL,(30766)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="30766.html">LevelProgressPointer</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the player's level position from *<a href="30766.html">LevelProgressPointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27090"></span>27090</td>
 <td class="instruction">ADD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="2">Move up or down a row, if needed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27091"></span>27091</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27092"></span>27092</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="1">Move one column left or right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27093"></span>27093</td>
 <td class="instruction">CP H</td>
-<td class="comment-1" rowspan="2">Jump to <a href="27070.html#27101">27101</a> if <span class="register">A</span> is equal to <span class="register">H</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27070.html#27101">MoveToNextTerrain_LookUp</a> if the player is still in the same group of 5 rows.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27094"></span>27094</td>
-<td class="instruction">JR Z,<a href="27070.html#27101">27101</a></td>
+<td class="instruction">JR Z,<a href="27070.html#27101">MoveToNextTerrain_LookUp</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="27096"></span>
+<div class="comments">
+<div class="paragraph">
+The player has gone past the side of the level buffer, which has already moved <span class="register">H</span> by one row. Move it another 4, to the same row in the other group of 5 rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27096"></span>27096</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="3">Multiply the direction by 4.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27097"></span>27097</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27098"></span>27098</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27099"></span>27099</td>
 <td class="instruction">ADD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="2">Add this to the row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27100"></span>27100</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="27101"></span>
+<div class="comments">
+<div class="paragraph">
+Pick the routes, using the direction and the vertical movement.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveToNextTerrain_LookUp</td>
 <td class="address-2"><span id="27101"></span>27101</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the direction (0 for right or 255 for left).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27102"></span>27102</td>
 <td class="instruction">AND %00000011</td>
 <td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27104"></span>27104</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Add one, which gives 1 for right or 4 for left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27105"></span>27105</td>
 <td class="instruction">ADD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Add the vertical movement, and keep a copy in <span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27106"></span>27106</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27107"></span>27107</td>
-<td class="instruction">CALL <a href="28514.html">28514</a></td>
-<td class="comment-1" rowspan="1">Call <a href="28514.html">28514</a>.</td>
+<td class="instruction">CALL <a href="28514.html">StoreLevelProgress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="28514.html">StoreLevelProgress</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27110"></span>27110</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Multiply this by 3, as there are three routes for each.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27111"></span>27111</td>
 <td class="instruction">ADD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27112"></span>27112</td>
-<td class="instruction">CALL <a href="27030.html">27030</a></td>
-<td class="comment-1" rowspan="1">Call <a href="27030.html">27030</a>.</td>
+<td class="instruction">CALL <a href="27030.html">GetTerrainSection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="27030.html">GetTerrainSection</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27115"></span>27115</td>
 <td class="instruction">LD (30769),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30769.html">30769</a>.</td>
+<td class="comment-1" rowspan="1">Write the new terrain section to *<a href="30769.html">TerrainSectionPointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27118"></span>27118</td>
 <td class="instruction">LD A,(30768)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30768.html">30768</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="30768.html">TerrainSectionPosition</a> for the calling routine.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27121"></span>27121</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -298,8 +371,8 @@ Next: <a href="27122.html">27122</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/69BE.html">Switch to hexadecimal</a>.</div>

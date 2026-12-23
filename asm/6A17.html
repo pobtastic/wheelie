@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,71 +95,87 @@ Next: <a href="6A27.html">6A27</a>
 </td>
 </tr>
 </table>
-<div class="description">6A17: Routine at 6A17</div>
+<div class="description">6A17: Add Speed To Pointer</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="6AAC.html">6AAC</a>.
+Used by the routine at <a href="6AAC.html">MovePlayerLeft</a>.
+</div>
+<div class="paragraph">
+Only reached from <a href="6AAC.html#6ac5">MovePlayerLeft_AddSpeed</a>, which nothing jumps to.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">AddSpeedToPointer</td>
 <td class="address-2"><span id="6a17"></span>6A17</td>
-<td class="instruction">AND $7F</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a19"></span>6A19</td>
 <td class="instruction">SUB $02</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Subtract 02, without going below 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a1b"></span>6A1B</td>
-<td class="instruction">JR NC,<a href="6A17.html#6a1e">$6A1E</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NC,<a href="6A17.html#6a1e">AddSpeedToPointer_Add</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a1d"></span>6A1D</td>
 <td class="instruction">XOR A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">AddSpeedToPointer_Add</td>
 <td class="address-2"><span id="6a1e"></span>6A1E</td>
 <td class="instruction">SRL A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Divide this by 04.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a20"></span>6A20</td>
 <td class="instruction">SRL A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a22"></span>6A22</td>
 <td class="instruction">ADD A,L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Add the result to <span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a23"></span>6A23</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a24"></span>6A24</td>
 <td class="instruction">ADC A,H</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a25"></span>6A25</td>
 <td class="instruction">SUB L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a26"></span>6A26</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="6A27.html">UpdatePlayerPosition</a>.
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -174,8 +190,8 @@ Next: <a href="6A27.html">6A27</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/27159.html">Switch to decimal</a>.</div>

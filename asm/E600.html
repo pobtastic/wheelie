@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -95,333 +95,537 @@ Next: <a href="E800.html">E800</a>
 </td>
 </tr>
 </table>
-<div class="description">E600: Data block at E600</div>
+<div class="description">E600: Table: Level Objects</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The objects for each level. <a href="7200.html">InitialiseNewLevel</a> copies these to <a href="FA00.html">Objects</a> for every section of the level, and then picks where each one goes at random. There are 08 objects per level, and each one is 08 bytes. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">Bit 7: not used or removed, bit 6: moving left, bit 5: moving right, bits 0-3: how slowly it moves</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Counts down to the next move</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">Animation frame, which counts down from 0E</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Position within the terrain section (00-07)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">05</td>
+<td class="centre" colspan="1" rowspan="1">Low byte of the pointer into <a href="BB00.html">Table_TerrainSections</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">06</td>
+<td class="centre" colspan="1" rowspan="1">Bit 7: facing left, bits 5-6: type, bit 4: half a row higher, bits 0-3: screen row</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">07-08</td>
+<td class="centre" colspan="1" rowspan="1">Position in <a href="9E00.html">LevelBuffer</a></td>
+</tr>
+</table>
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e600"></span>
+<div class="comments">
+<div class="paragraph">
+The type sets the colour, which decides what happens when the player hits it (see <a href="76D7.html">Handler_Objects</a>). <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Type</th>
+<th colspan="1" rowspan="1">Colour</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">INK: MAGENTA, PAPER: BLACK (BRIGHT)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">INK: CYAN, PAPER: BLACK (BRIGHT)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">INK: RED, PAPER: BLACK (BRIGHT)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">INK: YELLOW, PAPER: BLACK (BRIGHT)</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Level 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LevelObjects</td>
 <td class="address-1"><span id="e600"></span>E600</td>
 <td class="instruction">DEFB $43,$04,$01,$03,$05,$A0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e608"></span>E608</td>
 <td class="instruction">DEFB $24,$01,$03,$05,$01,$20,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e610"></span>E610</td>
 <td class="instruction">DEFB $22,$02,$04,$04,$01,$20,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e618"></span>E618</td>
 <td class="instruction">DEFB $05,$07,$0B,$04,$01,$40,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e620"></span>E620</td>
 <td class="instruction">DEFB $04,$02,$02,$04,$01,$C0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e628"></span>E628</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e630"></span>E630</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e638"></span>E638</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e640"></span>
+<div class="comments">
+<div class="paragraph">
+Level 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LevelObjects_LevelTwo</td>
 <td class="address-1"><span id="e640"></span>E640</td>
 <td class="instruction">DEFB $44,$04,$01,$03,$05,$A0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e648"></span>E648</td>
 <td class="instruction">DEFB $21,$01,$03,$05,$01,$20,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e650"></span>E650</td>
 <td class="instruction">DEFB $41,$02,$03,$04,$05,$A0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e658"></span>E658</td>
 <td class="instruction">DEFB $45,$06,$0A,$04,$05,$80,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e660"></span>E660</td>
 <td class="instruction">DEFB $24,$05,$02,$04,$01,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e668"></span>E668</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e670"></span>E670</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e678"></span>E678</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e680"></span>
+<div class="comments">
+<div class="paragraph">
+Level 3.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LevelObjects_LevelThree</td>
 <td class="address-1"><span id="e680"></span>E680</td>
 <td class="instruction">DEFB $46,$03,$01,$03,$05,$A0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e688"></span>E688</td>
 <td class="instruction">DEFB $22,$01,$03,$04,$01,$20,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e690"></span>E690</td>
 <td class="instruction">DEFB $45,$08,$08,$03,$05,$E0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e698"></span>E698</td>
 <td class="instruction">DEFB $25,$04,$03,$05,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6a0"></span>E6A0</td>
 <td class="instruction">DEFB $24,$0B,$04,$04,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6a8"></span>E6A8</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6b0"></span>E6B0</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6b8"></span>E6B8</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e6c0"></span>
+<div class="comments">
+<div class="paragraph">
+Level 4.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LevelObjects_LevelFour</td>
 <td class="address-1"><span id="e6c0"></span>E6C0</td>
 <td class="instruction">DEFB $43,$04,$01,$03,$05,$A0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6c8"></span>E6C8</td>
 <td class="instruction">DEFB $22,$02,$04,$04,$01,$20,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6d0"></span>E6D0</td>
 <td class="instruction">DEFB $05,$06,$0A,$04,$01,$C0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6d8"></span>E6D8</td>
 <td class="instruction">DEFB $06,$01,$02,$04,$01,$40,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6e0"></span>E6E0</td>
 <td class="instruction">DEFB $45,$06,$0A,$04,$05,$80,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6e8"></span>E6E8</td>
 <td class="instruction">DEFB $25,$03,$02,$04,$01,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6f0"></span>E6F0</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e6f8"></span>E6F8</td>
 <td class="instruction">DEFB $80,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Not used.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e700"></span>
+<div class="comments">
+<div class="paragraph">
+Level 5.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LevelObjects_LevelFive</td>
 <td class="address-1"><span id="e700"></span>E700</td>
 <td class="instruction">DEFB $41,$04,$01,$03,$05,$A0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e708"></span>E708</td>
 <td class="instruction">DEFB $44,$08,$08,$03,$05,$E0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e710"></span>E710</td>
 <td class="instruction">DEFB $43,$07,$06,$04,$05,$E0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e718"></span>E718</td>
 <td class="instruction">DEFB $43,$06,$04,$04,$05,$E0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e720"></span>E720</td>
 <td class="instruction">DEFB $24,$04,$06,$04,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e728"></span>E728</td>
 <td class="instruction">DEFB $24,$03,$03,$04,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e730"></span>E730</td>
 <td class="instruction">DEFB $23,$02,$01,$04,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e738"></span>E738</td>
 <td class="instruction">DEFB $23,$01,$09,$04,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e740"></span>
+<div class="comments">
+<div class="paragraph">
+Level 6.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LevelObjects_LevelSix</td>
 <td class="address-1"><span id="e740"></span>E740</td>
 <td class="instruction">DEFB $43,$04,$01,$03,$05,$A0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e748"></span>E748</td>
 <td class="instruction">DEFB $23,$02,$04,$04,$01,$20,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e750"></span>E750</td>
 <td class="instruction">DEFB $44,$03,$06,$04,$05,$80,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e758"></span>E758</td>
 <td class="instruction">DEFB $44,$01,$07,$04,$05,$80,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e760"></span>E760</td>
 <td class="instruction">DEFB $24,$07,$08,$04,$01,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e768"></span>E768</td>
 <td class="instruction">DEFB $42,$04,$09,$04,$05,$E0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e770"></span>E770</td>
 <td class="instruction">DEFB $42,$02,$0B,$04,$05,$E0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e778"></span>E778</td>
 <td class="instruction">DEFB $22,$03,$0A,$04,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e780"></span>
+<div class="comments">
+<div class="paragraph">
+Level 7.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LevelObjects_LevelSeven</td>
 <td class="address-1"><span id="e780"></span>E780</td>
 <td class="instruction">DEFB $43,$04,$01,$03,$05,$A0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e788"></span>E788</td>
 <td class="instruction">DEFB $22,$01,$03,$05,$01,$20,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e790"></span>E790</td>
 <td class="instruction">DEFB $04,$07,$0B,$04,$01,$40,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e798"></span>E798</td>
 <td class="instruction">DEFB $03,$02,$03,$04,$01,$C0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7a0"></span>E7A0</td>
 <td class="instruction">DEFB $44,$06,$0A,$04,$05,$80,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7a8"></span>E7A8</td>
 <td class="instruction">DEFB $23,$03,$02,$04,$01,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7b0"></span>E7B0</td>
 <td class="instruction">DEFB $44,$08,$08,$03,$05,$E0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7b8"></span>E7B8</td>
 <td class="instruction">DEFB $21,$02,$03,$04,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e7c0"></span>
+<div class="comments">
+<div class="paragraph">
+Level 8.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LevelObjects_LevelEight</td>
 <td class="address-1"><span id="e7c0"></span>E7C0</td>
 <td class="instruction">DEFB $41,$04,$01,$03,$05,$A0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7c8"></span>E7C8</td>
 <td class="instruction">DEFB $03,$02,$03,$04,$01,$40,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7d0"></span>E7D0</td>
 <td class="instruction">DEFB $02,$01,$0B,$04,$01,$C0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7d8"></span>E7D8</td>
 <td class="instruction">DEFB $41,$03,$03,$04,$05,$E0,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7e0"></span>E7E0</td>
 <td class="instruction">DEFB $21,$02,$07,$04,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7e8"></span>E7E8</td>
 <td class="instruction">DEFB $21,$01,$0B,$04,$01,$60,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7f0"></span>E7F0</td>
 <td class="instruction">DEFB $22,$02,$08,$04,$01,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e7f8"></span>E7F8</td>
 <td class="instruction">DEFB $41,$01,$09,$04,$05,$80,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Type 00.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -436,8 +640,8 @@ Next: <a href="E800.html">E800</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/58880.html">Switch to decimal</a>.</div>

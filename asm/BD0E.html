@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -95,43 +95,246 @@ Next: <a href="BD34.html">BD34</a>
 </td>
 </tr>
 </table>
-<div class="description">BD0E: Data block at BD0E</div>
+<div class="description">BD0E: Crash Sequence: Hit Hump</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Chosen by <a href="6F7D.html">Handler_HitHump</a>, and played by <a href="6E18.html">Handler_PlayerCrash</a>. Each step is a sprite ID, followed by the movement and delay. The pictures leave out the playarea, which scrolls behind the player.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bd0e"></span>
+<div class="comments">
+<div class="paragraph">
+The player is moving right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CrashSequence_HitHump_Right</td>
 <td class="address-1"><span id="bd0e"></span>BD0E</td>
-<td class="instruction">DEFB $06,$87,$19,$47,$1A,$08,$1B,$08</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $06,$87</td>
+<td class="comment-1" rowspan="1">Sprite 06, with a delay of 07. Moves up one row. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48398" src="../images/scr/crash-48398.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd10"></span>BD10</td>
+<td class="instruction">DEFB $19,$47</td>
+<td class="comment-1" rowspan="1">Sprite 19, with a delay of 07. Moves down one row. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48400" src="../images/scr/crash-48400.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd12"></span>BD12</td>
+<td class="instruction">DEFB $1A,$08</td>
+<td class="comment-1" rowspan="1">Sprite 1A, with a delay of 08. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48402" src="../images/scr/crash-48402.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd14"></span>BD14</td>
+<td class="instruction">DEFB $1B,$08</td>
+<td class="comment-1" rowspan="1">Sprite 1B, with a delay of 08. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48404" src="../images/scr/crash-48404.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd16"></span>BD16</td>
-<td class="instruction">DEFB $1C,$09,$1D,$09,$1E,$0A,$1F,$0B</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $1C,$09</td>
+<td class="comment-1" rowspan="1">Sprite 1C, with a delay of 09. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48406" src="../images/scr/crash-48406.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd18"></span>BD18</td>
+<td class="instruction">DEFB $1D,$09</td>
+<td class="comment-1" rowspan="1">Sprite 1D, with a delay of 09. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48408" src="../images/scr/crash-48408.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd1a"></span>BD1A</td>
+<td class="instruction">DEFB $1E,$0A</td>
+<td class="comment-1" rowspan="1">Sprite 1E, with a delay of 0A. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48410" src="../images/scr/crash-48410.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd1c"></span>BD1C</td>
+<td class="instruction">DEFB $1F,$0B</td>
+<td class="comment-1" rowspan="1">Sprite 1F, with a delay of 0B. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48412" src="../images/scr/crash-48412.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd1e"></span>BD1E</td>
-<td class="instruction">DEFB $80,$0F,$FF</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $80,$0F</td>
+<td class="comment-1" rowspan="1">Sprite 80, with a delay of 0F. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48414" src="../images/scr/crash-48414.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd20"></span>BD20</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Terminator, with the carousel 07 columns to the right.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bd21"></span>
+<div class="comments">
+<div class="paragraph">
+The player is moving left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CrashSequence_HitHump_Left</td>
 <td class="address-1"><span id="bd21"></span>BD21</td>
-<td class="instruction">DEFB $46,$87,$59,$47,$5A,$08,$5B,$08</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $46,$87</td>
+<td class="comment-1" rowspan="1">Sprite 46, with a delay of 07. Moves up one row. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48417" src="../images/scr/crash-48417.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd23"></span>BD23</td>
+<td class="instruction">DEFB $59,$47</td>
+<td class="comment-1" rowspan="1">Sprite 59, with a delay of 07. Moves down one row. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48419" src="../images/scr/crash-48419.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd25"></span>BD25</td>
+<td class="instruction">DEFB $5A,$08</td>
+<td class="comment-1" rowspan="1">Sprite 5A, with a delay of 08. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48421" src="../images/scr/crash-48421.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd27"></span>BD27</td>
+<td class="instruction">DEFB $5B,$08</td>
+<td class="comment-1" rowspan="1">Sprite 5B, with a delay of 08. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48423" src="../images/scr/crash-48423.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd29"></span>BD29</td>
-<td class="instruction">DEFB $5C,$09,$5D,$09,$5E,$0A,$5F,$0B</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $5C,$09</td>
+<td class="comment-1" rowspan="1">Sprite 5C, with a delay of 09. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48425" src="../images/scr/crash-48425.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd2b"></span>BD2B</td>
+<td class="instruction">DEFB $5D,$09</td>
+<td class="comment-1" rowspan="1">Sprite 5D, with a delay of 09. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48427" src="../images/scr/crash-48427.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd2d"></span>BD2D</td>
+<td class="instruction">DEFB $5E,$0A</td>
+<td class="comment-1" rowspan="1">Sprite 5E, with a delay of 0A. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48429" src="../images/scr/crash-48429.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd2f"></span>BD2F</td>
+<td class="instruction">DEFB $5F,$0B</td>
+<td class="comment-1" rowspan="1">Sprite 5F, with a delay of 0B. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48431" src="../images/scr/crash-48431.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bd31"></span>BD31</td>
-<td class="instruction">DEFB $C0,$0F,$F1</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $C0,$0F</td>
+<td class="comment-1" rowspan="1">Sprite C0, with a delay of 0F. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48433" src="../images/scr/crash-48433.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd33"></span>BD33</td>
+<td class="instruction">DEFB $F1</td>
+<td class="comment-1" rowspan="1">Terminator, with the carousel 07 columns to the left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Moving Right</th>
+<th colspan="1" rowspan="1">Moving Left</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48398-animation" src="../images/udgs/crash-48398-animation.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48417-animation" src="../images/udgs/crash-48417-animation.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -146,8 +349,8 @@ Next: <a href="BD34.html">BD34</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/48398.html">Switch to decimal</a>.</div>

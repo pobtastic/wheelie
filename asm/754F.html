@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -103,6 +103,9 @@ Next: <a href="757D.html">757D</a>
 <div class="paragraph">
 Used by the routine at <a href="75AA.html">PrintGameDisplay</a>.
 </div>
+<div class="paragraph">
+Shows if this is demo mode, then takes a life and prints the bikes for the ones which are left.
+</div>
 </div>
 </td>
 </tr>
@@ -117,7 +120,13 @@ Used by the routine at <a href="75AA.html">PrintGameDisplay</a>.
 <span id="7552"></span>
 <div class="comments">
 <div class="paragraph">
-"Spend" a life to continue, or move to Game Over.
+This entry point is used by the routines at <a href="6E18.html">Handler_PlayerCrash</a>, <a href="77E0.html">GhostriderFinished</a> and <a href="ED39.html">GetLevelPassword</a>.
+</div>
+<div class="paragraph">
+"Spend" a life to continue, or move to Game Over. This is also called on its own, to take a life after a crash.
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_lives">Infinite Lives</a>.
 </div>
 </div>
 </td>
@@ -138,7 +147,7 @@ Used by the routine at <a href="75AA.html">PrintGameDisplay</a>.
 <span id="7556"></span>
 <div class="comments">
 <div class="paragraph">
-Compare the players current lives with the maximum number of lives (04).
+Work out how many of the player's 04 bikes have been used up.
 </div>
 </div>
 </td>
@@ -147,13 +156,13 @@ Compare the players current lives with the maximum number of lives (04).
 <td class="asm-label"></td>
 <td class="address-1"><span id="7556"></span>7556</td>
 <td class="instruction">LD C,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<a href="7839.html">Lives</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the lives which are left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7557"></span>7557</td>
 <td class="instruction">LD A,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=04 (the maximum number of lives).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to the maximum number of bikes, 04.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -165,7 +174,7 @@ Compare the players current lives with the maximum number of lives (04).
 <td class="asm-label"></td>
 <td class="address-1"><span id="755a"></span>755A</td>
 <td class="instruction">LD DE,$50CB</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=50CB (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 50CB (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,20 +186,20 @@ Compare the players current lives with the maximum number of lives (04).
 <td class="asm-label"></td>
 <td class="address-1"><span id="755e"></span>755E</td>
 <td class="instruction">SUB C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Take away the lives which are left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="755f"></span>755F</td>
 <td class="instruction">JR Z,<a href="754F.html#756b">TestGameOver</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="754F.html#756b">TestGameOver</a> if <span class="register">A</span> is zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="754F.html#756b">TestGameOver</a> if there aren't any bikes to blank out.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="7561"></span>
 <div class="comments">
 <div class="paragraph">
-Blank out where the lives would print.
+Blank out the bikes which have been used up. Each one is two characters wide.
 </div>
 </div>
 </td>
@@ -199,7 +208,7 @@ Blank out where the lives would print.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7561"></span>7561</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="2"><span class="register">B</span>=<span class="register">A</span>*02.</td>
+<td class="comment-1" rowspan="2">Set a counter in <span class="register">B</span> of 02 characters for each bike.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -216,7 +225,7 @@ Blank out where the lives would print.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7564"></span>7564</td>
 <td class="instruction">LD L,$64</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<a href="7864.html">64</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL'</span> at <a href="7864.html">Graphics_Blank</a>. <a href="74AA.html">PrintGraphic</a> sets the high byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -228,13 +237,23 @@ Blank out where the lives would print.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7569"></span>7569</td>
 <td class="instruction">DJNZ <a href="754F.html#7563">PrintBlank_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="754F.html#7563">PrintBlank_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="754F.html#7563">PrintBlank_Loop</a> until they've all been blanked out.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="756b"></span>
+<div class="comments">
+<div class="paragraph">
+It's game over if there aren't any lives left.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">TestGameOver</td>
 <td class="address-2"><span id="756b"></span>756B</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Jump to <a href="757E.html">GameOver</a> if <span class="register">C</span> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="757E.html">GameOver</a> if the player has no lives left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -260,7 +279,7 @@ Display the bike graphic for each remaining life.
 <td class="asm-label"></td>
 <td class="address-1"><span id="756f"></span>756F</td>
 <td class="instruction">LD B,C</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">C</span> (counter; current number of lives).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> to the number of lives.</td>
 </tr>
 <tr>
 <td class="asm-label">PrintLives</td>
@@ -272,14 +291,14 @@ Display the bike graphic for each remaining life.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7571"></span>7571</td>
 <td class="instruction">LD L,$9C</td>
-<td class="comment-1" rowspan="1"><span class="register">L'</span>=<a href="789C.html">9C</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL'</span> at <a href="789C.html">Graphics_StartScreenBike</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="7573"></span>
 <div class="comments">
 <div class="paragraph">
-Print the left side of the bike graphic.
+Print the left side of the bike graphic. <a href="74AA.html">PrintGraphic</a> always switches back to the normal registers when it finishes.
 </div>
 </div>
 </td>
@@ -294,7 +313,7 @@ Print the left side of the bike graphic.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7576"></span>7576</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers again.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -316,7 +335,7 @@ Print the right side of the bike graphic.
 <td class="asm-label"></td>
 <td class="address-1"><span id="757a"></span>757A</td>
 <td class="instruction">DJNZ <a href="754F.html#7570">PrintLives</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="754F.html#7570">PrintLives</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the lives counter by one and loop back to <a href="754F.html#7570">PrintLives</a> until all of the bikes have been printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -337,8 +356,8 @@ Next: <a href="757D.html">757D</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/30031.html">Switch to decimal</a>.</div>

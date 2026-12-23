@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -103,15 +103,8 @@ Next: <a href="60403.html">60403</a>
 <div class="paragraph">
 Used by the routines at <a href="59537.html">DisplayStartScreen</a>, <a href="60227.html">DisplayChangeControls</a>, <a href="60587.html">CheckPassword</a> and <a href="60754.html">DisplayInstructions</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="60390"></span>
-<div class="comments">
 <div class="paragraph">
-Countdown from 65535 to 0000 a total of 5 times. This is creating a big pause of ~3 seconds before allowing input.
+Pauses for about 2.4 seconds, by counting down 65536 steps 5 times.
 </div>
 </div>
 </td>
@@ -120,25 +113,25 @@ Countdown from 65535 to 0000 a total of 5 times. This is creating a big pause of
 <td class="asm-label">PauseLong</td>
 <td class="address-2"><span id="60390"></span>60390</td>
 <td class="instruction">LD B,5</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=5 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 5 countdowns.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60392"></span>60392</td>
 <td class="instruction">LD HL,0</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0000.</td>
+<td class="comment-1" rowspan="1">Start the countdown from 0000, which wraps around to 65535 on the first step.</td>
 </tr>
 <tr>
 <td class="asm-label">PauseLong_Loop</td>
 <td class="address-2"><span id="60395"></span>60395</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the countdown by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60396"></span>60396</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60390.html#60395">PauseLong_Loop</a> until <span class="register">HL</span> is zero.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="60390.html#60395">PauseLong_Loop</a> until this countdown is over.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -154,7 +147,7 @@ Countdown from 65535 to 0000 a total of 5 times. This is creating a big pause of
 <td class="asm-label"></td>
 <td class="address-1"><span id="60400"></span>60400</td>
 <td class="instruction">DJNZ <a href="60390.html#60395">PauseLong_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60390.html#60395">PauseLong_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the countdown counter by one and loop back to <a href="60390.html#60395">PauseLong_Loop</a> until all of them are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,8 +168,8 @@ Next: <a href="60403.html">60403</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/EBE6.html">Switch to hexadecimal</a>.</div>

@@ -75,19 +75,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="60160.html">60160</a>
+Prev: <a href="60225.html">60225</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#60227">Map</a></td>
 <td class="next">
@@ -101,7 +101,20 @@ Next: <a href="60387.html">60387</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="59406.html">InitialiseGame</a>.  <table class="default">
+Used by the routine at <a href="59406.html">InitialiseGame</a>.
+</div>
+<div class="paragraph">
+Lets the player choose new control keys.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60227"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
 <tr>
 <td class="centre" colspan="1" rowspan="1"><img alt="change-controls" src="../../images/scr/change-controls.png" /></td>
 </tr>
@@ -114,13 +127,13 @@ Used by the routine at <a href="59406.html">InitialiseGame</a>.  <table class="d
 <td class="asm-label">DisplayChangeControls</td>
 <td class="address-2"><span id="60227"></span>60227</td>
 <td class="instruction">LD HL,59648</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="59648.html">Messaging_ControlSelection</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="59648.html">Messaging_ControlSelection</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60230"></span>60230</td>
 <td class="instruction">LD C,4</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=4 (four "blocks" of text).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for 4 blocks of text.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -132,13 +145,13 @@ Used by the routine at <a href="59406.html">InitialiseGame</a>.  <table class="d
 <td class="asm-label"></td>
 <td class="address-1"><span id="60233"></span>60233</td>
 <td class="instruction">LD DE,16480</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=16480 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 16480 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60236"></span>60236</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -160,7 +173,7 @@ Re-use the same printing routine as the start screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60240"></span>60240</td>
 <td class="instruction">LD HL,257</td>
-<td class="comment-1" rowspan="2">Write 1 to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C09.html">*REPDEL</a> and 1 to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C0A.html">*REPPER</a>.</td>
+<td class="comment-1" rowspan="2">Write 1 to both *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23561.html">REPDEL</a> and *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23562.html">REPPER</a>, so that keys repeat as fast as possible.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -181,19 +194,18 @@ Add a little pause to debounce the keypress from the previous page.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60246"></span>60246</td>
 <td class="instruction">LD HL,0</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0000.</td>
+<td class="comment-1" rowspan="1">Set a delay counter in <span class="register">HL</span> of 65536.</td>
 </tr>
 <tr>
 <td class="asm-label">ChangeControls_DebounceLoop</td>
 <td class="address-2"><span id="60249"></span>60249</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="4">Count the delay down to zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60250"></span>60250</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3">Jump to <a href="60227.html#60249">ChangeControls_DebounceLoop</a> until <span class="register">HL</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -246,7 +258,7 @@ Test if "keyboard/ standard" control has been selected.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60260"></span>60260</td>
 <td class="instruction">LD HL,26664</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="26664.html">KeyboardInput</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="26664.html">KeyboardInput</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -264,7 +276,7 @@ Test if "keyboard/ standard" control has been selected.
 <span id="60267"></span>
 <div class="comments">
 <div class="paragraph">
-Write the selected control method to *<a href="30800.html">ControlMethod</a>.
+Store the control method which the player selected.
 </div>
 </div>
 </td>
@@ -295,7 +307,7 @@ Test if "kempston joystick" control has been selected.
 <td class="asm-label">ChangeControls_TestIfKempston</td>
 <td class="address-2"><span id="60271"></span>60271</td>
 <td class="instruction">LD HL,59638</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="59638.html">KempstonJoystickInput</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="59638.html">KempstonJoystickInput</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -313,7 +325,7 @@ Test if "kempston joystick" control has been selected.
 <span id="60278"></span>
 <div class="comments">
 <div class="paragraph">
-Handle both AGF interface and "other" (user defined keys) selections.
+Handle both AGF interface and "other" (user defined keys) selections. They share the same control method, and only the keys are different.
 </div>
 </div>
 </td>
@@ -322,13 +334,12 @@ Handle both AGF interface and "other" (user defined keys) selections.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60278"></span>60278</td>
 <td class="instruction">LD HL,60160</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="60160.html">UserDefinedKeysInput</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="60160.html">UserDefinedKeysInput</a> to *<a href="30800.html">ControlMethod</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60281"></span>60281</td>
 <td class="instruction">LD (30800),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30800.html">ControlMethod</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -345,13 +356,12 @@ Handle both AGF interface and "other" (user defined keys) selections.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60289"></span>60289</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1">No operation.</td>
+<td class="comment-1" rowspan="2">No operation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60290"></span>60290</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1">No operation.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -381,7 +391,7 @@ Ask the user to set user-defined keys.
 <span id="60294"></span>
 <div class="comments">
 <div class="paragraph">
-Set the attributes.
+Set the attributes for the two rows of text.
 </div>
 </div>
 </td>
@@ -390,43 +400,38 @@ Set the attributes.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60294"></span>60294</td>
 <td class="instruction">LD HL,22784</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22784 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22784 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60297"></span>60297</td>
 <td class="instruction">LD B,64</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=64 (counter; two rows of text).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 64 attributes.</td>
 </tr>
 <tr>
 <td class="asm-label">UserDefinedControls_ColourLoop</td>
 <td class="address-2"><span id="60299"></span>60299</td>
 <td class="instruction">LD (HL),133</td>
-<td class="comment-1" rowspan="1">Write 133 (INK:
-CYAN,
-PAPER:
-BLACK
-
-FLASH: ON) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: CYAN, PAPER: BLACK (FLASH: ON) to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60301"></span>60301</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60302"></span>60302</td>
 <td class="instruction">DJNZ <a href="60227.html#60299">UserDefinedControls_ColourLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60227.html#60299">UserDefinedControls_ColourLoop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the attribute counter by one and loop back to <a href="60227.html#60299">UserDefinedControls_ColourLoop</a> until both rows are done.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="60304"></span>
 <div class="comments">
 <div class="paragraph">
-Set the screen buffer position.
+The text goes in the middle third of the screen, so set the high byte of the screen position here. Only the low byte changes from now on.
 </div>
 </div>
 </td>
@@ -441,7 +446,7 @@ Set the screen buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60305"></span>60305</td>
 <td class="instruction">LD D,72</td>
-<td class="comment-1" rowspan="1"><span class="register">D'</span>=72.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">D'</span> to 72.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -463,35 +468,35 @@ Loop through each control and allow the user to set it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60308"></span>60308</td>
 <td class="instruction">LD B,5</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=5 (counter; five controls to select).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 5 controls.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60310"></span>60310</td>
 <td class="instruction">LD HL,60000</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="59648.html#60000">Messaging_Left</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="59648.html#60000">Messaging_Left</a>, which is followed by the names of the other controls.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60313"></span>60313</td>
 <td class="instruction">LD DE,30803</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="30803.html">UserDefinedKeyMap</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="30803.html">UserDefinedKeyMap</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60316"></span>
+<div class="comments">
+<div class="paragraph">
+Print the name of this control on the second row of text.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">UserDefinedControls_Loop</td>
 <td class="address-2"><span id="60316"></span>60316</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the control counter on the stack.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="60317"></span>
-<div class="comments">
-<div class="paragraph">
-Reset the screen buffer position.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -503,7 +508,7 @@ Reset the screen buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60318"></span>60318</td>
 <td class="instruction">LD E,32</td>
-<td class="comment-1" rowspan="1"><span class="register">E'</span>=32.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 18464 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -512,20 +517,10 @@ Reset the screen buffer position.
 <td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="60321"></span>
-<div class="comments">
-<div class="paragraph">
-Print the control select message to the screen.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60321"></span>60321</td>
 <td class="instruction">LD B,32</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=32 (counter; number of characters to print for this control).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 32 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -537,14 +532,14 @@ Print the control select message to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60326"></span>60326</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash control messaging pointer on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pointer to the next control's name on the stack.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="60327"></span>
 <div class="comments">
 <div class="paragraph">
-Reset the screen buffer position.
+Print "change controls for" on the row above it.
 </div>
 </div>
 </td>
@@ -559,25 +554,25 @@ Reset the screen buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60328"></span>60328</td>
 <td class="instruction">LD E,0</td>
-<td class="comment-1" rowspan="1"><span class="register">E'</span>=0.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 18432 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60330"></span>60330</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch to the normal registers.</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60331"></span>60331</td>
 <td class="instruction">LD HL,59904</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="59648.html#59904">Messaging_ChangeControls</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="59648.html#59904">Messaging_ChangeControls</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60334"></span>60334</td>
 <td class="instruction">LD B,32</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=32 (counter; length of "change controls" string).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 32 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -586,34 +581,44 @@ Reset the screen buffer position.
 <td class="comment-1" rowspan="1">Call <a href="29907.html">Print_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="60339"></span>
+<div class="comments">
+<div class="paragraph">
+Use the keyboard routine in the ROM to wait for a keypress.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60339"></span>60339</td>
 <td class="instruction">LD (IY+7),0</td>
-<td class="comment-1" rowspan="1">Write 7 to *<span class="register">IY</span>+7.</td>
+<td class="comment-1" rowspan="1">Write 0 (cursor type "C", "K" or "L") to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23617.html">MODE</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60343"></span>60343</td>
 <td class="instruction">SET 3,(IY+48)</td>
-<td class="comment-1" rowspan="1">Set bit 3 of *<span class="register">IX</span>+48.</td>
+<td class="comment-1" rowspan="1">Set CAPS LOCK on, using bit 3 of *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23658.html">FLAGS2</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60347"></span>60347</td>
 <td class="instruction">LD HL,23611</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3B.html">FLAGS</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23611.html">FLAGS</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60350"></span>60350</td>
 <td class="instruction">RES 5,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 5 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset bit 5, which the ROM sets when a new key has been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label">UserDefinedControls_InputLoop</td>
 <td class="address-2"><span id="60352"></span>60352</td>
 <td class="instruction">RST 56</td>
-<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0038.html">MASK_INT</a></td>
+<td class="comment-1" rowspan="1">Call <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/56.html">MASK_INT</a> to read the keyboard.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -640,7 +645,7 @@ Fetch the user keypress.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60357"></span>60357</td>
 <td class="instruction">LD A,(23560)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C08.html">*LAST_K</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the key from *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23560.html">LAST_K</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -675,23 +680,13 @@ Warn the user that we debounce using pauses rather than wait for the key to be r
 <td class="asm-label"></td>
 <td class="address-1"><span id="60362"></span>60362</td>
 <td class="instruction">LD HL,59936</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="59648.html#59936">Messaging_Warning</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="59648.html#59936">Messaging_Warning</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60365"></span>60365</td>
 <td class="instruction">LD B,64</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=64 (counter; number of characters in the warning messaging).</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="60367"></span>
-<div class="comments">
-<div class="paragraph">
-Set the screen buffer position.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 64 characters, which covers both rows of text.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -703,7 +698,7 @@ Set the screen buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60368"></span>60368</td>
 <td class="instruction">LD E,0</td>
-<td class="comment-1" rowspan="1"><span class="register">E'</span>=0.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 18432 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -721,19 +716,17 @@ Set the screen buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60374"></span>60374</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1">No operation.</td>
+<td class="comment-1" rowspan="3">No operation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60375"></span>60375</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1">No operation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60376"></span>60376</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1">No operation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -745,19 +738,18 @@ Set the screen buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60380"></span>60380</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1">No operation.</td>
+<td class="comment-1" rowspan="2">No operation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60381"></span>60381</td>
 <td class="instruction">NOP</td>
-<td class="comment-1" rowspan="1">No operation.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60382"></span>60382</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore control messaging pointer and control counter from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the control name pointer and the control counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -768,7 +760,7 @@ Set the screen buffer position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60384"></span>60384</td>
 <td class="instruction">DJNZ <a href="60227.html#60316">UserDefinedControls_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease control counter by one and loop back to <a href="60227.html#60316">UserDefinedControls_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the control counter by one and loop back to <a href="60227.html#60316">UserDefinedControls_Loop</a> until all of the controls have been set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -780,7 +772,7 @@ Set the screen buffer position.
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="60160.html">60160</a>
+Prev: <a href="60225.html">60225</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#60227">Map</a></td>
 <td class="next">
@@ -789,8 +781,8 @@ Next: <a href="60387.html">60387</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/EB43.html">Switch to hexadecimal</a>.</div>

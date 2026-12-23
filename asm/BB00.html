@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -87,7 +87,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="BAF3.html">BAF3</a>
+Prev: <a href="BAE6.html">BAE6</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#bb00">Map</a></td>
 <td class="next">
@@ -95,119 +95,683 @@ Next: <a href="BBA0.html">BBA0</a>
 </td>
 </tr>
 </table>
-<div class="description">BB00: Data block at BB00</div>
+<div class="description">BB00: Table: Terrain Sections</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Each terrain section is 04 bytes. Nothing in <a href="B500.html">Table_TerrainRoutes</a> leads to sections 24 to 27. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">The record in <a href="BE00.html#c000">Table_PlayerTerrainRecords</a> for the player</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">The offset into <a href="BE00.html#c300">Table_ObjectTerrainRecords</a> for objects</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">Bit 7: moves up a row, bit 6: moves down a row, bits 0-5: the section for the opposite direction</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">The speed which demo mode aims for</td>
+</tr>
+</table>
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb00"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_TerrainSections</td>
 <td class="address-1"><span id="bb00"></span>BB00</td>
-<td class="instruction">DEFB $00,$00,$01,$8F,$01,$08,$00,$70</td>
+<td class="instruction">DEFB $00,$00,$01,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb04"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb04"></span>BB04</td>
+<td class="instruction">DEFB $01,$08,$00,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb08"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb08"></span>BB08</td>
-<td class="instruction">DEFB $02,$10,$83,$8F,$03,$18,$02,$70</td>
+<td class="instruction">DEFB $02,$10,$83,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb0c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 03.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb0c"></span>BB0C</td>
+<td class="instruction">DEFB $03,$18,$02,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb10"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb10"></span>BB10</td>
-<td class="instruction">DEFB $04,$20,$05,$8F,$05,$28,$84,$70</td>
+<td class="instruction">DEFB $04,$20,$05,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb14"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 05.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb14"></span>BB14</td>
+<td class="instruction">DEFB $05,$28,$84,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb18"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 06.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb18"></span>BB18</td>
-<td class="instruction">DEFB $06,$30,$87,$8F,$07,$38,$46,$70</td>
+<td class="instruction">DEFB $06,$30,$87,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb1c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb1c"></span>BB1C</td>
+<td class="instruction">DEFB $07,$38,$46,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb20"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 08.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb20"></span>BB20</td>
-<td class="instruction">DEFB $08,$40,$49,$8F,$09,$48,$88,$70</td>
+<td class="instruction">DEFB $08,$40,$49,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb24"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 09.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb24"></span>BB24</td>
+<td class="instruction">DEFB $09,$48,$88,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb28"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 0A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb28"></span>BB28</td>
-<td class="instruction">DEFB $0A,$50,$4B,$8F,$0B,$58,$0A,$70</td>
+<td class="instruction">DEFB $0A,$50,$4B,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb2c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 0B.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb2c"></span>BB2C</td>
+<td class="instruction">DEFB $0B,$58,$0A,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb30"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 0C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb30"></span>BB30</td>
-<td class="instruction">DEFB $0C,$60,$0D,$8F,$0D,$68,$4C,$70</td>
+<td class="instruction">DEFB $0C,$60,$0D,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb34"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 0D.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb34"></span>BB34</td>
+<td class="instruction">DEFB $0D,$68,$4C,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb38"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 0E.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb38"></span>BB38</td>
-<td class="instruction">DEFB $0E,$70,$0F,$7F,$01,$08,$0E,$7F</td>
+<td class="instruction">DEFB $0E,$70,$0F,$7F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb3c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 0F.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb3c"></span>BB3C</td>
+<td class="instruction">DEFB $01,$08,$0E,$7F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb40"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 10.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb40"></span>BB40</td>
-<td class="instruction">DEFB $00,$00,$11,$80,$0F,$78,$10,$80</td>
+<td class="instruction">DEFB $00,$00,$11,$80</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb44"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 11.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb44"></span>BB44</td>
+<td class="instruction">DEFB $0F,$78,$10,$80</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb48"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 12.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb48"></span>BB48</td>
-<td class="instruction">DEFB $16,$80,$13,$93,$17,$88,$12,$70</td>
+<td class="instruction">DEFB $16,$80,$13,$93</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb4c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 13.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb4c"></span>BB4C</td>
+<td class="instruction">DEFB $17,$88,$12,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb50"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 14.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb50"></span>BB50</td>
-<td class="instruction">DEFB $18,$90,$15,$8F,$19,$98,$14,$6C</td>
+<td class="instruction">DEFB $18,$90,$15,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb54"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 15.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb54"></span>BB54</td>
+<td class="instruction">DEFB $19,$98,$14,$6C</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb58"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 16.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb58"></span>BB58</td>
-<td class="instruction">DEFB $1A,$00,$17,$8F,$1B,$08,$16,$70</td>
+<td class="instruction">DEFB $1A,$00,$17,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb5c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 17.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb5c"></span>BB5C</td>
+<td class="instruction">DEFB $1B,$08,$16,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb60"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 18.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb60"></span>BB60</td>
-<td class="instruction">DEFB $1C,$A0,$19,$8F,$1D,$A8,$18,$70</td>
+<td class="instruction">DEFB $1C,$A0,$19,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb64"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 19.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb64"></span>BB64</td>
+<td class="instruction">DEFB $1D,$A8,$18,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb68"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 1A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb68"></span>BB68</td>
-<td class="instruction">DEFB $1E,$B0,$1B,$8F,$1F,$B8,$1A,$70</td>
+<td class="instruction">DEFB $1E,$B0,$1B,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb6c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 1B.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb6c"></span>BB6C</td>
+<td class="instruction">DEFB $1F,$B8,$1A,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb70"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 1C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb70"></span>BB70</td>
-<td class="instruction">DEFB $20,$C0,$1D,$93,$21,$C8,$1C,$70</td>
+<td class="instruction">DEFB $20,$C0,$1D,$93</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb74"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 1D.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb74"></span>BB74</td>
+<td class="instruction">DEFB $21,$C8,$1C,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb78"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 1E.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb78"></span>BB78</td>
-<td class="instruction">DEFB $22,$D0,$1F,$8F,$23,$D8,$1E,$6C</td>
+<td class="instruction">DEFB $22,$D0,$1F,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb7c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 1F.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb7c"></span>BB7C</td>
+<td class="instruction">DEFB $23,$D8,$1E,$6C</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb80"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 20.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb80"></span>BB80</td>
-<td class="instruction">DEFB $00,$00,$21,$80,$01,$08,$20,$7F</td>
+<td class="instruction">DEFB $00,$00,$21,$80</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb84"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 21.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb84"></span>BB84</td>
+<td class="instruction">DEFB $01,$08,$20,$7F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb88"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 22.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb88"></span>BB88</td>
-<td class="instruction">DEFB $24,$00,$01,$8F,$25,$08,$00,$70</td>
+<td class="instruction">DEFB $24,$00,$01,$8F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb8c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 23.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb8c"></span>BB8C</td>
+<td class="instruction">DEFB $25,$08,$00,$70</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb90"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 24.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb90"></span>BB90</td>
-<td class="instruction">DEFB $0E,$70,$0E,$7F,$0E,$78,$01,$01</td>
+<td class="instruction">DEFB $0E,$70,$0E,$7F</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bb94"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 25.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb94"></span>BB94</td>
+<td class="instruction">DEFB $0E,$78,$01,$01</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb98"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 26.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="bb98"></span>BB98</td>
-<td class="instruction">DEFB $01,$01,$01,$01,$01,$7F,$01,$0E</td>
+<td class="instruction">DEFB $01,$01,$01,$01</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bb9c"></span>
+<div class="comments">
+<div class="paragraph">
+Terrain section 27.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bb9c"></span>BB9C</td>
+<td class="instruction">DEFB $01,$7F,$01,$0E</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="BAF3.html">BAF3</a>
+Prev: <a href="BAE6.html">BAE6</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#bb00">Map</a></td>
 <td class="next">
@@ -216,8 +780,8 @@ Next: <a href="BBA0.html">BBA0</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/47872.html">Switch to decimal</a>.</div>

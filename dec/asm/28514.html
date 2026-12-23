@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,80 +95,136 @@ Next: <a href="28541.html">28541</a>
 </td>
 </tr>
 </table>
-<div class="description">28514: Routine at 6F62</div>
+<div class="description">28514: Store Level Progress</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="27070.html">27070</a>.
+Used by the routine at <a href="27070.html">GetVerticalMovement</a>.
+</div>
+<div class="paragraph">
+Stores the player's place in the level. If it's a safe place to restart from, then it's also used after the player crashes.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Level position</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StoreLevelProgress</td>
+<td class="address-2"><span id="28514"></span>28514</td>
+<td class="instruction">LD (30766),HL</td>
+<td class="comment-1" rowspan="1">Write the level position to *<a href="30766.html">LevelProgressPointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28517"></span>28517</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Keep <span class="register">A</span> in <span class="register">C</span>, as the calling routine still needs it.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28518"></span>
+<div class="comments">
+<div class="paragraph">
+The player can only restart from block 1, or blocks 42 to 49.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="address-2"><span id="28514"></span>28514</td>
-<td class="instruction">LD (30766),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30766.html">LevelProgressPointer</a>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="28517"></span>28517</td>
-<td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
-</tr>
-<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28518"></span>28518</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the terrain block at this position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28519"></span>28519</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Take one off the block, so that block 1 gives zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28520"></span>28520</td>
-<td class="instruction">JR Z,<a href="28514.html#28530">28530</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="28514.html#28530">28530</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="28514.html#28530">StoreLevelProgress_RestartPoint</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="28514.html#28530">StoreLevelProgress_RestartPoint</a> if this is block 1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28522"></span>28522</td>
 <td class="instruction">CP 41</td>
-<td class="comment-1" rowspan="2">Jump to <a href="28514.html#28539">28539</a> if <span class="register">A</span> is lower than 41.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="28514.html#28539">StoreLevelProgress_Return</a> if this is lower than block 42.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28524"></span>28524</td>
-<td class="instruction">JR C,<a href="28514.html#28539">28539</a></td>
+<td class="instruction">JR C,<a href="28514.html#28539">StoreLevelProgress_Return</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28526"></span>28526</td>
 <td class="instruction">CP 49</td>
-<td class="comment-1" rowspan="2">Jump to <a href="28514.html#28539">28539</a> if <span class="register">A</span> is higher than 49.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="28514.html#28539">StoreLevelProgress_Return</a> if this is block 50 or higher.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28528"></span>28528</td>
-<td class="instruction">JR NC,<a href="28514.html#28539">28539</a></td>
+<td class="instruction">JR NC,<a href="28514.html#28539">StoreLevelProgress_Return</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28530"></span>
+<div class="comments">
+<div class="paragraph">
+This is a safe place to restart from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StoreLevelProgress_RestartPoint</td>
 <td class="address-2"><span id="28530"></span>28530</td>
 <td class="instruction">LD (30774),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30774.html">30774</a>.</td>
+<td class="comment-1" rowspan="1">Write the level position to *<a href="30774.html">RestartPosition</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28533"></span>28533</td>
 <td class="instruction">LD A,(30754)</td>
-<td class="comment-1" rowspan="2">Write *<a href="30754.html">Speed</a> to *<a href="30776.html">30776</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="30754.html">Speed</a> to *<a href="30776.html">RestartSpeed</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28536"></span>28536</td>
 <td class="instruction">LD (30776),A</td>
 </tr>
 <tr>
-<td class="address-2"><span id="28539"></span>28539</td>
-<td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="routine-comment" colspan="5">
+<span id="28539"></span>
+<div class="comments">
+<div class="paragraph">
+Tidy up and finish.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label">StoreLevelProgress_Return</td>
+<td class="address-2"><span id="28539"></span>28539</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">A</span> from <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28540"></span>28540</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -186,8 +242,8 @@ Next: <a href="28541.html">28541</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6F62.html">Switch to hexadecimal</a>.</div>

@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -119,7 +119,7 @@ Used by the routine at <a href="25770.html">ObjectPlacement_SpecialTerrain</a>.
 </tr>
 <tr>
 <td class="register">A</td>
-<td class="register-desc">Random number betwen 0-255</td>
+<td class="register-desc">Random number between 0-255</td>
 </tr>
 </table>
 </td>
@@ -128,12 +128,13 @@ Used by the routine at <a href="25770.html">ObjectPlacement_SpecialTerrain</a>.
 <td class="asm-label">ContextualRandomNumber</td>
 <td class="address-2"><span id="28808"></span>28808</td>
 <td class="instruction">CALL <a href="25600.html">GetRandomNumber</a></td>
-<td class="comment-1" rowspan="2"><span class="register">E</span>=random number between 0-255.</td>
+<td class="comment-1" rowspan="1">Call <a href="25600.html">GetRandomNumber</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28811"></span>28811</td>
 <td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Keep the random number in <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -194,12 +195,13 @@ Return either 0 or 1 using bit 0 of the random number.
 <td class="asm-label">ReturnBoolean</td>
 <td class="address-2"><span id="28823"></span>28823</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="2"><span class="register">A</span>=bit 0 of the random number stored in <span class="register">E</span> (ensure it is either 0 or 1).</td>
+<td class="comment-1" rowspan="1">Load the random number into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28824"></span>28824</td>
 <td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0, so that the result is either 0 or 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -221,7 +223,7 @@ Just return the full random number between 0-255.
 <td class="asm-label">ReturnFullValue</td>
 <td class="address-2"><span id="28827"></span>28827</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=the random number stored in <span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Return the random number from <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -242,8 +244,8 @@ Next: <a href="28829.html">28829</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/7088.html">Switch to hexadecimal</a>.</div>

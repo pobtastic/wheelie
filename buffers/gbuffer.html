@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="GameStatusBuffer">
 <table class="header">
@@ -92,11 +92,26 @@
 <th>Description</th>
 </tr>
 <tr>
+<td class="map-g"><span id="7800"></span><a href="../asm/7800.html">7800</a></td>
+<td class="map-length">20</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7800.html">Scroll Data</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The column of terrain patterns which is about to scroll on to the screen, as fetched by <a href="../asm/6564.html">PrepareScrollData</a>. It covers 14 rows, but the playarea only shows the 10 which start from <a href="../asm/7800.html#7802">ScrollData_VisibleRows</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="map-g"><span id="7814"></span><a href="../asm/7814.html">7814</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7814.html">Game status buffer entry at 7814</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7814.html">Scroll Count</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number of times the playarea has scrolled since <a href="../asm/67E9.html">DrawPlayarea</a> last checked it. The attributes only move after every 02 scrolls.
+</div>
 </div>
 </td>
 </tr>
@@ -104,8 +119,11 @@
 <td class="map-g"><span id="7815"></span><a href="../asm/7815.html">7815</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7815.html">Game status buffer entry at 7815</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7815.html">Scroll Direction Total</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Each scroll adds its direction to this. <a href="../asm/67E9.html">DrawPlayarea</a> moves the attributes left if it's 02, does nothing if it's 00, and moves them right for anything else.
+</div>
 </div>
 </td>
 </tr>
@@ -115,6 +133,9 @@
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7817.html">Current Screen Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The position in the level which the playarea has scrolled to.
+</div>
 </div>
 </td>
 </tr>
@@ -124,6 +145,9 @@
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7819.html">Scroll Phase Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts the 08 steps it takes to scroll one whole terrain block. Each step is 04 pixels.
+</div>
 </div>
 </td>
 </tr>
@@ -131,8 +155,11 @@
 <td class="map-g"><span id="781a"></span><a href="../asm/781A.html">781A</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/781A.html">Game status buffer entry at 781A</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/781A.html">Movement Delay</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number of frames to wait before the playarea moves again. The faster the player is moving, the lower this is.
+</div>
 </div>
 </td>
 </tr>
@@ -167,7 +194,7 @@ Pointer to buffer containing saved background data for sprite removal.
 <td class="map-g"><span id="781e"></span><a href="../asm/781E.html">781E</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/781E.html">Random Number Seed?</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/781E.html">Random Number Seed</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
 See <a href="../asm/6414.html">SetRandomNumberSeed</a> for how this is generated.
@@ -181,6 +208,9 @@ See <a href="../asm/6414.html">SetRandomNumberSeed</a> for how this is generated
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7820.html">Current Level</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Starts from 00, and stays at 07 once the player reaches the last level.
+</div>
 </div>
 </td>
 </tr>
@@ -188,17 +218,35 @@ See <a href="../asm/6414.html">SetRandomNumberSeed</a> for how this is generated
 <td class="map-g"><span id="7821"></span><a href="../asm/7821.html">7821</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7821.html">Game status buffer entry at 7821</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7821.html">Last Speed</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Follows <a href="../asm/7822.html">Speed</a> one step at a time, so that the two can be compared.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="7822"></span><a href="../asm/7822.html">7822</a></td>
-<td class="map-length">2</td>
+<td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7822.html">Speed?</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7822.html">Speed</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+80 or higher is moving right, and lower than 80 is moving left. The further away from 80, the faster the player is moving.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="7823"></span><a href="../asm/7823.html">7823</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7823.html">Target Speed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The speed set by the player's controls, in the same format as <a href="../asm/7822.html">Speed</a>, which moves towards this one step at a time. It is also shown on the rev counter.
+</div>
 </div>
 </td>
 </tr>
@@ -206,8 +254,11 @@ See <a href="../asm/6414.html">SetRandomNumberSeed</a> for how this is generated
 <td class="map-g"><span id="7824"></span><a href="../asm/7824.html">7824</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7824.html">Game status buffer entry at 7824</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7824.html">Draw Sprites Flag</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The sprites are drawn on the next frame if this is 00.
+</div>
 </div>
 </td>
 </tr>
@@ -217,6 +268,9 @@ See <a href="../asm/6414.html">SetRandomNumberSeed</a> for how this is generated
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7825.html">Sprite State</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number of overlapping pixel lines found by <a href="../asm/73F2.html">DetectCollision</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -224,8 +278,11 @@ See <a href="../asm/6414.html">SetRandomNumberSeed</a> for how this is generated
 <td class="map-g"><span id="7826"></span><a href="../asm/7826.html">7826</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7826.html">Game status buffer entry at 7826</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7826.html">Fixed Speed Flag</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Set by the terrain the player is on. The speed doesn't follow the player's controls while this isn't 00.
+</div>
 </div>
 </td>
 </tr>
@@ -233,8 +290,11 @@ See <a href="../asm/6414.html">SetRandomNumberSeed</a> for how this is generated
 <td class="map-g"><span id="7827"></span><a href="../asm/7827.html">7827</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7827.html">Game status buffer entry at 7827</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7827.html">Speed Change Delay</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts down from 03. While the player is speeding up, <a href="../asm/7821.html">LastSpeed</a> only changes when this has reached 00.
+</div>
 </div>
 </td>
 </tr>
@@ -276,11 +336,38 @@ Relates to the direction for the current player input. <table class="default">
 </td>
 </tr>
 <tr>
+<td class="map-g"><span id="7829"></span><a href="../asm/7829.html">7829</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7829.html">Braking Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 02 while the player is braking, or 00 if not.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="map-g"><span id="782a"></span><a href="../asm/782A.html">782A</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/782A.html">Action</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+00 while the player is riding normally. Any other value means that the player has crashed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="782b"></span><a href="../asm/782B.html">782B</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/782B.html">Alternate Frame Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Flips between 00 and 01 on every frame.
+</div>
 </div>
 </td>
 </tr>
@@ -290,6 +377,9 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/782C.html">Control Method Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points to the routine which reads the player's input. In demo mode, this is <a href="../asm/73B7.html">DemoModeInput</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -299,6 +389,9 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/782E.html">Level Progress Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points to where the player is in <a href="../asm/9E00.html">LevelBuffer</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -306,8 +399,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7830"></span><a href="../asm/7830.html">7830</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7830.html">Game status buffer entry at 7830</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7830.html">Terrain Section Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How far the player is through the current terrain section (00-07).
+</div>
 </div>
 </td>
 </tr>
@@ -315,8 +411,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7831"></span><a href="../asm/7831.html">7831</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7831.html">Game status buffer entry at 7831</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7831.html">Terrain Section Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points to the current terrain section in <a href="../asm/BB00.html">Table_TerrainSections</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -326,6 +425,9 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7833.html">Player Y Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The character row which the player is drawn on.
+</div>
 </div>
 </td>
 </tr>
@@ -335,6 +437,9 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7834.html">Player Sprite ID</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The entry in <a href="../asm/BE00.html">Table_SpritePointers</a> for the player's sprite.
+</div>
 </div>
 </td>
 </tr>
@@ -342,8 +447,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7835"></span><a href="../asm/7835.html">7835</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7835.html">Game status buffer entry at 7835</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7835.html">Engine Revs</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Sets the rev counter and the pitch of the engine.
+</div>
 </div>
 </td>
 </tr>
@@ -351,8 +459,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7836"></span><a href="../asm/7836.html">7836</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7836.html">Game status buffer entry at 7836</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7836.html">Restart Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The level position which the player goes back to after a crash.
+</div>
 </div>
 </td>
 </tr>
@@ -360,8 +471,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7838"></span><a href="../asm/7838.html">7838</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7838.html">Game status buffer entry at 7838</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7838.html">Restart Speed</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The speed when <a href="../asm/7836.html">RestartPosition</a> was stored. After a crash, the player faces the opposite direction to this.
+</div>
 </div>
 </td>
 </tr>
@@ -371,6 +485,9 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7839.html">Lives</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Set to 05 at the start of a game, and after completing a level.
+</div>
 </div>
 </td>
 </tr>
@@ -378,8 +495,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="783a"></span><a href="../asm/783A.html">783A</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/783A.html">Game status buffer entry at 783A</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/783A.html">Crash Sequence Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points to the next step of the crash animation, which is played by <a href="../asm/6E18.html">Handler_PlayerCrash</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -389,6 +509,9 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/783C.html">Fuel</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+A full tank is 3400.
+</div>
 </div>
 </td>
 </tr>
@@ -396,8 +519,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="783e"></span><a href="../asm/783E.html">783E</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/783E.html">Game status buffer entry at 783E</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/783E.html">Objects Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Points to the objects in this part of the level.
+</div>
 </div>
 </td>
 </tr>
@@ -405,8 +531,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7840"></span><a href="../asm/7840.html">7840</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7840.html">Game status buffer entry at 7840</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7840.html">Race Flag</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Set to 01 while the player is racing the ghostrider.
+</div>
 </div>
 </td>
 </tr>
@@ -414,8 +543,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7841"></span><a href="../asm/7841.html">7841</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7841.html">Game status buffer entry at 7841</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7841.html">Ghostrider Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Decreases as the ghostrider heads for the finish.
+</div>
 </div>
 </td>
 </tr>
@@ -423,8 +555,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7843"></span><a href="../asm/7843.html">7843</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7843.html">Game status buffer entry at 7843</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7843.html">Ghostrider Delay</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts down to the next time the ghostrider moves.
+</div>
 </div>
 </td>
 </tr>
@@ -434,6 +569,9 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7844.html">Score</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The player's score for the current game.
+</div>
 </div>
 </td>
 </tr>
@@ -441,8 +579,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7846"></span><a href="../asm/7846.html">7846</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7846.html">Game status buffer entry at 7846</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7846.html">Last Printed Score</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The score is only printed again when it's different to this.
+</div>
 </div>
 </td>
 </tr>
@@ -450,8 +591,11 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g"><span id="7848"></span><a href="../asm/7848.html">7848</a></td>
 <td class="map-length">3</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7848.html">Game status buffer entry at 7848</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7848.html">High Score</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Updated by <a href="../asm/757E.html">GameOver</a> when the player beats it.
+</div>
 </div>
 </td>
 </tr>
@@ -461,6 +605,9 @@ Relates to the direction for the current player input. <table class="default">
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/784B.html">Displayed Score</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The five digits of the score, ready to be printed.
+</div>
 </div>
 </td>
 </tr>
@@ -480,8 +627,11 @@ Pointer to the routine which will handle retrieving the player controls.
 <td class="map-g"><span id="7852"></span><a href="../asm/7852.html">7852</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7852.html">Game status buffer entry at 7852</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7852.html">Freeze Timer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts down while the objects are frozen.
+</div>
 </div>
 </td>
 </tr>
@@ -491,6 +641,9 @@ Pointer to the routine which will handle retrieving the player controls.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7853.html">User-Defined KeyMap</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The keys for left, right, up, down and freeze (in this order).
+</div>
 </div>
 </td>
 </tr>
@@ -498,8 +651,11 @@ Pointer to the routine which will handle retrieving the player controls.
 <td class="map-g"><span id="7858"></span><a href="../asm/7858.html">7858</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7858.html">Game status buffer entry at 7858</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7858.html">Previous Keys Input</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The input which <a href="../asm/EB00.html">UserDefinedKeysInput</a> found the last time it was called.
+</div>
 </div>
 </td>
 </tr>
@@ -509,6 +665,9 @@ Pointer to the routine which will handle retrieving the player controls.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/785A.html">Frame Count</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The value that the low byte of <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a> will have when the next frame starts.
+</div>
 </div>
 </td>
 </tr>
@@ -518,24 +677,21 @@ Pointer to the routine which will handle retrieving the player controls.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/785B.html">AGF Interface KeyMap</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The keys which the AGF interface sends. They're copied to <a href="../asm/7853.html">UserDefinedKeyMap</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="8960"></span><a href="../asm/8960.html">8960</a></td>
-<td class="map-length">2560</td>
+<td class="map-length">5280</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/8960.html">Data: Level 1</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/8960.html">Data: Level Sections</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Every level starts and finishes with the first section. <a href="../asm/6500.html">InitialiseLevel</a> picks the sections in between at random from the rest.
 </div>
-</td>
-</tr>
-<tr>
-<td class="map-g"><span id="9360"></span><a href="../asm/9360.html">9360</a></td>
-<td class="map-length">2720</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9360.html">Data: Level 2</a></div>
-<div class="map-entry-desc">
 </div>
 </td>
 </tr>
@@ -546,7 +702,7 @@ Pointer to the routine which will handle retrieving the player controls.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9E00.html">Level Buffer</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-20 columns x 50 rows, organised as 10 pages of A0 bytes each (each page is 05 rows x 20 columns).
+0A rows of 0100 columns, which hold the current level as sections of 05 rows x 20 columns. The first 08 sections are side by side in the top 05 rows, and the level then carries on in the bottom 05 rows.
 </div>
 </div>
 </td>
@@ -557,6 +713,9 @@ Pointer to the routine which will handle retrieving the player controls.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B46C.html">Terrain Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Copied into <a href="../asm/9E00.html">LevelBuffer</a> by <a href="../asm/64AA.html">ObjectPlacement_SpecialTerrain</a>, which picks each one at random.
+</div>
 </div>
 </td>
 </tr>
@@ -573,20 +732,14 @@ Used by the routine at <a href="../asm/6880.html">DisplaySpeedometer</a>.
 </td>
 </tr>
 <tr>
-<td class="map-g"><span id="b4b3"></span><a href="../asm/B4B3.html">B4B3</a></td>
-<td class="map-length">9</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B4B3.html">Game status buffer entry at B4B3</a></div>
-<div class="map-entry-desc">
-</div>
-</td>
-</tr>
-<tr>
 <td class="map-g"><span id="b4bc"></span><a href="../asm/B4BC.html">B4BC</a></td>
 <td class="map-length">32</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B4BC.html">Game status buffer entry at B4BC</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B4BC.html">Table: Rev Counter Positions</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Used by the routine at <a href="../asm/6D28.html">DisplayRevCounter</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -597,7 +750,7 @@ Used by the routine at <a href="../asm/6880.html">DisplaySpeedometer</a>.
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B4DC.html">Actions Jump Table</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Used by the routine at <a href="../asm/6A27.html">6A27</a>.
+Used by the routine at <a href="../asm/6A27.html">UpdatePlayerPosition</a>.
 </div>
 </div>
 </td>
@@ -606,15 +759,30 @@ Used by the routine at <a href="../asm/6A27.html">6A27</a>.
 <td class="map-g"><span id="be00"></span><a href="../asm/BE00.html">BE00</a></td>
 <td class="map-length">1504</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BE00.html">Game status buffer entry at BE00</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/BE00.html">Table: Sprite Pointers</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The address of the data for each sprite in <a href="../asm/C500.html">SpriteAnimationData</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="fa00"></span><a href="../asm/FA00.html">FA00</a></td>
+<td class="map-length">768</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/FA00.html">Objects</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The objects for the current level. Each of the 0C sections has 08 objects, and each of these is 08 bytes. See <a href="../asm/E600.html">Table_LevelObjects</a> for what the bytes mean.
+</div>
 </div>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/buffers/gbuffer.html">Switch to decimal</a>.</div>

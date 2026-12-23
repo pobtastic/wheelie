@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -103,6 +103,9 @@ Next: <a href="29370.html">29370</a>
 <div class="paragraph">
 Used by the routine at <a href="25856.html">InitialiseLevel</a>.
 </div>
+<div class="paragraph">
+Moves to the next level, and places all of its objects at random.
+</div>
 </div>
 </td>
 </tr>
@@ -110,13 +113,13 @@ Used by the routine at <a href="25856.html">InitialiseLevel</a>.
 <td class="asm-label">InitialiseNewLevel</td>
 <td class="address-2"><span id="29184"></span>29184</td>
 <td class="instruction">LD HL,30752</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="30752.html">CurrentLevel</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="30752.html">CurrentLevel</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29187"></span>29187</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="29184.html#29194">InitialiseLevelTodo</a> if the current level is equal to 7. After level 7 the game just repeats this level.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="29184.html#29194">InitialiseNewLevel_FindData</a> if the current level is equal to 7. After level 7 the game just repeats this level.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -126,7 +129,7 @@ Used by the routine at <a href="25856.html">InitialiseLevel</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29190"></span>29190</td>
-<td class="instruction">JR Z,<a href="29184.html#29194">InitialiseLevelTodo</a></td>
+<td class="instruction">JR Z,<a href="29184.html#29194">InitialiseNewLevel_FindData</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -142,13 +145,13 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="29192"></span>29192</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next level.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29193"></span>29193</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Keep the level number in <span class="register">A</span> the same as this.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -162,46 +165,49 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">0</td>
-<td class="centre" colspan="1" rowspan="1"><a href="58880.html">58880</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="58880.html">Table_LevelObjects</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">1</td>
-<td class="centre" colspan="1" rowspan="1"><a href="58880.html#58944">58944</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="58880.html#58944">Table_LevelObjects_LevelTwo</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">2</td>
-<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59008">59008</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59008">Table_LevelObjects_LevelThree</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">3</td>
-<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59072">59072</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59072">Table_LevelObjects_LevelFour</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">4</td>
-<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59136">59136</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59136">Table_LevelObjects_LevelFive</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">5</td>
-<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59200">59200</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59200">Table_LevelObjects_LevelSix</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">6</td>
-<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59264">59264</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59264">Table_LevelObjects_LevelSeven</a></td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">7</td>
-<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59328">59328</a></td>
+<td class="centre" colspan="1" rowspan="1"><a href="58880.html#59328">Table_LevelObjects_LevelEight</a></td>
 </tr>
 </table>
+</div>
+<div class="paragraph">
+Each level has 64 bytes of data, so multiply the level number by 64 to find it.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseLevelTodo</td>
+<td class="asm-label">InitialiseNewLevel_FindData</td>
 <td class="address-2"><span id="29194"></span>29194</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="2">Rotate <span class="register">A</span> right two positions (bits 2 to 5 are now in positions 0 to 3) using the carry flag.</td>
+<td class="comment-1" rowspan="2">Rotate <span class="register">A</span> right two positions, which moves bits 0-1 of the level number into bits 6-7 and bit 2 into bit 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -212,49 +218,59 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="29196"></span>29196</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Keep a copy of this in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29197"></span>29197</td>
 <td class="instruction">AND %00000011</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1, which are the high byte of the offset.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29199"></span>29199</td>
 <td class="instruction">ADD A,230</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=230.</td>
+<td class="comment-1" rowspan="1">Add the high byte of <a href="58880.html">Table_LevelObjects</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29201"></span>29201</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the high byte of the level data address in <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29202"></span>29202</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the copy of the rotated level number.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29203"></span>29203</td>
 <td class="instruction">AND %11000000</td>
-<td class="comment-1" rowspan="1">Keep only bits 6-7.</td>
+<td class="comment-1" rowspan="1">Keep only bits 6-7, which are the low byte of the offset.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29205"></span>29205</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Complete the level data address in <span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29206"></span>
+<div class="comments">
+<div class="paragraph">
+Every section of the level gets its own copy of the same 8 objects.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29206"></span>29206</td>
 <td class="instruction">LD A,10</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=10 (counter).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">A</span> of 10 sections.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,145 +282,183 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="29209"></span>29209</td>
 <td class="instruction">LD DE,64064</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="64000.html#64064">64064</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the objects for the second section, <a href="64000.html#64064">Objects_SecondSection</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_0</td>
+<td class="asm-label">InitialiseNewLevel_CopyLoop</td>
 <td class="address-2"><span id="29212"></span>29212</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the level data address on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29213"></span>29213</td>
 <td class="instruction">LD BC,64</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0064.</td>
+<td class="comment-1" rowspan="2">Copy 0064 bytes of level data to the objects for this section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29216"></span>29216</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Copy 0064 bytes of data from *<span class="register">HL</span> to *<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29218"></span>29218</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the level data address from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29219"></span>29219</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the section counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29220"></span>29220</td>
-<td class="instruction">JR NZ,<a href="29184.html#29212">InitialiseNewLevel_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29184.html#29212">InitialiseNewLevel_0</a> until <span class="register">A</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="29184.html#29212">InitialiseNewLevel_CopyLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="29184.html#29212">InitialiseNewLevel_CopyLoop</a> until every section has a copy.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29222"></span>
+<div class="comments">
+<div class="paragraph">
+There aren't any objects in the very last section. An object is removed by setting bit 7 of its first byte, and the high byte of its own address always has this bit set.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29222"></span>29222</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Set a counter in <span class="register">B</span> of 8 objects.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29223"></span>29223</td>
 <td class="instruction">LD B,8</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29225"></span>29225</td>
 <td class="instruction">LD L,B</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Set the size of each object (8 bytes).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29226"></span>29226</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first object of the last section, with the object size in <span class="register">DE</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_1</td>
+<td class="asm-label">InitialiseNewLevel_RemoveLastPageLoop</td>
 <td class="address-2"><span id="29227"></span>29227</td>
 <td class="instruction">LD (HL),H</td>
-<td class="comment-1" rowspan="1">Write <span class="register">H</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Remove the object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29228"></span>29228</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29229"></span>29229</td>
-<td class="instruction">DJNZ <a href="29184.html#29227">InitialiseNewLevel_1</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="29184.html#29227">InitialiseNewLevel_1</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="29184.html#29227">InitialiseNewLevel_RemoveLastPageLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the object counter by one and loop back to <a href="29184.html#29227">InitialiseNewLevel_RemoveLastPageLoop</a> until they've all been removed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29231"></span>
+<div class="comments">
+<div class="paragraph">
+There aren't any objects in the first section either.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29231"></span>29231</td>
 <td class="instruction">LD B,E</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 8 objects.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29232"></span>29232</td>
 <td class="instruction">LD H,250</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=250.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first object of the first section, <a href="64000.html">Objects</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_2</td>
+<td class="asm-label">InitialiseNewLevel_RemoveFirstPageLoop</td>
 <td class="address-2"><span id="29234"></span>29234</td>
 <td class="instruction">LD (HL),H</td>
-<td class="comment-1" rowspan="1">Write <span class="register">H</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Remove the object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29235"></span>29235</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29236"></span>29236</td>
-<td class="instruction">DJNZ <a href="29184.html#29234">InitialiseNewLevel_2</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="29184.html#29234">InitialiseNewLevel_2</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="29184.html#29234">InitialiseNewLevel_RemoveFirstPageLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the object counter by one and loop back to <a href="29184.html#29234">InitialiseNewLevel_RemoveFirstPageLoop</a> until they've all been removed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29238"></span>
+<div class="comments">
+<div class="paragraph">
+Remove every other object from the next two sections, so that the level starts more gently.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29238"></span>29238</td>
 <td class="instruction">LD B,E</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 8 objects.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29239"></span>29239</td>
 <td class="instruction">LD E,16</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=16.</td>
+<td class="comment-1" rowspan="1">Skip two objects at a time (16 bytes).</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_3</td>
+<td class="asm-label">InitialiseNewLevel_RemoveStartLoop</td>
 <td class="address-2"><span id="29241"></span>29241</td>
 <td class="instruction">LD (HL),H</td>
-<td class="comment-1" rowspan="1">Write <span class="register">H</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Remove the object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29242"></span>29242</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Skip over the next object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29243"></span>29243</td>
-<td class="instruction">DJNZ <a href="29184.html#29241">InitialiseNewLevel_3</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="29184.html#29241">InitialiseNewLevel_3</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="29184.html#29241">InitialiseNewLevel_RemoveStartLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the object counter by one and loop back to <a href="29184.html#29241">InitialiseNewLevel_RemoveStartLoop</a> until they've all been removed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29245"></span>
+<div class="comments">
+<div class="paragraph">
+Give each object a random position within its own section of the level.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -416,7 +470,7 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="29246"></span>29246</td>
 <td class="instruction">LD BC,64070</td>
-<td class="comment-1" rowspan="1"><span class="register">BC'</span>=64070.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC'</span> at the level position of the first object to place, <a href="64000.html#64064">64070</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -428,132 +482,175 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="29250"></span>29250</td>
 <td class="instruction">LD DE,40736</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="40448.html#40736">40736</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the second row of the second section, <a href="40448.html#40736">LevelBuffer_SecondSection_SecondRow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29253"></span>29253</td>
 <td class="instruction">LD B,10</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=10.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 10 sections.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_4</td>
+<td class="routine-comment" colspan="5">
+<span id="29255"></span>
+<div class="comments">
+<div class="paragraph">
+Place all of the objects for this section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseNewLevel_PageLoop</td>
 <td class="address-2"><span id="29255"></span>29255</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the section counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29256"></span>29256</td>
 <td class="instruction">LD B,8</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=8.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 8 objects.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_5</td>
+<td class="routine-comment" colspan="5">
+<span id="29258"></span>
+<div class="comments">
+<div class="paragraph">
+Keep picking positions at random until one is suitable. The column has to be between 8 and 30.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseNewLevel_PlaceObjectLoop</td>
 <td class="address-2"><span id="29258"></span>29258</td>
 <td class="instruction">CALL <a href="25600.html">GetRandomNumber</a></td>
-<td class="comment-1" rowspan="2"><span class="register">A</span>=random number between 0-31.</td>
+<td class="comment-1" rowspan="1">Call <a href="25600.html">GetRandomNumber</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29261"></span>29261</td>
 <td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4 to give a random column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29263"></span>29263</td>
 <td class="instruction">CP 31</td>
-<td class="comment-1" rowspan="2">Jump to <a href="29184.html#29258">InitialiseNewLevel_5</a> if <span class="register">A</span> is equal to 31.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a> to try again if this is the last column (31).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29265"></span>29265</td>
-<td class="instruction">JR Z,<a href="29184.html#29258">InitialiseNewLevel_5</a></td>
+<td class="instruction">JR Z,<a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29267"></span>29267</td>
 <td class="instruction">CP 8</td>
-<td class="comment-1" rowspan="2">Jump to <a href="29184.html#29258">InitialiseNewLevel_5</a> if <span class="register">A</span> is lower than 8.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a> to try again if this is one of the first 8 columns.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29269"></span>29269</td>
-<td class="instruction">JR C,<a href="29184.html#29258">InitialiseNewLevel_5</a></td>
+<td class="instruction">JR C,<a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29271"></span>29271</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the column in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29272"></span>29272</td>
 <td class="instruction">CALL <a href="25600.html">GetRandomNumber</a></td>
-<td class="comment-1" rowspan="3"><span class="register">H</span>=random number between 0-3.</td>
+<td class="comment-1" rowspan="1">Call <a href="25600.html">GetRandomNumber</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29275"></span>29275</td>
 <td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1 to give a random row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29277"></span>29277</td>
 <td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1">Store the row in <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29278"></span>29278</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Add the start of the section, to point to this position in the level.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29279"></span>
+<div class="comments">
+<div class="paragraph">
+Check that the terrain here is suitable: either block 1, or blocks 46 to 49.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29279"></span>29279</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the terrain block.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29280"></span>29280</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease this by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29281"></span>29281</td>
-<td class="instruction">JR Z,<a href="29184.html#29291">InitialiseNewLevel_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29184.html#29291">InitialiseNewLevel_6</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="29184.html#29291">InitialiseNewLevel_TestUsed</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="29184.html#29291">InitialiseNewLevel_TestUsed</a> if this is block 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29283"></span>29283</td>
 <td class="instruction">CP 49</td>
-<td class="comment-1" rowspan="2">Jump to <a href="29184.html#29258">InitialiseNewLevel_5</a> if <span class="register">A</span> is higher than 49.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a> to try again if this is block 50 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29285"></span>29285</td>
-<td class="instruction">JR NC,<a href="29184.html#29258">InitialiseNewLevel_5</a></td>
+<td class="instruction">JR NC,<a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29287"></span>29287</td>
 <td class="instruction">CP 45</td>
-<td class="comment-1" rowspan="2">Jump to <a href="29184.html#29258">InitialiseNewLevel_5</a> if <span class="register">A</span> is lower than 45.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a> to try again if this is lower than block 46.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29289"></span>29289</td>
-<td class="instruction">JR C,<a href="29184.html#29258">InitialiseNewLevel_5</a></td>
+<td class="instruction">JR C,<a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a></td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_6</td>
+<td class="routine-comment" colspan="5">
+<span id="29291"></span>
+<div class="comments">
+<div class="paragraph">
+This is somewhere an object can be placed, but check that there isn't one there already.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseNewLevel_TestUsed</td>
 <td class="address-2"><span id="29291"></span>29291</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the new position on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -565,77 +662,85 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="29293"></span>29293</td>
 <td class="instruction">LD H,B</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL'</span> at the position of the first object in this section.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29294"></span>29294</td>
 <td class="instruction">LD L,C</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29295"></span>29295</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the new position from the stack into <span class="register">DE'</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_7</td>
+<td class="routine-comment" colspan="5">
+<span id="29296"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the new position to every object which has already been placed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseNewLevel_TestUsedLoop</td>
 <td class="address-2"><span id="29296"></span>29296</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of this object's position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29297"></span>29297</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="29184.html#29316">InitialiseNewLevel_9</a> if <span class="register">A</span> is zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="29184.html#29316">InitialiseNewLevel_StorePosition</a> if this object hasn't been placed yet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29298"></span>29298</td>
-<td class="instruction">JR Z,<a href="29184.html#29316">InitialiseNewLevel_9</a></td>
+<td class="instruction">JR Z,<a href="29184.html#29316">InitialiseNewLevel_StorePosition</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29300"></span>29300</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29301"></span>29301</td>
 <td class="instruction">CP E</td>
-<td class="comment-1" rowspan="2">Jump to <a href="29184.html#29310">InitialiseNewLevel_8</a> if <span class="register">A</span> is not equal to <span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="29184.html#29310">InitialiseNewLevel_TestNextUsed</a> if the low bytes are different.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29302"></span>29302</td>
-<td class="instruction">JR NZ,<a href="29184.html#29310">InitialiseNewLevel_8</a></td>
+<td class="instruction">JR NZ,<a href="29184.html#29310">InitialiseNewLevel_TestNextUsed</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29304"></span>29304</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Compare the high bytes.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29305"></span>29305</td>
 <td class="instruction">CP D</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29306"></span>29306</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29307"></span>29307</td>
-<td class="instruction">JR Z,<a href="29184.html#29258">InitialiseNewLevel_5</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29184.html#29258">InitialiseNewLevel_5</a> if {} is zero.</td>
+<td class="instruction">JR Z,<a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a> to try again if there's already an object here.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -644,10 +749,20 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_8</td>
+<td class="routine-comment" colspan="5">
+<span id="29310"></span>
+<div class="comments">
+<div class="paragraph">
+This object is somewhere else, so check the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseNewLevel_TestNextUsed</td>
 <td class="address-2"><span id="29310"></span>29310</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3"><span class="register">L</span>+=7.</td>
+<td class="comment-1" rowspan="3">Move to the position of the next object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -662,38 +777,56 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29314"></span>29314</td>
-<td class="instruction">JR <a href="29184.html#29296">InitialiseNewLevel_7</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29184.html#29296">InitialiseNewLevel_7</a>.</td>
+<td class="instruction">JR <a href="29184.html#29296">InitialiseNewLevel_TestUsedLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="29184.html#29296">InitialiseNewLevel_TestUsedLoop</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_9</td>
+<td class="routine-comment" colspan="5">
+<span id="29316"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing else is here, so place the object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseNewLevel_StorePosition</td>
 <td class="address-2"><span id="29316"></span>29316</td>
 <td class="instruction">LD (HL),E</td>
-<td class="comment-1" rowspan="1">Write <span class="register">E</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Write the new position to the object.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29317"></span>29317</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29318"></span>29318</td>
 <td class="instruction">LD (HL),D</td>
-<td class="comment-1" rowspan="1">Write <span class="register">D</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29319"></span>29319</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29320"></span>29320</td>
-<td class="instruction">DJNZ <a href="29184.html#29258">InitialiseNewLevel_5</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="29184.html#29258">InitialiseNewLevel_5</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the object counter by one and loop back to <a href="29184.html#29258">InitialiseNewLevel_PlaceObjectLoop</a> until every object in this section has been placed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29322"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next section of the level, and its objects.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -705,37 +838,34 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="asm-label"></td>
 <td class="address-1"><span id="29323"></span>29323</td>
 <td class="instruction">LD HL,64</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0064.</td>
+<td class="comment-1" rowspan="4">Point <span class="register">BC'</span> at the objects for the next section, by adding 0064.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29326"></span>29326</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29327"></span>29327</td>
 <td class="instruction">LD B,H</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29328"></span>29328</td>
 <td class="instruction">LD C,L</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29329"></span>29329</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29330"></span>29330</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3"><span class="register">E</span>+=32.</td>
+<td class="comment-1" rowspan="3">Move right by 32 columns, to the next section of the level.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -750,14 +880,14 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29334"></span>29334</td>
-<td class="instruction">JR NZ,<a href="29184.html#29340">InitialiseNewLevel_10</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29184.html#29340">InitialiseNewLevel_10</a> if <span class="register">E</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="29184.html#29340">InitialiseNewLevel_NextPage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="29184.html#29340">InitialiseNewLevel_NextPage</a> if this is still in the same 5 rows of the level buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29336"></span>29336</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="3"><span class="register">D</span>+=5.</td>
+<td class="comment-1" rowspan="3">Move down 5 rows.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -770,16 +900,26 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="instruction">LD D,A</td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseNewLevel_10</td>
+<td class="routine-comment" colspan="5">
+<span id="29340"></span>
+<div class="comments">
+<div class="paragraph">
+This section is done.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">InitialiseNewLevel_NextPage</td>
 <td class="address-2"><span id="29340"></span>29340</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the section counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29341"></span>29341</td>
-<td class="instruction">DJNZ <a href="29184.html#29255">InitialiseNewLevel_4</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="29184.html#29255">InitialiseNewLevel_4</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="29184.html#29255">InitialiseNewLevel_PageLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the section counter by one and loop back to <a href="29184.html#29255">InitialiseNewLevel_PageLoop</a> until every section is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -788,20 +928,20 @@ Increments both <a href="30752.html">CurrentLevel</a> and <span class="register"
 <td class="comment-1" rowspan="1">Call <a href="29916.html">PrintLevelName</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="29346"></span>29346</td>
-<td class="instruction">LD HL,12928</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=12928.</td>
-</tr>
-<tr>
 <td class="routine-comment" colspan="5">
-<span id="29349"></span>
+<span id="29346"></span>
 <div class="comments">
 <div class="paragraph">
-See <a href="59392.html">InitialiseDemoMode</a>.
+Set where the ghostrider starts from. This is much further away in demo mode. See <a href="59392.html">InitialiseDemoMode</a>.
 </div>
 </div>
 </td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="29346"></span>29346</td>
+<td class="instruction">LD HL,12928</td>
+<td class="comment-1" rowspan="1">Set the ghostrider's starting position to 12928, for demo mode.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -823,7 +963,17 @@ See <a href="59392.html">InitialiseDemoMode</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29356"></span>29356</td>
 <td class="instruction">LD H,11</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=11.</td>
+<td class="comment-1" rowspan="1">Change the starting position to 2944, for a normal game.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="29358"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the ghostrider.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">InitialiseNewLevel_InDemoMode</td>
@@ -840,13 +990,13 @@ See <a href="59392.html">InitialiseDemoMode</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="29360"></span>29360</td>
 <td class="instruction">LD (30785),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30785.html">30785</a>.</td>
+<td class="comment-1" rowspan="1">Write the starting position to *<a href="30785.html">GhostriderPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29363"></span>29363</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 0 to *<a href="30784.html">30784</a>.</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="30784.html">RaceFlag</a>, as the race hasn't started yet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -856,8 +1006,8 @@ See <a href="59392.html">InitialiseDemoMode</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29367"></span>29367</td>
-<td class="instruction">JP <a href="29590.html">29590</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29590.html">29590</a>.</td>
+<td class="instruction">JP <a href="29590.html">SetObjectRows</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="29590.html">SetObjectRows</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -872,8 +1022,8 @@ Next: <a href="29370.html">29370</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/7200.html">Switch to hexadecimal</a>.</div>

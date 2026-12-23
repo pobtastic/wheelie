@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,99 +95,158 @@ Next: <a href="E871.html">E871</a>
 </td>
 </tr>
 </table>
-<div class="description">E84D: Routine at E84D</div>
+<div class="description">E84D: Handler: Freeze</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="72C3.html">72C3</a>.
+Used by the routine at <a href="72C3.html">UpdateObjects</a>.
+</div>
+<div class="paragraph">
+Stops all of the objects from moving for a short while, at the cost of some fuel. It does this by dropping the return address, so that <a href="72C3.html">UpdateObjects</a> finishes early.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Objects pointer</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Handler_Freeze</td>
 <td class="address-2"><span id="e84d"></span>E84D</td>
 <td class="instruction">LD ($783E),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="783E.html">783E</a>.</td>
+<td class="comment-1" rowspan="1">Write the objects pointer to *<a href="783E.html">ObjectsPointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e850"></span>E850</td>
 <td class="instruction">LD A,($7852)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7852.html">7852</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="7852.html">FreezeTimer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e853"></span>E853</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="E84D.html#e85c">E85C</a> if <span class="register">A</span> is zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E84D.html#e85c">Handler_Freeze_TestInput</a> if the objects aren't frozen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e854"></span>E854</td>
-<td class="instruction">JR Z,<a href="E84D.html#e85c">$E85C</a></td>
+<td class="instruction">JR Z,<a href="E84D.html#e85c">Handler_Freeze_TestInput</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e856"></span>E856</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="7852.html">FreezeTimer</a> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e857"></span>E857</td>
 <td class="instruction">LD ($7852),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="7852.html">7852</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e85a"></span>E85A</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Drop the return address from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e85b"></span>E85B</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="address-2"><span id="e85c"></span>E85C</td>
-<td class="instruction">LD A,($7828)</td>
-<td class="comment-1" rowspan="3">Return if bit 4 of *<a href="7828.html">PlayerInput</a> is zero.</td>
+<td class="routine-comment" colspan="5">
+<span id="e85c"></span>
+<div class="comments">
+<div class="paragraph">
+The objects aren't frozen, so check if the player wants to freeze them.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label">Handler_Freeze_TestInput</td>
+<td class="address-2"><span id="e85c"></span>E85C</td>
+<td class="instruction">LD A,($7828)</td>
+<td class="comment-1" rowspan="3">Return if freeze isn't being pressed (bit 4 of *<a href="7828.html">PlayerInput</a> is zero).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e85f"></span>E85F</td>
 <td class="instruction">BIT 4,A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e861"></span>E861</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e862"></span>E862</td>
 <td class="instruction">LD A,$4B</td>
-<td class="comment-1" rowspan="2">Write 4B to *<a href="7852.html">7852</a>.</td>
+<td class="comment-1" rowspan="2">Write 4B to *<a href="7852.html">FreezeTimer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e864"></span>E864</td>
 <td class="instruction">LD ($7852),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e867"></span>
+<div class="comments">
+<div class="paragraph">
+This costs the player 0800 of their fuel, by taking 08 off the high byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e867"></span>E867</td>
 <td class="instruction">LD A,($783D)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="783C.html">783D</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the fuel from *<a href="783C.html">783D</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e86a"></span>E86A</td>
 <td class="instruction">SUB $08</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=08.</td>
+<td class="comment-1" rowspan="1">Subtract 08.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e86c"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_fuel">Infinite Fuel</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e86c"></span>E86C</td>
 <td class="instruction">LD ($783D),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="783C.html">783D</a>.</td>
+<td class="comment-1" rowspan="1">Write the high byte of the fuel back to *<a href="783C.html">783D</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e86f"></span>E86F</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Drop the return address from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="e870"></span>E870</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -205,8 +264,8 @@ Next: <a href="E871.html">E871</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/59469.html">Switch to decimal</a>.</div>

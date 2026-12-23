@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -103,6 +103,9 @@ Next: <a href="75AA.html">75AA</a>
 <div class="paragraph">
 Used by the routine at <a href="754F.html">InitialiseNewGame</a>.
 </div>
+<div class="paragraph">
+Updates the high score, then waits for a key before going back to the start screen.
+</div>
 </div>
 </td>
 </tr>
@@ -113,46 +116,64 @@ Used by the routine at <a href="754F.html">InitialiseNewGame</a>.
 <td class="comment-1" rowspan="1">Call <a href="7420.html">UpdateScoreDisplay</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="7581"></span>
+<div class="comments">
+<div class="paragraph">
+Has the player beaten the high score?
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7581"></span>7581</td>
 <td class="instruction">LD HL,($7848)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="7848.html">7848</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the high score from *<a href="7848.html">HighScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7584"></span>7584</td>
 <td class="instruction">LD DE,($7846)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="7846.html">HighScore</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the player's score from *<a href="7846.html">LastPrintedScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7588"></span>7588</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="757E.html#7599">Print_GameOver</a> if the player's score isn't higher than the high score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7589"></span>7589</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="758b"></span>758B</td>
 <td class="instruction">JR NC,<a href="757E.html#7599">Print_GameOver</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="757E.html#7599">Print_GameOver</a> if {} is higher.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="758d"></span>
+<div class="comments">
+<div class="paragraph">
+This is a new high score!
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="758d"></span>758D</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the player's score into <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="758e"></span>758E</td>
 <td class="instruction">LD ($7848),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="7848.html">7848</a>.</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="7848.html">HighScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -164,7 +185,7 @@ Used by the routine at <a href="754F.html">InitialiseNewGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7592"></span>7592</td>
 <td class="instruction">LD DE,$51DB</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=51DB (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 51DB (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,24 +216,29 @@ Print the "GAME OVER-PRESS KEY TO TRY AGAIN" messaging in the footer.
 <td class="asm-label">Print_GameOver</td>
 <td class="address-2"><span id="7599"></span>7599</td>
 <td class="instruction">LD A,$84</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=84 (INK:
-GREEN,
-PAPER:
-BLACK
-
-FLASH: ON).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to INK: GREEN, PAPER: BLACK (FLASH: ON).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="759b"></span>759B</td>
 <td class="instruction">LD HL,$BA46</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="BA46.html">Messaging_GameOver</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="BA46.html">Messaging_GameOver</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="759e"></span>759E</td>
 <td class="instruction">CALL <a href="74C3.html">PrintFooterColourString</a></td>
 <td class="comment-1" rowspan="1">Call <a href="74C3.html">PrintFooterColourString</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="75a1"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the player to press a key.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">GameOver_Input</td>
@@ -250,8 +276,8 @@ Next: <a href="75AA.html">75AA</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/30078.html">Switch to decimal</a>.</div>

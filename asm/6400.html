@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,7 +101,7 @@ Next: <a href="6414.html">6414</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="64AA.html">ObjectPlacement_SpecialTerrain</a>, <a href="6500.html">InitialiseLevel</a>, <a href="7088.html">ContextualRandomNumber</a>, <a href="709D.html">709D</a>, <a href="7200.html">InitialiseNewLevel</a> and <a href="73B7.html">DemoModeInput</a>.
+Used by the routines at <a href="64AA.html">ObjectPlacement_SpecialTerrain</a>, <a href="6500.html">InitialiseLevel</a>, <a href="7088.html">ContextualRandomNumber</a>, <a href="709D.html">MoveObject</a>, <a href="7200.html">InitialiseNewLevel</a> and <a href="73B7.html">DemoModeInput</a>.
 </div>
 </div>
 <table class="output">
@@ -120,7 +120,7 @@ Used by the routines at <a href="64AA.html">ObjectPlacement_SpecialTerrain</a>, 
 <span id="6400"></span>
 <div class="comments">
 <div class="paragraph">
-Random numbers are just data pulled from addresses between 7900-7AFF (sequentially).
+Random numbers are just data pulled from <a href="7900.html">Table_RandomNumbers</a> (sequentially).
 </div>
 </div>
 </td>
@@ -135,37 +135,36 @@ Random numbers are just data pulled from addresses between 7900-7AFF (sequential
 <td class="asm-label"></td>
 <td class="address-1"><span id="6401"></span>6401</td>
 <td class="instruction">LD HL,($781E)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="781E.html">RandomNumberSeed</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the next random number, using *<a href="781E.html">RandomNumberSeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6404"></span>6404</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the random number.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6405"></span>6405</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="2">Move to the next random number, and jump to <a href="6400.html#640f">UpdateRandomNumberSeed</a> if it's still in the same page.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6406"></span>6406</td>
 <td class="instruction">JR NZ,<a href="6400.html#640f">UpdateRandomNumberSeed</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6400.html#640f">UpdateRandomNumberSeed</a> if <span class="register">L</span> is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6408"></span>6408</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next page.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6409"></span>6409</td>
 <td class="instruction">BIT 2,H</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6400.html#640f">UpdateRandomNumberSeed</a> if bit 2 of <span class="register">H</span> is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6400.html#640f">UpdateRandomNumberSeed</a> if this isn't page 7C, which is just past the end of the table.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,7 +176,7 @@ Random numbers are just data pulled from addresses between 7900-7AFF (sequential
 <span id="640d"></span>
 <div class="comments">
 <div class="paragraph">
-Bit 2 is set, this means that <span class="register">H</span> has reached 7C so pull the range back down to 79.
+That was the last of the random numbers, so start again from the beginning.
 </div>
 </div>
 </td>
@@ -186,13 +185,23 @@ Bit 2 is set, this means that <span class="register">H</span> has reached 7C so 
 <td class="asm-label"></td>
 <td class="address-1"><span id="640d"></span>640D</td>
 <td class="instruction">LD H,$79</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=79.</td>
+<td class="comment-1" rowspan="1">Set the page back to 79.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="640f"></span>
+<div class="comments">
+<div class="paragraph">
+Remember the position for next time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">UpdateRandomNumberSeed</td>
 <td class="address-2"><span id="640f"></span>640F</td>
 <td class="instruction">LD ($781E),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="781E.html">RandomNumberSeed</a>.</td>
+<td class="comment-1" rowspan="1">Write the position of the next random number to *<a href="781E.html">RandomNumberSeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,8 +228,8 @@ Next: <a href="6414.html">6414</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/25600.html">Switch to decimal</a>.</div>

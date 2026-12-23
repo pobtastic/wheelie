@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -103,6 +103,9 @@ Next: <a href="30122.html">30122</a>
 <div class="paragraph">
 Used by the routine at <a href="30031.html">InitialiseNewGame</a>.
 </div>
+<div class="paragraph">
+Updates the high score, then waits for a key before going back to the start screen.
+</div>
 </div>
 </td>
 </tr>
@@ -113,46 +116,64 @@ Used by the routine at <a href="30031.html">InitialiseNewGame</a>.
 <td class="comment-1" rowspan="1">Call <a href="29728.html">UpdateScoreDisplay</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="30081"></span>
+<div class="comments">
+<div class="paragraph">
+Has the player beaten the high score?
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30081"></span>30081</td>
 <td class="instruction">LD HL,(30792)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="30792.html">30792</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the high score from *<a href="30792.html">HighScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30084"></span>30084</td>
 <td class="instruction">LD DE,(30790)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="30790.html">HighScore</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the player's score from *<a href="30790.html">LastPrintedScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30088"></span>30088</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="30078.html#30105">Print_GameOver</a> if the player's score isn't higher than the high score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30089"></span>30089</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30091"></span>30091</td>
 <td class="instruction">JR NC,<a href="30078.html#30105">Print_GameOver</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="30078.html#30105">Print_GameOver</a> if {} is higher.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30093"></span>
+<div class="comments">
+<div class="paragraph">
+This is a new high score!
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30093"></span>30093</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the player's score into <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30094"></span>30094</td>
 <td class="instruction">LD (30792),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30792.html">30792</a>.</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="30792.html">HighScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -164,7 +185,7 @@ Used by the routine at <a href="30031.html">InitialiseNewGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="30098"></span>30098</td>
 <td class="instruction">LD DE,20955</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=20955 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 20955 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,24 +216,29 @@ Print the "GAME OVER-PRESS KEY TO TRY AGAIN" messaging in the footer.
 <td class="asm-label">Print_GameOver</td>
 <td class="address-2"><span id="30105"></span>30105</td>
 <td class="instruction">LD A,132</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=132 (INK:
-GREEN,
-PAPER:
-BLACK
-
-FLASH: ON).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to INK: GREEN, PAPER: BLACK (FLASH: ON).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30107"></span>30107</td>
 <td class="instruction">LD HL,47686</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="47686.html">Messaging_GameOver</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="47686.html">Messaging_GameOver</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30110"></span>30110</td>
 <td class="instruction">CALL <a href="29891.html">PrintFooterColourString</a></td>
 <td class="comment-1" rowspan="1">Call <a href="29891.html">PrintFooterColourString</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30113"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the player to press a key.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">GameOver_Input</td>
@@ -250,8 +276,8 @@ Next: <a href="30122.html">30122</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/757E.html">Switch to hexadecimal</a>.</div>

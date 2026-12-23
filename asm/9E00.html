@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -87,7 +87,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="9360.html">9360</a>
+Prev: <a href="8960.html">8960</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#9e00">Map</a></td>
 <td class="next">
@@ -101,7 +101,7 @@ Next: <a href="A800.html">A800</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-20 columns x 50 rows, organised as 10 pages of A0 bytes each (each page is 05 rows x 20 columns).
+0A rows of 0100 columns, which hold the current level as sections of 05 rows x 20 columns. The first 08 sections are side by side in the top 05 rows, and the level then carries on in the bottom 05 rows.
 </div>
 </div>
 </td>
@@ -111,7 +111,7 @@ Next: <a href="A800.html">A800</a>
 <span id="9e00"></span>
 <div class="comments">
 <div class="paragraph">
-Page 01.
+Row 01.
 </div>
 </div>
 </td>
@@ -147,16 +147,6 @@ Page 01.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="9ea0"></span>
-<div class="comments">
-<div class="paragraph">
-Page 02.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ea0"></span>9EA0</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$0D,$00,$3D,$FC,$00,$EA,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
@@ -175,26 +165,26 @@ Page 02.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9f00"></span>
+<div class="comments">
+<div class="paragraph">
+Row 02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f00"></span>9F00</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">LevelBuffer_SecondSection_SecondRow</td>
 <td class="address-1"><span id="9f20"></span>9F20</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="9f40"></span>
-<div class="comments">
-<div class="paragraph">
-Page 03.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -227,20 +217,20 @@ Page 03.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="9fe0"></span>
-<div class="comments">
-<div class="paragraph">
-Page 04.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fe0"></span>9FE0</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a000"></span>
+<div class="comments">
+<div class="paragraph">
+Row 03.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -267,16 +257,6 @@ Page 04.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="a080"></span>
-<div class="comments">
-<div class="paragraph">
-Page 05.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a080"></span>A080</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
@@ -301,20 +281,20 @@ Page 05.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="a100"></span>A100</td>
-<td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
 <td class="routine-comment" colspan="5">
-<span id="a120"></span>
+<span id="a100"></span>
 <div class="comments">
 <div class="paragraph">
-Page 06.
+Row 04.
 </div>
 </div>
 </td>
+</tr>
+<tr>
+<td class="asm-label">LevelBuffer_FourthRow</td>
+<td class="address-1"><span id="a100"></span>A100</td>
+<td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
+<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -347,26 +327,26 @@ Page 06.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="a1c0"></span>
-<div class="comments">
-<div class="paragraph">
-Page 07.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1c0"></span>A1C0</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">LevelBuffer_DemoStart</td>
 <td class="address-1"><span id="a1e0"></span>A1E0</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a200"></span>
+<div class="comments">
+<div class="paragraph">
+Row 05.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -385,16 +365,6 @@ Page 07.
 <td class="address-1"><span id="a240"></span>A240</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a260"></span>
-<div class="comments">
-<div class="paragraph">
-Page 08.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -431,7 +401,7 @@ Page 08.
 <span id="a300"></span>
 <div class="comments">
 <div class="paragraph">
-Page 09.
+Row 06.
 </div>
 </div>
 </td>
@@ -467,16 +437,6 @@ Page 09.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="a3a0"></span>
-<div class="comments">
-<div class="paragraph">
-Page 0A.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a3a0"></span>A3A0</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$0D,$00,$42,$FC,$00,$EA,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
@@ -495,6 +455,16 @@ Page 0A.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a400"></span>
+<div class="comments">
+<div class="paragraph">
+Row 07.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a400"></span>A400</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
@@ -505,16 +475,6 @@ Page 0A.
 <td class="address-1"><span id="a420"></span>A420</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a440"></span>
-<div class="comments">
-<div class="paragraph">
-Page 0B.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -547,20 +507,20 @@ Page 0B.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="a4e0"></span>
-<div class="comments">
-<div class="paragraph">
-Page 0C.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a4e0"></span>A4E0</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a500"></span>
+<div class="comments">
+<div class="paragraph">
+Row 08.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -587,16 +547,6 @@ Page 0C.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="a580"></span>
-<div class="comments">
-<div class="paragraph">
-Page 0D.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a580"></span>A580</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
@@ -621,20 +571,20 @@ Page 0D.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a600"></span>
+<div class="comments">
+<div class="paragraph">
+Row 09.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a600"></span>A600</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a620"></span>
-<div class="comments">
-<div class="paragraph">
-Page 0E.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -667,16 +617,6 @@ Page 0E.
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="a6c0"></span>
-<div class="comments">
-<div class="paragraph">
-Page 0F.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6c0"></span>A6C0</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
@@ -687,6 +627,16 @@ Page 0F.
 <td class="address-1"><span id="a6e0"></span>A6E0</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a700"></span>
+<div class="comments">
+<div class="paragraph">
+Row 0A.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -705,16 +655,6 @@ Page 0F.
 <td class="address-1"><span id="a740"></span>A740</td>
 <td class="instruction">DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78</td>
 <td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="a760"></span>
-<div class="comments">
-<div class="paragraph">
-Page 10.
-</div>
-</div>
-</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -750,7 +690,7 @@ Page 10.
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="9360.html">9360</a>
+Prev: <a href="8960.html">8960</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#9e00">Map</a></td>
 <td class="next">
@@ -759,8 +699,8 @@ Next: <a href="A800.html">A800</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/40448.html">Switch to decimal</a>.</div>

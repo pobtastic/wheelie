@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,766 +95,967 @@ Next: <a href="29025.html">29025</a>
 </td>
 </tr>
 </table>
-<div class="description">28829: Routine at 709D</div>
+<div class="description">28829: Move Object</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="29379.html">29379</a>.
+Used by the routine at <a href="29379.html">UpdateObjects</a>.
+</div>
+<div class="paragraph">
+Moves one of the objects which are placed around the level. Each one uses 8 bytes.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Object pointer</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject</td>
+<td class="address-2"><span id="28829"></span>28829</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="3">Return if this object has been removed (bit 7 of the first byte is set).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28830"></span>28830</td>
+<td class="instruction">BIT 7,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28832"></span>28832</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28833"></span>28833</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="3">Decrease the delay counter, and return if it isn't zero yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28834"></span>28834</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28835"></span>28835</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28836"></span>28836</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Load the first byte back into <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28837"></span>28837</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, which hold how slowly the object moves.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28839"></span>28839</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Reset the delay counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28840"></span>28840</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="4">Decrease the animation frame, and when it reaches zero reset it to 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28841"></span>28841</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28842"></span>28842</td>
+<td class="instruction">JR NZ,<a href="28829.html#28846">MoveObject_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="28844"></span>28844</td>
+<td class="instruction">LD (HL),14</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="28846"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the object is moving to.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="address-2"><span id="28829"></span>28829</td>
-<td class="instruction">LD C,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28830"></span>28830</td>
-<td class="instruction">BIT 7,C</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28832"></span>28832</td>
-<td class="instruction">RET NZ</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28833"></span>28833</td>
-<td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28834"></span>28834</td>
-<td class="instruction">DEC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28835"></span>28835</td>
-<td class="instruction">RET NZ</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28836"></span>28836</td>
-<td class="instruction">LD A,C</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28837"></span>28837</td>
-<td class="instruction">AND 15</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28839"></span>28839</td>
-<td class="instruction">LD (HL),A</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28840"></span>28840</td>
-<td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28841"></span>28841</td>
-<td class="instruction">DEC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28842"></span>28842</td>
-<td class="instruction">JR NZ,<a href="28829.html#28846">28846</a></td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="28844"></span>28844</td>
-<td class="instruction">LD (HL),14</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
+<td class="asm-label">MoveObject_Move</td>
 <td class="address-2"><span id="28846"></span>28846</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="7">Set <span class="register">A</span> to the direction: 255 for left, or 1 for right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28847"></span>28847</td>
 <td class="instruction">RLCA</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28848"></span>28848</td>
 <td class="instruction">RLCA</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28849"></span>28849</td>
 <td class="instruction">SBC A,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28850"></span>28850</td>
 <td class="instruction">BIT 5,C</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28852"></span>28852</td>
-<td class="instruction">JR Z,<a href="28829.html#28855">28855</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="28829.html#28855">MoveObject_AddDirection</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28854"></span>28854</td>
 <td class="instruction">INC A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28855"></span>
+<div class="comments">
+<div class="paragraph">
+An object which isn't moving either way gets 0 here, so it stays where it is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_AddDirection</td>
 <td class="address-2"><span id="28855"></span>28855</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Add this to the position within the terrain section, and store it in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28856"></span>28856</td>
 <td class="instruction">ADD A,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28857"></span>28857</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28858"></span>28858</td>
 <td class="instruction">CP 8</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="28829.html#28927">MoveObject_LeaveSection</a> if the object has moved past the end of this section.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28860"></span>28860</td>
-<td class="instruction">JR NC,<a href="28829.html#28927">28927</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NC,<a href="28829.html#28927">MoveObject_LeaveSection</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28862"></span>28862</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="8">Look up what happens at this position using the terrain section and <a href="48640.html#49920">Table_ObjectTerrainRecords</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28863"></span>28863</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28864"></span>28864</td>
 <td class="instruction">LD D,187</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28866"></span>28866</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28867"></span>28867</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28868"></span>28868</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28869"></span>28869</td>
 <td class="instruction">LD D,195</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28871"></span>28871</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28872"></span>28872</td>
 <td class="instruction">BIT 5,A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="28829.html#28907">MoveObject_StorePosition</a> if bit 5 is not set, as nothing is in the way.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28874"></span>28874</td>
-<td class="instruction">JR Z,<a href="28829.html#28907">28907</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="28829.html#28907">MoveObject_StorePosition</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28876"></span>28876</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Move to the row byte.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28877"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the object around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_TurnAround</td>
 <td class="address-2"><span id="28877"></span>28877</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Flip bit 7 of the row byte, so that the object faces the other way.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28878"></span>28878</td>
-<td class="instruction">XOR 128</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">XOR %10000000</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28880"></span>28880</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28881"></span>28881</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Fetch the third byte of the current terrain section, which holds the section for the opposite direction.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28882"></span>28882</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28883"></span>28883</td>
 <td class="instruction">INC E</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28884"></span>28884</td>
 <td class="instruction">LD D,187</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28886"></span>28886</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28887"></span>28887</td>
-<td class="instruction">AND 63</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28889"></span>28889</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Convert this into a pointer to the new section, and store it.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28890"></span>28890</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28891"></span>28891</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28892"></span>28892</td>
 <td class="instruction">INC A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28893"></span>28893</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28894"></span>28894</td>
 <td class="instruction">LD A,96</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Swap the direction bits (5 and 6) over.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28896"></span>28896</td>
 <td class="instruction">XOR C</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28897"></span>28897</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28898"></span>28898</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Write these back to the first byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28899"></span>28899</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28900"></span>28900</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28901"></span>28901</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28902"></span>28902</td>
 <td class="instruction">LD (HL),C</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28903"></span>28903</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Move to the position byte, and jump to <a href="28829.html#28846">MoveObject_Move</a> to try again.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28904"></span>28904</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28905"></span>28905</td>
-<td class="instruction">JR <a href="28829.html#28846">28846</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR <a href="28829.html#28846">MoveObject_Move</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28907"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is in the way, so store the new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_StorePosition</td>
 <td class="address-2"><span id="28907"></span>28907</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Write the position within the terrain section.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28908"></span>28908</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28909"></span>
+<div class="comments">
+<div class="paragraph">
+Objects follow the terrain up and down, just like the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_UpdateRow</td>
 <td class="address-2"><span id="28909"></span>28909</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Move to the row byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28910"></span>28910</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28911"></span>28911</td>
 <td class="instruction">RLCA</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Move the object up one row if bit 7 of the terrain byte is set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28912"></span>28912</td>
-<td class="instruction">JR NC,<a href="28829.html#28915">28915</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NC,<a href="28829.html#28915">MoveObject_TestMoveDown</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28914"></span>28914</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">MoveObject_TestMoveDown</td>
 <td class="address-2"><span id="28915"></span>28915</td>
 <td class="instruction">RLCA</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Move the object down one row if bit 6 of the terrain byte is set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28916"></span>28916</td>
-<td class="instruction">JR NC,<a href="28829.html#28919">28919</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NC,<a href="28829.html#28919">MoveObject_SetHalfRow</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28918"></span>28918</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">MoveObject_SetHalfRow</td>
 <td class="address-2"><span id="28919"></span>28919</td>
 <td class="instruction">RES 4,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Clear the "half row" flag (bit 4).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28921"></span>28921</td>
 <td class="instruction">RLCA</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28922"></span>28922</td>
-<td class="instruction">AND 16</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">AND %00010000</td>
+<td class="comment-1" rowspan="1">Keep only bit 4.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28924"></span>28924</td>
 <td class="instruction">OR (HL)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Set the "half row" flag again if the terrain byte asks for it.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28925"></span>28925</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28926"></span>28926</td>
 <td class="instruction">RET</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28927"></span>
+<div class="comments">
+<div class="paragraph">
+The object has reached the end of this terrain section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_LeaveSection</td>
 <td class="address-2"><span id="28927"></span>28927</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Fetch the low byte of the object's level position, and move back to the row byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28928"></span>28928</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28929"></span>28929</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28930"></span>28930</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28931"></span>28931</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28932"></span>28932</td>
-<td class="instruction">AND 31</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4, which hold the column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28934"></span>28934</td>
 <td class="instruction">CP 30</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="28829.html#28942">MoveObject_TestStart</a> if this isn't column 30.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28936"></span>28936</td>
-<td class="instruction">JR NZ,<a href="28829.html#28942">28942</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="28829.html#28942">MoveObject_TestStart</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28938"></span>28938</td>
 <td class="instruction">BIT 7,B</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="28829.html#28877">MoveObject_TurnAround</a> to turn around if the object is moving right, as this is the end of the level.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28940"></span>28940</td>
-<td class="instruction">JR Z,<a href="28829.html#28877">28877</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="28829.html#28877">MoveObject_TurnAround</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28942"></span>
+<div class="comments">
+<div class="paragraph">
+This isn't the end of the level, so check for the start.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_TestStart</td>
 <td class="address-2"><span id="28942"></span>28942</td>
 <td class="instruction">CP 8</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="28829.html#28950">MoveObject_NextSection</a> if this isn't column 8.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28944"></span>28944</td>
-<td class="instruction">JR NZ,<a href="28829.html#28950">28950</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="28829.html#28950">MoveObject_NextSection</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28946"></span>28946</td>
 <td class="instruction">BIT 7,B</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="28829.html#28877">MoveObject_TurnAround</a> to turn around if the object is moving left, so that it stays away from the start.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28948"></span>28948</td>
-<td class="instruction">JR NZ,<a href="28829.html#28877">28877</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="28829.html#28877">MoveObject_TurnAround</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28950"></span>
+<div class="comments">
+<div class="paragraph">
+Move the object on to the next section of the level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_NextSection</td>
 <td class="address-2"><span id="28950"></span>28950</td>
 <td class="instruction">LD E,1</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set the side the object enters from to 1 (it's moving right).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28952"></span>28952</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Move the level position right by one column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28953"></span>28953</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28954"></span>28954</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="28829.html#28962">MoveObject_WrapPosition</a> if the object is moving right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28955"></span>28955</td>
 <td class="instruction">RLCA</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28956"></span>28956</td>
-<td class="instruction">JR NC,<a href="28829.html#28962">28962</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NC,<a href="28829.html#28962">MoveObject_WrapPosition</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28958"></span>28958</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Move the level position left by one column instead, and set the side the object enters from to 4.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28959"></span>28959</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28960"></span>28960</td>
 <td class="instruction">LD E,4</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28962"></span>
+<div class="comments">
+<div class="paragraph">
+Wrap the position around, so that it fits in the next section.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_WrapPosition</td>
 <td class="address-2"><span id="28962"></span>28962</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Move to the position byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28963"></span>28963</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28964"></span>28964</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28965"></span>28965</td>
-<td class="instruction">AND 7</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28967"></span>28967</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Store the new position within the terrain section, and keep a copy in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28968"></span>28968</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28969"></span>28969</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Move to the terrain section pointer, and stash this address on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28970"></span>28970</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28971"></span>28971</td>
 <td class="instruction">LD C,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Fetch the third byte of the terrain section which the object is leaving.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28972"></span>28972</td>
 <td class="instruction">INC C</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28973"></span>28973</td>
 <td class="instruction">LD B,187</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28975"></span>28975</td>
 <td class="instruction">LD A,(BC)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28976"></span>28976</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Move to the high byte of the level position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28977"></span>28977</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28978"></span>28978</td>
 <td class="instruction">INC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28979"></span>28979</td>
 <td class="instruction">RLCA</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="28829.html#28987">MoveObject_MoveUpRow</a> if bit 7 is set, as the section leads up a row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28980"></span>28980</td>
-<td class="instruction">JR C,<a href="28829.html#28987">28987</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR C,<a href="28829.html#28987">MoveObject_MoveUpRow</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28982"></span>28982</td>
 <td class="instruction">INC E</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Move down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28983"></span>28983</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28984"></span>28984</td>
 <td class="instruction">RLCA</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="28829.html#28989">MoveObject_FindSection</a> if bit 6 is set, as the section leads down a row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28985"></span>28985</td>
-<td class="instruction">JR C,<a href="28829.html#28989">28989</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR C,<a href="28829.html#28989">MoveObject_FindSection</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28987"></span>
+<div class="comments">
+<div class="paragraph">
+This section doesn't lead down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_MoveUpRow</td>
 <td class="address-2"><span id="28987"></span>28987</td>
 <td class="instruction">DEC E</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Move up one row, or undo the move down if the section stays on the same row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28988"></span>28988</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="28989"></span>
+<div class="comments">
+<div class="paragraph">
+The object is now in its new place in the level, so find the terrain section for it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_FindSection</td>
 <td class="address-2"><span id="28989"></span>28989</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Multiply the entry side by 3, as each side has three routes.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28990"></span>28990</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28991"></span>28991</td>
 <td class="instruction">ADD A,E</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28992"></span>28992</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28993"></span>28993</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Load the level position into <span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28994"></span>28994</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28995"></span>28995</td>
 <td class="instruction">LD L,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28996"></span>28996</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="28997"></span>28997</td>
 <td class="instruction">CALL <a href="25600.html">GetRandomNumber</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="25600.html">GetRandomNumber</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29000"></span>29000</td>
-<td class="instruction">AND 12</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">AND %00001100</td>
+<td class="comment-1" rowspan="1">Keep only bits 2-3.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29002"></span>29002</td>
-<td class="instruction">JR Z,<a href="28829.html#29006">29006</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="28829.html#29006">MoveObject_StoreSection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="28829.html#29006">MoveObject_StoreSection</a> if neither of these bits is set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29004"></span>29004</td>
-<td class="instruction">XOR 12</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">XOR %00001100</td>
+<td class="comment-1" rowspan="1">Flip bits 2-3, so that up and down are never both set.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="29006"></span>
+<div class="comments">
+<div class="paragraph">
+The random number has bit 2 set for down, bit 3 set for up, or neither for straight on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveObject_StoreSection</td>
 <td class="address-2"><span id="29006"></span>29006</td>
-<td class="instruction">CALL <a href="27030.html#27034">27034</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="27030.html#27034">GetTerrainSection_TestInput</a></td>
+<td class="comment-1" rowspan="1">Call <a href="27030.html#27034">GetTerrainSection_TestInput</a> to choose a route, using the random number in place of the player's input.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29009"></span>29009</td>
 <td class="instruction">POP DE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Restore the address of the terrain section pointer from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29010"></span>29010</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29011"></span>29011</td>
 <td class="instruction">INC E</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Store the new terrain section.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29012"></span>29012</td>
 <td class="instruction">LD (HL),E</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29013"></span>29013</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="6">Look up the start of the new section, using the position from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29014"></span>29014</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29015"></span>29015</td>
 <td class="instruction">ADD A,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29016"></span>29016</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29017"></span>29017</td>
 <td class="instruction">LD D,195</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29019"></span>29019</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29020"></span>29020</td>
-<td class="instruction">JR <a href="28829.html#28909">28909</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR <a href="28829.html#28909">MoveObject_UpdateRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="28829.html#28909">MoveObject_UpdateRow</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="29022"></span>
+<div class="comments">
+<div class="paragraph">
+Unused.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29022"></span>29022</td>
 <td class="instruction">NOP</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">No operation.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29023"></span>29023</td>
 <td class="instruction">NOP</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="29024"></span>29024</td>
 <td class="instruction">NOP</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -869,8 +1070,8 @@ Next: <a href="29025.html">29025</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/709D.html">Switch to hexadecimal</a>.</div>

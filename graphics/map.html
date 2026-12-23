@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wheelie: Level Map</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Wheelie: Level Map. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Level Map" />
+<meta property="og:description" content="Wheelie: Level Map. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/graphics/map.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/graphics/map.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Wheelie: Level Map",
+"name": "Wheelie: Level Map",
+"description": "Wheelie: Level Map. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Wheelie",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/graphics/map.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Wheelie"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Level Map"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/graphics/map.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../wheelie.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script type="text/javascript" src="../openseadragon.min.js"></script>
+<script type="text/javascript" src="../level-map.js"></script>
+</head>
+<body class="LevelMap">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Level Map</td>
+</tr>
+</table>
+<p>
+An example of each level, with the objects in their starting positions. The
+levels don't have a fixed layout: <a href="../asm/6500.html">InitialiseLevel</a> builds a new one each time, so these
+won't match a real game.
+</p>
+<p>
+Every level has 0C sections. The first and last are always the same, and
+the 0A in between are picked at random from the ones on the
+<a href="locations.html">Level Sections</a> page. The obstacles are picked at
+random by <a href="../asm/64AA.html">ObjectPlacement_SpecialTerrain</a>. The level number only changes the name and the objects,
+which come from <a href="../asm/E600.html">Table_LevelObjects</a>.
+</p>
+<div class="level-map-viewer" id="level-map-viewer"></div>
+<p class="level-map-hint">Drag to move. Scroll or pinch to zoom.</p>
+<footer>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
+<div><a href="../dec/graphics/map.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Data</td>
 </tr>
 </table>
@@ -95,98 +95,742 @@ Next: <a href="48568.html">48568</a>
 </td>
 </tr>
 </table>
-<div class="description">48436: Data block at BD34</div>
+<div class="description">48436: Crash Sequence: Jump</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Chosen by <a href="28608.html">Handler_Jumps</a>, and played by <a href="28184.html">Handler_PlayerCrash</a>. Each step is a sprite ID, followed by the movement and delay. The pictures leave out the playarea, which scrolls behind the player.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48436"></span>
+<div class="comments">
+<div class="paragraph">
+The player is moving right, and was too fast.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CrashSequence_Jump</td>
 <td class="address-1"><span id="48436"></span>48436</td>
-<td class="instruction">DEFB 12,33,44,33,12,161,45,33</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 12,33</td>
+<td class="comment-1" rowspan="1">Sprite 12, with a delay of 1. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48436" src="../../images/scr/crash-48436.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48438"></span>48438</td>
+<td class="instruction">DEFB 44,33</td>
+<td class="comment-1" rowspan="1">Sprite 44, with a delay of 1. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48438" src="../../images/scr/crash-48438.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48440"></span>48440</td>
+<td class="instruction">DEFB 12,161</td>
+<td class="comment-1" rowspan="1">Sprite 12, with a delay of 1. Moves up one row. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48440" src="../../images/scr/crash-48440.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48442"></span>48442</td>
+<td class="instruction">DEFB 45,33</td>
+<td class="comment-1" rowspan="1">Sprite 45, with a delay of 1. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48442" src="../../images/scr/crash-48442.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48444"></span>48444</td>
-<td class="instruction">DEFB 14,161,46,33,47,34,47,34</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 14,161</td>
+<td class="comment-1" rowspan="1">Sprite 14, with a delay of 1. Moves up one row. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48444" src="../../images/scr/crash-48444.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48446"></span>48446</td>
+<td class="instruction">DEFB 46,33</td>
+<td class="comment-1" rowspan="1">Sprite 46, with a delay of 1. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48446" src="../../images/scr/crash-48446.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48448"></span>48448</td>
+<td class="instruction">DEFB 47,34</td>
+<td class="comment-1" rowspan="1">Sprite 47, with a delay of 2. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48448" src="../../images/scr/crash-48448.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48450"></span>48450</td>
+<td class="instruction">DEFB 47,34</td>
+<td class="comment-1" rowspan="1">Sprite 47, with a delay of 2. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48450" src="../../images/scr/crash-48450.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48452"></span>48452</td>
-<td class="instruction">DEFB 47,35,15,35,15,37,129,38</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 47,35</td>
+<td class="comment-1" rowspan="1">Sprite 47, with a delay of 3. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48452" src="../../images/scr/crash-48452.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48454"></span>48454</td>
+<td class="instruction">DEFB 15,35</td>
+<td class="comment-1" rowspan="1">Sprite 15, with a delay of 3. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48454" src="../../images/scr/crash-48454.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48456"></span>48456</td>
+<td class="instruction">DEFB 15,37</td>
+<td class="comment-1" rowspan="1">Sprite 15, with a delay of 5. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48456" src="../../images/scr/crash-48456.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48458"></span>48458</td>
+<td class="instruction">DEFB 129,38</td>
+<td class="comment-1" rowspan="1">Sprite 129, with a delay of 6. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48458" src="../../images/scr/crash-48458.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48460"></span>48460</td>
-<td class="instruction">DEFB 129,39,131,40,163,105,130,41</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 129,39</td>
+<td class="comment-1" rowspan="1">Sprite 129, with a delay of 7. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48460" src="../../images/scr/crash-48460.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48462"></span>48462</td>
+<td class="instruction">DEFB 131,40</td>
+<td class="comment-1" rowspan="1">Sprite 131, with a delay of 8. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48462" src="../../images/scr/crash-48462.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48464"></span>48464</td>
+<td class="instruction">DEFB 163,105</td>
+<td class="comment-1" rowspan="1">Sprite 163, with a delay of 9. Moves down one row. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48464" src="../../images/scr/crash-48464.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48466"></span>48466</td>
+<td class="instruction">DEFB 130,41</td>
+<td class="comment-1" rowspan="1">Sprite 130, with a delay of 9. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48466" src="../../images/scr/crash-48466.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48468"></span>48468</td>
-<td class="instruction">DEFB 130,42,244,12,36,44,36,11</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 130,42</td>
+<td class="comment-1" rowspan="1">Sprite 130, with a delay of 10. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48468" src="../../images/scr/crash-48468.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
-<td class="address-1"><span id="48476"></span>48476</td>
-<td class="instruction">DEFB 164,42,37,9,165,8,37,7</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48470"></span>48470</td>
+<td class="instruction">DEFB 244</td>
+<td class="comment-1" rowspan="1">Terminator, with the carousel 4 columns to the left.</td>
 </tr>
 <tr>
-<td class="address-1"><span id="48484"></span>48484</td>
-<td class="instruction">DEFB 38,6,38,25,66,26,2,27</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="routine-comment" colspan="5">
+<span id="48471"></span>
+<div class="comments">
+<div class="paragraph">
+The player is moving right, and was too slow.
+</div>
+</div>
+</td>
 </tr>
 <tr>
-<td class="address-1"><span id="48492"></span>48492</td>
-<td class="instruction">DEFB 38,28,38,132,39,133,40,134</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48471"></span>48471</td>
+<td class="instruction">DEFB 12,36</td>
+<td class="comment-1" rowspan="1">Sprite 12, with a delay of 4. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48471" src="../../images/scr/crash-48471.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
-<td class="address-1"><span id="48500"></span>48500</td>
-<td class="instruction">DEFB 47,253,76,17,108,17,76,145</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48473"></span>48473</td>
+<td class="instruction">DEFB 44,36</td>
+<td class="comment-1" rowspan="1">Sprite 44, with a delay of 4. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48473" src="../../images/scr/crash-48473.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48475"></span>48475</td>
+<td class="instruction">DEFB 11,164</td>
+<td class="comment-1" rowspan="1">Sprite 11, with a delay of 4. Moves up one row. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48475" src="../../images/scr/crash-48475.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48477"></span>48477</td>
+<td class="instruction">DEFB 42,37</td>
+<td class="comment-1" rowspan="1">Sprite 42, with a delay of 5. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48477" src="../../images/scr/crash-48477.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48479"></span>48479</td>
+<td class="instruction">DEFB 9,165</td>
+<td class="comment-1" rowspan="1">Sprite 9, with a delay of 5. Moves up one row. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48479" src="../../images/scr/crash-48479.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48481"></span>48481</td>
+<td class="instruction">DEFB 8,37</td>
+<td class="comment-1" rowspan="1">Sprite 8, with a delay of 5. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48481" src="../../images/scr/crash-48481.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48483"></span>48483</td>
+<td class="instruction">DEFB 7,38</td>
+<td class="comment-1" rowspan="1">Sprite 7, with a delay of 6. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48483" src="../../images/scr/crash-48483.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48485"></span>48485</td>
+<td class="instruction">DEFB 6,38</td>
+<td class="comment-1" rowspan="1">Sprite 6, with a delay of 6. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48485" src="../../images/scr/crash-48485.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48487"></span>48487</td>
+<td class="instruction">DEFB 25,66</td>
+<td class="comment-1" rowspan="1">Sprite 25, with a delay of 2. Moves down one row. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48487" src="../../images/scr/crash-48487.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48489"></span>48489</td>
+<td class="instruction">DEFB 26,2</td>
+<td class="comment-1" rowspan="1">Sprite 26, with a delay of 2. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48489" src="../../images/scr/crash-48489.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48491"></span>48491</td>
+<td class="instruction">DEFB 27,38</td>
+<td class="comment-1" rowspan="1">Sprite 27, with a delay of 6. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48491" src="../../images/scr/crash-48491.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48493"></span>48493</td>
+<td class="instruction">DEFB 28,38</td>
+<td class="comment-1" rowspan="1">Sprite 28, with a delay of 6. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48493" src="../../images/scr/crash-48493.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48495"></span>48495</td>
+<td class="instruction">DEFB 132,39</td>
+<td class="comment-1" rowspan="1">Sprite 132, with a delay of 7. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48495" src="../../images/scr/crash-48495.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48497"></span>48497</td>
+<td class="instruction">DEFB 133,40</td>
+<td class="comment-1" rowspan="1">Sprite 133, with a delay of 8. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48497" src="../../images/scr/crash-48497.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48499"></span>48499</td>
+<td class="instruction">DEFB 134,47</td>
+<td class="comment-1" rowspan="1">Sprite 134, with a delay of 15. Scrolls the playarea left. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48499" src="../../images/scr/crash-48499.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48501"></span>48501</td>
+<td class="instruction">DEFB 253</td>
+<td class="comment-1" rowspan="1">Terminator, with the carousel 5 columns to the right.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48502"></span>
+<div class="comments">
+<div class="paragraph">
+The player is moving left, and was too fast.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48502"></span>48502</td>
+<td class="instruction">DEFB 76,17</td>
+<td class="comment-1" rowspan="1">Sprite 76, with a delay of 1. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48502" src="../../images/scr/crash-48502.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48504"></span>48504</td>
+<td class="instruction">DEFB 108,17</td>
+<td class="comment-1" rowspan="1">Sprite 108, with a delay of 1. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48504" src="../../images/scr/crash-48504.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48506"></span>48506</td>
+<td class="instruction">DEFB 76,145</td>
+<td class="comment-1" rowspan="1">Sprite 76, with a delay of 1. Moves up one row. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48506" src="../../images/scr/crash-48506.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48508"></span>48508</td>
-<td class="instruction">DEFB 109,17,78,145,110,17,111,18</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 109,17</td>
+<td class="comment-1" rowspan="1">Sprite 109, with a delay of 1. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48508" src="../../images/scr/crash-48508.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48510"></span>48510</td>
+<td class="instruction">DEFB 78,145</td>
+<td class="comment-1" rowspan="1">Sprite 78, with a delay of 1. Moves up one row. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48510" src="../../images/scr/crash-48510.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48512"></span>48512</td>
+<td class="instruction">DEFB 110,17</td>
+<td class="comment-1" rowspan="1">Sprite 110, with a delay of 1. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48512" src="../../images/scr/crash-48512.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48514"></span>48514</td>
+<td class="instruction">DEFB 111,18</td>
+<td class="comment-1" rowspan="1">Sprite 111, with a delay of 2. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48514" src="../../images/scr/crash-48514.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48516"></span>48516</td>
-<td class="instruction">DEFB 111,18,111,19,79,19,79,21</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 111,18</td>
+<td class="comment-1" rowspan="1">Sprite 111, with a delay of 2. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48516" src="../../images/scr/crash-48516.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48518"></span>48518</td>
+<td class="instruction">DEFB 111,19</td>
+<td class="comment-1" rowspan="1">Sprite 111, with a delay of 3. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48518" src="../../images/scr/crash-48518.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48520"></span>48520</td>
+<td class="instruction">DEFB 79,19</td>
+<td class="comment-1" rowspan="1">Sprite 79, with a delay of 3. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48520" src="../../images/scr/crash-48520.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48522"></span>48522</td>
+<td class="instruction">DEFB 79,21</td>
+<td class="comment-1" rowspan="1">Sprite 79, with a delay of 5. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48522" src="../../images/scr/crash-48522.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48524"></span>48524</td>
-<td class="instruction">DEFB 193,22,193,23,195,24,227,89</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 193,22</td>
+<td class="comment-1" rowspan="1">Sprite 193, with a delay of 6. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48524" src="../../images/scr/crash-48524.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48526"></span>48526</td>
+<td class="instruction">DEFB 193,23</td>
+<td class="comment-1" rowspan="1">Sprite 193, with a delay of 7. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48526" src="../../images/scr/crash-48526.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48528"></span>48528</td>
+<td class="instruction">DEFB 195,24</td>
+<td class="comment-1" rowspan="1">Sprite 195, with a delay of 8. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48528" src="../../images/scr/crash-48528.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48530"></span>48530</td>
+<td class="instruction">DEFB 227,89</td>
+<td class="comment-1" rowspan="1">Sprite 227, with a delay of 9. Moves down one row. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48530" src="../../images/scr/crash-48530.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="48532"></span>48532</td>
-<td class="instruction">DEFB 194,25,194,26,252,76,20,108</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 194,25</td>
+<td class="comment-1" rowspan="1">Sprite 194, with a delay of 9. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48532" src="../../images/scr/crash-48532.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
-<td class="address-1"><span id="48540"></span>48540</td>
-<td class="instruction">DEFB 20,75,148,106,21,73,149,72</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48534"></span>48534</td>
+<td class="instruction">DEFB 194,26</td>
+<td class="comment-1" rowspan="1">Sprite 194, with a delay of 10. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48534" src="../../images/scr/crash-48534.png" /></td>
+</tr>
+</table></td>
 </tr>
 <tr>
-<td class="address-1"><span id="48548"></span>48548</td>
-<td class="instruction">DEFB 21,71,22,70,22,89,66,90</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48536"></span>48536</td>
+<td class="instruction">DEFB 252</td>
+<td class="comment-1" rowspan="1">Terminator, with the carousel 4 columns to the right.</td>
 </tr>
 <tr>
-<td class="address-1"><span id="48556"></span>48556</td>
-<td class="instruction">DEFB 2,91,22,92,22,196,23,197</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="routine-comment" colspan="5">
+<span id="48537"></span>
+<div class="comments">
+<div class="paragraph">
+The player is moving left, and was too slow.
+</div>
+</div>
+</td>
 </tr>
 <tr>
-<td class="address-1"><span id="48564"></span>48564</td>
-<td class="instruction">DEFB 24,198,31,243</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48537"></span>48537</td>
+<td class="instruction">DEFB 76,20</td>
+<td class="comment-1" rowspan="1">Sprite 76, with a delay of 4. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48537" src="../../images/scr/crash-48537.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48539"></span>48539</td>
+<td class="instruction">DEFB 108,20</td>
+<td class="comment-1" rowspan="1">Sprite 108, with a delay of 4. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48539" src="../../images/scr/crash-48539.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48541"></span>48541</td>
+<td class="instruction">DEFB 75,148</td>
+<td class="comment-1" rowspan="1">Sprite 75, with a delay of 4. Moves up one row. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48541" src="../../images/scr/crash-48541.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48543"></span>48543</td>
+<td class="instruction">DEFB 106,21</td>
+<td class="comment-1" rowspan="1">Sprite 106, with a delay of 5. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48543" src="../../images/scr/crash-48543.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48545"></span>48545</td>
+<td class="instruction">DEFB 73,149</td>
+<td class="comment-1" rowspan="1">Sprite 73, with a delay of 5. Moves up one row. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48545" src="../../images/scr/crash-48545.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48547"></span>48547</td>
+<td class="instruction">DEFB 72,21</td>
+<td class="comment-1" rowspan="1">Sprite 72, with a delay of 5. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48547" src="../../images/scr/crash-48547.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48549"></span>48549</td>
+<td class="instruction">DEFB 71,22</td>
+<td class="comment-1" rowspan="1">Sprite 71, with a delay of 6. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48549" src="../../images/scr/crash-48549.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48551"></span>48551</td>
+<td class="instruction">DEFB 70,22</td>
+<td class="comment-1" rowspan="1">Sprite 70, with a delay of 6. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48551" src="../../images/scr/crash-48551.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48553"></span>48553</td>
+<td class="instruction">DEFB 89,66</td>
+<td class="comment-1" rowspan="1">Sprite 89, with a delay of 2. Moves down one row. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48553" src="../../images/scr/crash-48553.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48555"></span>48555</td>
+<td class="instruction">DEFB 90,2</td>
+<td class="comment-1" rowspan="1">Sprite 90, with a delay of 2. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48555" src="../../images/scr/crash-48555.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48557"></span>48557</td>
+<td class="instruction">DEFB 91,22</td>
+<td class="comment-1" rowspan="1">Sprite 91, with a delay of 6. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48557" src="../../images/scr/crash-48557.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48559"></span>48559</td>
+<td class="instruction">DEFB 92,22</td>
+<td class="comment-1" rowspan="1">Sprite 92, with a delay of 6. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48559" src="../../images/scr/crash-48559.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48561"></span>48561</td>
+<td class="instruction">DEFB 196,23</td>
+<td class="comment-1" rowspan="1">Sprite 196, with a delay of 7. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48561" src="../../images/scr/crash-48561.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48563"></span>48563</td>
+<td class="instruction">DEFB 197,24</td>
+<td class="comment-1" rowspan="1">Sprite 197, with a delay of 8. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48563" src="../../images/scr/crash-48563.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48565"></span>48565</td>
+<td class="instruction">DEFB 198,31</td>
+<td class="comment-1" rowspan="1">Sprite 198, with a delay of 15. Scrolls the playarea right. <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48565" src="../../images/scr/crash-48565.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48567"></span>48567</td>
+<td class="instruction">DEFB 243</td>
+<td class="comment-1" rowspan="1">Terminator, with the carousel 5 columns to the left.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right, Too Fast</th>
+<th colspan="1" rowspan="1">Right, Too Slow</th>
+<th colspan="1" rowspan="1">Left, Too Fast</th>
+<th colspan="1" rowspan="1">Left, Too Slow</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48436-animation" src="../../images/udgs/crash-48436-animation.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48471-animation" src="../../images/udgs/crash-48471-animation.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48502-animation" src="../../images/udgs/crash-48502-animation.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="crash-48537-animation" src="../../images/udgs/crash-48537-animation.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -201,8 +845,8 @@ Next: <a href="48568.html">48568</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/BD34.html">Switch to hexadecimal</a>.</div>

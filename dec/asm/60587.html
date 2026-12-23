@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -103,6 +103,9 @@ Next: <a href="60725.html">60725</a>
 <div class="paragraph">
 Used by the routine at <a href="59406.html">InitialiseGame</a>.
 </div>
+<div class="paragraph">
+Asks for the code of the level to start from. Pressing "ENTER" instead starts from the first level.
+</div>
 </div>
 </td>
 </tr>
@@ -110,7 +113,7 @@ Used by the routine at <a href="59406.html">InitialiseGame</a>.
 <td class="asm-label">CheckPassword</td>
 <td class="address-2"><span id="60587"></span>60587</td>
 <td class="instruction">LD HL,2595</td>
-<td class="comment-1" rowspan="2">Write 2595 to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C09.html">*REPDEL</a>/<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C0A.html">*REPPER</a>.</td>
+<td class="comment-1" rowspan="2">Set *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23561.html">REPDEL</a> to 35 and *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23562.html">REPPER</a> to 10, so that keys don't repeat too quickly for typing.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -128,7 +131,7 @@ Used by the routine at <a href="59406.html">InitialiseGame</a>.
 <span id="60596"></span>
 <div class="comments">
 <div class="paragraph">
-Set the attributes for the code entry messaging.
+Set the attributes for the two rows of messaging.
 </div>
 </div>
 </td>
@@ -137,43 +140,38 @@ Set the attributes for the code entry messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60596"></span>60596</td>
 <td class="instruction">LD HL,22784</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22784 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 22784 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60599"></span>60599</td>
 <td class="instruction">LD B,64</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=64 (counter; two full rows).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 64 attributes.</td>
 </tr>
 <tr>
 <td class="asm-label">CheckPassword_GreenLoop</td>
 <td class="address-2"><span id="60601"></span>60601</td>
 <td class="instruction">LD (HL),4</td>
-<td class="comment-1" rowspan="1">Write 4 (INK:
-GREEN,
-PAPER:
-BLACK
-
-) to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: GREEN, PAPER: BLACK to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60603"></span>60603</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60604"></span>60604</td>
 <td class="instruction">DJNZ <a href="60587.html#60601">CheckPassword_GreenLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60587.html#60601">CheckPassword_GreenLoop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the attribute counter by one and loop back to <a href="60587.html#60601">CheckPassword_GreenLoop</a> until both rows are done.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="60606"></span>
 <div class="comments">
 <div class="paragraph">
-Print "KEY IN 1ST CHARACTER OF CODE" to the screen.
+Print "KEY IN 1ST CHARACTER OF CODE" to the screen, with "(JUST PRESS 'ENTER' FOR LEVEL 1)" on the row below it.
 </div>
 </div>
 </td>
@@ -188,7 +186,7 @@ Print "KEY IN 1ST CHARACTER OF CODE" to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60607"></span>60607</td>
 <td class="instruction">LD DE,18432</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=18432 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 18432 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -200,13 +198,13 @@ Print "KEY IN 1ST CHARACTER OF CODE" to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60611"></span>60611</td>
 <td class="instruction">LD B,64</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=64 (counter; two full rows).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 64 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60613"></span>60613</td>
 <td class="instruction">LD HL,60948</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="60948.html">Messaging_CodeEntry</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="60948.html">Messaging_CodeEntry</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -224,7 +222,7 @@ Print "KEY IN 1ST CHARACTER OF CODE" to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60622"></span>60622</td>
 <td class="instruction">CP 13</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60587.html#60635">CheckPassword_Input</a> if <span class="register">A</span> is not equal to 13 ("ENTER").</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60587.html#60635">CheckPassword_Input</a> if the player pressed anything other than "ENTER" (13).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -236,7 +234,7 @@ Print "KEY IN 1ST CHARACTER OF CODE" to the screen.
 <span id="60626"></span>
 <div class="comments">
 <div class="paragraph">
-The player pressed the "ENTER" key to skip entering a code.
+Either the player pressed "ENTER" to skip entering a code, or the code was correct.
 </div>
 </div>
 </td>
@@ -245,7 +243,7 @@ The player pressed the "ENTER" key to skip entering a code.
 <td class="asm-label">StartGame</td>
 <td class="address-2"><span id="60626"></span>60626</td>
 <td class="instruction">LD HL,257</td>
-<td class="comment-1" rowspan="2">Write 1 to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C09.html">*REPDEL</a> and 1 to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C0A.html">*REPPER</a>.</td>
+<td class="comment-1" rowspan="2">Write 1 to both *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23561.html">REPDEL</a> and *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23562.html">REPPER</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -263,7 +261,7 @@ The player pressed the "ENTER" key to skip entering a code.
 <span id="60635"></span>
 <div class="comments">
 <div class="paragraph">
-The player is entering a password to access a later level.
+The player is entering a code, and this is the first letter. <a href="30766.html">LevelProgressPointer</a> isn't needed until the game starts, so the code is stored there.
 </div>
 </div>
 </td>
@@ -272,13 +270,23 @@ The player is entering a password to access a later level.
 <td class="asm-label">CheckPassword_Input</td>
 <td class="address-2"><span id="60635"></span>60635</td>
 <td class="instruction">LD DE,30766</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="30766.html">LevelProgressPointer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="30766.html">LevelProgressPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60638"></span>60638</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Store the first letter.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60639"></span>
+<div class="comments">
+<div class="paragraph">
+Blank out the second row of messaging, as "ENTER" can't be used to skip any more.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -290,7 +298,7 @@ The player is entering a password to access a later level.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60640"></span>60640</td>
 <td class="instruction">LD E,32</td>
-<td class="comment-1" rowspan="1"><span class="register">E'</span>=32.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 18464 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -302,13 +310,13 @@ The player is entering a password to access a later level.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60643"></span>60643</td>
 <td class="instruction">LD HL,59808</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="59648.html#59808">Messaging_Blank</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="59648.html#59808">Messaging_Blank</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60646"></span>60646</td>
 <td class="instruction">LD B,32</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=32.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 32 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -320,20 +328,20 @@ The player is entering a password to access a later level.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60651"></span>60651</td>
 <td class="instruction">LD B,4</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=4.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the other 4 letters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60653"></span>60653</td>
 <td class="instruction">LD HL,61108</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="61108.html">Messaging_CodeLetterPosition</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="61108.html">Messaging_CodeLetterPosition</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="60656"></span>
 <div class="comments">
 <div class="paragraph">
-Updates the number suffix in the messaging.
+Change "1ST" in the messaging to "2ND", "3RD" and so on, and fetch each letter.
 </div>
 </div>
 </td>
@@ -348,7 +356,7 @@ Updates the number suffix in the messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60657"></span>60657</td>
 <td class="instruction">LD E,9</td>
-<td class="comment-1" rowspan="1"><span class="register">E'</span>=9.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at the "1ST", 18441 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -360,13 +368,13 @@ Updates the number suffix in the messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60660"></span>60660</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the letter counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60661"></span>60661</td>
 <td class="instruction">LD B,3</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=3 (counter; length of number suffix messaging).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 3 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -378,13 +386,13 @@ Updates the number suffix in the messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60666"></span>60666</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the letter counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60667"></span>60667</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pointer to the next number on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -396,25 +404,24 @@ Updates the number suffix in the messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60671"></span>60671</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the pointer to the next number from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60672"></span>60672</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="2">Store this letter after the last one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60673"></span>60673</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60674"></span>60674</td>
 <td class="instruction">DJNZ <a href="60587.html#60656">NumberSuffix</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60587.html#60656">NumberSuffix</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the letter counter by one and loop back to <a href="60587.html#60656">NumberSuffix</a> until the whole code has been entered.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -430,43 +437,53 @@ Test if any of the passwords match the input.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60676"></span>60676</td>
 <td class="instruction">LD C,7</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=7 (counter; there are seven passwords).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for 7 passwords.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60678"></span>60678</td>
 <td class="instruction">LD HL,61120</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="61120.html">Messaging_Passwords</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="61120.html">Messaging_Passwords</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="60681"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the input to this password.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">CheckPassword_Loop</td>
 <td class="address-2"><span id="60681"></span>60681</td>
 <td class="instruction">LD E,46</td>
-<td class="comment-1" rowspan="1">Reset the user input held by <span class="register">DE</span> back to the start of the string (<a href="30766.html">LevelProgressPointer</a>).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> back at the first letter of the input (<a href="30766.html">LevelProgressPointer</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60683"></span>60683</td>
 <td class="instruction">LD B,5</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=5 (counter; length of a password string).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 5 letters.</td>
 </tr>
 <tr>
 <td class="asm-label">CheckLetter_Loop</td>
 <td class="address-2"><span id="60685"></span>60685</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1">Fetch a letter of the user-entered password string.</td>
+<td class="comment-1" rowspan="1">Fetch a letter of the input.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60686"></span>60686</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment the user-entered input pointer by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next letter of the input.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60687"></span>60687</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="60587.html#60701">NextPassword</a> if <span class="register">A</span> is not equal to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="60587.html#60701">NextPassword</a> if this isn't the same as the letter in the password.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -487,20 +504,20 @@ There's a match, move onto the next letter of this password.
 <td class="asm-label"></td>
 <td class="address-1"><span id="60690"></span>60690</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next letter of the password.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60691"></span>60691</td>
 <td class="instruction">DJNZ <a href="60587.html#60685">CheckLetter_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60587.html#60685">CheckLetter_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the letter counter by one and loop back to <a href="60587.html#60685">CheckLetter_Loop</a> until every letter has been checked.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="60693"></span>
 <div class="comments">
 <div class="paragraph">
-Success! This password is a match!
+Success! This password is a match! The passwords are in level order starting from the second level, and the password counter counts down from 7. Taking the counter away from 7 gives the level before the one to play, and <a href="29184.html">InitialiseNewLevel</a> then moves on to the next level.
 </div>
 </div>
 </td>
@@ -509,29 +526,18 @@ Success! This password is a match!
 <td class="asm-label"></td>
 <td class="address-1"><span id="60693"></span>60693</td>
 <td class="instruction">LD A,7</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=7 (maximum levels).</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="60695"></span>
-<div class="comments">
-<div class="paragraph">
-The position in the password list counts down from 7 so this negatively correlates with the level number.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="2">Set <span class="register">A</span> to 7 minus the password counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60695"></span>60695</td>
 <td class="instruction">SUB C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60696"></span>60696</td>
 <td class="instruction">LD (30752),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="30752.html">CurrentLevel</a>.</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="30752.html">CurrentLevel</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -544,7 +550,7 @@ The position in the password list counts down from 7 so this negatively correlat
 <span id="60701"></span>
 <div class="comments">
 <div class="paragraph">
-This password didn't match, move onto the next one.
+This password didn't match, so skip the rest of its letters to move onto the next one.
 </div>
 </div>
 </td>
@@ -553,35 +559,24 @@ This password didn't match, move onto the next one.
 <td class="asm-label">NextPassword</td>
 <td class="address-2"><span id="60701"></span>60701</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next letter of the password.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60702"></span>60702</td>
 <td class="instruction">DJNZ <a href="60587.html#60701">NextPassword</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="60587.html#60701">NextPassword</a> until counter is zero.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="60704"></span>
-<div class="comments">
-<div class="paragraph">
-Are we out of passwords to check yet?
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Decrease the letter counter by one and loop back to <a href="60587.html#60701">NextPassword</a> until this is the start of the next password.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60704"></span>60704</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="60587.html#60681">CheckPassword_Loop</a> until all of the passwords have been checked.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60705"></span>60705</td>
 <td class="instruction">JR NZ,<a href="60587.html#60681">CheckPassword_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="60587.html#60681">CheckPassword_Loop</a> until <span class="register">C</span> is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -603,7 +598,7 @@ All passwords have been checked, let the player know their password was entered 
 <td class="asm-label"></td>
 <td class="address-1"><span id="60708"></span>60708</td>
 <td class="instruction">LD E,0</td>
-<td class="comment-1" rowspan="1"><span class="register">E'</span>=0.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 18432 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -615,13 +610,13 @@ All passwords have been checked, let the player know their password was entered 
 <td class="asm-label"></td>
 <td class="address-1"><span id="60711"></span>60711</td>
 <td class="instruction">LD HL,61012</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="61012.html">Messaging_Mistake</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="61012.html">Messaging_Mistake</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60714"></span>60714</td>
 <td class="instruction">LD B,32</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=32 (counter; length of mistake string).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 32 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -633,13 +628,13 @@ All passwords have been checked, let the player know their password was entered 
 <td class="asm-label"></td>
 <td class="address-1"><span id="60719"></span>60719</td>
 <td class="instruction">CALL <a href="60390.html">PauseLong</a></td>
-<td class="comment-1" rowspan="1">Debounce using <a href="60390.html">PauseLong</a>.</td>
+<td class="comment-1" rowspan="1">Pause using <a href="60390.html">PauseLong</a>, so that the message can be read.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="60722"></span>60722</td>
 <td class="instruction">JP <a href="60587.html#60587">CheckPassword</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="60587.html">CheckPassword</a>.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="60587.html">CheckPassword</a> to ask again.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -654,8 +649,8 @@ Next: <a href="60725.html">60725</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/ECAB.html">Switch to hexadecimal</a>.</div>

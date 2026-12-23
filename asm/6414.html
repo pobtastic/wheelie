@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,13 +95,16 @@ Next: <a href="6424.html">6424</a>
 </td>
 </tr>
 </table>
-<div class="description">6414: Set Random Number Seed?</div>
+<div class="description">6414: Set Random Number Seed</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
 Used by the routine at <a href="E80E.html">InitialiseGame</a>.
+</div>
+<div class="paragraph">
+Uses the frame counter to pick a random place to start from in <a href="7900.html">Table_RandomNumbers</a>.
 </div>
 </div>
 </td>
@@ -110,33 +113,47 @@ Used by the routine at <a href="E80E.html">InitialiseGame</a>.
 <td class="asm-label">SetRandomNumberSeed</td>
 <td class="address-2"><span id="6414"></span>6414</td>
 <td class="instruction">LD HL,($5C78)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6417"></span>6417</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="6"><span class="register">H</span>=random number between 79-7B.</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the frame counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6418"></span>6418</td>
 <td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="641a"></span>641A</td>
 <td class="instruction">JR NZ,<a href="6414.html#641d">SkipNonZero</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6414.html#641d">SkipNonZero</a> if this isn't zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="641c"></span>641C</td>
 <td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Use 01 instead of zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="641d"></span>
+<div class="comments">
+<div class="paragraph">
+Convert this to a page from 79 to 7B.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">SkipNonZero</td>
 <td class="address-2"><span id="641d"></span>641D</td>
 <td class="instruction">ADD A,$78</td>
+<td class="comment-1" rowspan="2">Add 78, and store the page in <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -147,7 +164,7 @@ Used by the routine at <a href="E80E.html">InitialiseGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="6420"></span>6420</td>
 <td class="instruction">LD ($781E),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="781E.html">RandomNumberSeed</a>.</td>
+<td class="comment-1" rowspan="1">Write the position to *<a href="781E.html">RandomNumberSeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -168,8 +185,8 @@ Next: <a href="6424.html">6424</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/25620.html">Switch to decimal</a>.</div>

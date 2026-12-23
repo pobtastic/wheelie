@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,156 +95,216 @@ Next: <a href="27064.html">27064</a>
 </td>
 </tr>
 </table>
-<div class="description">27030: Routine at 6996</div>
+<div class="description">27030: Get Terrain Section</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="27070.html">27070</a>.
+Used by the routine at <a href="27070.html">GetVerticalMovement</a>.
+</div>
+<div class="paragraph">
+Finds the section of terrain which follows on from the current one. The player's input chooses between the routes, where there's more than one.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Offset of the first of the three routes</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Level position</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Terrain section pointer</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">GetTerrainSection</td>
 <td class="address-2"><span id="27030"></span>27030</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the offset of the routes in <span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27031"></span>27031</td>
 <td class="instruction">LD A,(30760)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30760.html">PlayerInput</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="30760.html">PlayerInput</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="27034"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="28829.html">28829</a>.
+This entry point is used by the routine at <a href="28829.html">MoveObject</a>.
+</div>
+<div class="paragraph">
+Each group of three routes is in the order: down, straight on and up. <a href="28829.html">MoveObject</a> also calls this part with a random number, to choose a route for an object.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">GetTerrainSection_TestInput</td>
 <td class="address-2"><span id="27034"></span>27034</td>
 <td class="instruction">BIT 2,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="27030.html#27044">27044</a> if bit 2 of <span class="register">A</span> is not zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27030.html#27044">GetTerrainSection_LookUp</a> with the first route if "down" is being pressed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27036"></span>27036</td>
-<td class="instruction">JR NZ,<a href="27030.html#27044">27044</a></td>
+<td class="instruction">JR NZ,<a href="27030.html#27044">GetTerrainSection_LookUp</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27038"></span>27038</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the "straight on" route.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27039"></span>27039</td>
 <td class="instruction">BIT 3,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="27030.html#27044">27044</a> if bit 3 of <span class="register">A</span> is zero.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27030.html#27044">GetTerrainSection_LookUp</a> if "up" isn't being pressed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27041"></span>27041</td>
-<td class="instruction">JR Z,<a href="27030.html#27044">27044</a></td>
+<td class="instruction">JR Z,<a href="27030.html#27044">GetTerrainSection_LookUp</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27043"></span>27043</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the "up" route.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="27044"></span>
+<div class="comments">
+<div class="paragraph">
+Look up the route for this terrain block. Each block has 18 bytes in <a href="46336.html">Table_TerrainRoutes</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GetTerrainSection_LookUp</td>
 <td class="address-2"><span id="27044"></span>27044</td>
 <td class="instruction">LD L,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Fetch the terrain block at this level position, and store it in <span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27045"></span>27045</td>
 <td class="instruction">LD H,0</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=0.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27047"></span>27047</td>
 <td class="instruction">LD D,181</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=181.</td>
+<td class="comment-1" rowspan="1">Complete the address of the route in <span class="register">DE</span>, by setting the high byte for <a href="46336.html">Table_TerrainRoutes</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27049"></span>27049</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Multiply the terrain block by 2.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27050"></span>27050</td>
 <td class="instruction">LD B,H</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="2">Store this in <span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27051"></span>27051</td>
 <td class="instruction">LD C,L</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">L</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27052"></span>27052</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Multiply it by another 8, to make 16 times the terrain block.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27053"></span>27053</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27054"></span>27054</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27055"></span>27055</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="1">Add the 2 times from <span class="register">BC</span>, to make 18 times the terrain block.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27056"></span>27056</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Add the address of the route.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27057"></span>27057</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the number of the terrain section.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="27058"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="27308.html">27308</a>.
+This entry point is used by the routine at <a href="27308.html">MovePlayerLeft</a>.
+</div>
+<div class="paragraph">
+Convert the terrain section number in <span class="register">A</span> to a pointer.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">GetTerrainSection_SetPointer</td>
 <td class="address-2"><span id="27058"></span>27058</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Multiply this by 4, as each terrain section uses 4 bytes.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27059"></span>27059</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27060"></span>27060</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at this terrain section in <a href="47872.html">Table_TerrainSections</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27061"></span>27061</td>
 <td class="instruction">LD H,187</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=187.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27063"></span>27063</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -262,8 +322,8 @@ Next: <a href="27064.html">27064</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6996.html">Switch to hexadecimal</a>.</div>

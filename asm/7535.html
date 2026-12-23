@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,17 +101,10 @@ Next: <a href="754F.html">754F</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="7161.html">Check_DemoMode</a>, <a href="754F.html">InitialiseNewGame</a> and <a href="76D7.html">Handler_GhostRider</a>.
+Used by the routines at <a href="7161.html">Check_DemoMode</a>, <a href="754F.html">InitialiseNewGame</a> and <a href="76D7.html">Handler_Objects</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="7535"></span>
-<div class="comments">
 <div class="paragraph">
-See <a href="E800.html">InitialiseDemoMode</a>.
+Shows the demo mode message in the footer, or clears the footer if this is a normal game. See <a href="E800.html">InitialiseDemoMode</a>.
 </div>
 </div>
 </td>
@@ -149,18 +142,13 @@ Print the "DEMO MODE-PRESS A KEY TO PLAY" messaging in the footer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="753c"></span>753C</td>
 <td class="instruction">LD A,$82</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=82 (INK:
-RED,
-PAPER:
-BLACK
-
-FLASH: ON).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to INK: RED, PAPER: BLACK (FLASH: ON).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="753e"></span>753E</td>
 <td class="instruction">LD HL,$BA66</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="BA66.html">Messaging_DemoMode</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="BA66.html">Messaging_DemoMode</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -173,12 +161,7 @@ FLASH: ON).</td>
 <span id="7544"></span>
 <div class="comments">
 <div class="paragraph">
-If this is not demo mode then set the attributes to INK:
-BLACK,
-PAPER:
-BLACK
-
- where it would normally display the demo mode footer messaging.
+This is a normal game, so hide whatever is in the footer by setting its attributes to INK: BLACK, PAPER: BLACK.
 </div>
 </div>
 </td>
@@ -187,31 +170,31 @@ BLACK
 <td class="asm-label">NotDemoMode</td>
 <td class="address-2"><span id="7544"></span>7544</td>
 <td class="instruction">LD HL,$5AE0</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=5AE0 (footer attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 5AE0 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7547"></span>7547</td>
 <td class="instruction">LD B,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=20.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 20 columns.</td>
 </tr>
 <tr>
 <td class="asm-label">NotDemoMode_Loop</td>
 <td class="address-2"><span id="7549"></span>7549</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLACK, PAPER: BLACK to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="754b"></span>754B</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="754c"></span>754C</td>
 <td class="instruction">DJNZ <a href="7535.html#7549">NotDemoMode_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="7535.html#7549">NotDemoMode_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="7535.html#7549">NotDemoMode_Loop</a> until the whole row is done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -232,8 +215,8 @@ Next: <a href="754F.html">754F</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/30005.html">Switch to decimal</a>.</div>

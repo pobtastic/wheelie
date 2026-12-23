@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -95,7 +95,7 @@ Next: <a href="27977.html">27977</a>
 </td>
 </tr>
 </table>
-<div class="description">27944: Routine at 6D28</div>
+<div class="description">27944: Display Rev Counter</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -104,97 +104,139 @@ Next: <a href="27977.html">27977</a>
 Used by the routine at <a href="27468.html">Handler_PlayerMovement</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Speed</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Attribute buffer address</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">DisplayRevCounter</td>
 <td class="address-2"><span id="27944"></span>27944</td>
 <td class="instruction">BIT 7,A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Flip the speed if the player is moving left, so that a higher number is always faster.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27946"></span>27946</td>
-<td class="instruction">JR NZ,<a href="27944.html#27949">27949</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="27944.html#27949">DisplayRevCounter_LookUp</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27948"></span>27948</td>
 <td class="instruction">CPL</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="27949"></span>
+<div class="comments">
+<div class="paragraph">
+A higher number is now always faster.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DisplayRevCounter_LookUp</td>
 <td class="address-2"><span id="27949"></span>27949</td>
 <td class="instruction">ADD A,60</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="4">Look up the position of the rev counter in <a href="46268.html">Table_RevCounterPositions</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27951"></span>27951</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27952"></span>27952</td>
 <td class="instruction">LD H,180</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27954"></span>27954</td>
 <td class="instruction">LD L,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27955"></span>27955</td>
 <td class="instruction">LD A,(30761)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="27944.html#27970">DisplayRevCounter_Store</a> if *<a href="30761.html">BrakingFlag</a> is not zero (the player is braking).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27958"></span>27958</td>
 <td class="instruction">AND A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27959"></span>27959</td>
-<td class="instruction">JR NZ,<a href="27944.html#27970">27970</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="27944.html#27970">DisplayRevCounter_Store</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27961"></span>27961</td>
 <td class="instruction">LD A,(30760)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Fetch the current input from *<a href="30760.html">PlayerInput</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27964"></span>27964</td>
-<td class="instruction">AND 3</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27966"></span>27966</td>
-<td class="instruction">JR Z,<a href="27944.html#27970">27970</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="27944.html#27970">DisplayRevCounter_Store</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="27944.html#27970">DisplayRevCounter_Store</a> if neither left nor right is being pressed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27968"></span>27968</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">The player is accelerating, so increase the revs.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27969"></span>27969</td>
 <td class="instruction">DEC L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="27970"></span>
+<div class="comments">
+<div class="paragraph">
+Use this position for both the rev counter and the engine sound.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DisplayRevCounter_Store</td>
 <td class="address-2"><span id="27970"></span>27970</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Write the revs to *<a href="30773.html">EngineRevs</a>, which also sets the pitch of the engine.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27971"></span>27971</td>
 <td class="instruction">LD (30773),A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="27974"></span>27974</td>
 <td class="instruction">JP <a href="26771.html">CopyTwelveBytes</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Jump to <a href="26771.html">CopyTwelveBytes</a> to copy the attributes to the screen.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -209,8 +251,8 @@ Next: <a href="27977.html">27977</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6D28.html">Switch to hexadecimal</a>.</div>

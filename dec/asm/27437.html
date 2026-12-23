@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -101,7 +101,7 @@ Next: <a href="27460.html">27460</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="28184.html">Handler_GameOver</a>, <a href="29457.html">29457</a>, <a href="30268.html">Handler_Fuel</a> and <a href="30423.html">Handler_GhostRider</a>.
+Used by the routines at <a href="28184.html">Handler_PlayerCrash</a>, <a href="29457.html">DrawSprites</a>, <a href="30268.html">Handler_Fuel</a> and <a href="30423.html">Handler_Objects</a>.
 </div>
 </div>
 </td>
@@ -110,7 +110,7 @@ Used by the routines at <a href="28184.html">Handler_GameOver</a>, <a href="2945
 <td class="asm-label">Handler_PlayerSprite</td>
 <td class="address-2"><span id="27437"></span>27437</td>
 <td class="instruction">LD A,(30754)</td>
-<td class="comment-1" rowspan="1">Load <span class="register">A</span> with *<a href="30754.html">Speed</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the speed from *<a href="30754.html">Speed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -128,13 +128,23 @@ Used by the routines at <a href="28184.html">Handler_GameOver</a>, <a href="2945
 <td class="asm-label"></td>
 <td class="address-1"><span id="27444"></span>27444</td>
 <td class="instruction">JR NZ,<a href="27437.html#27448">SetPlayerSpriteDirection</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27437.html#27448">SetPlayerSpriteDirection</a> if the player is moving fowards.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="27437.html#27448">SetPlayerSpriteDirection</a> if the player is moving forwards.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27446"></span>27446</td>
 <td class="instruction">LD E,18</td>
 <td class="comment-1" rowspan="1">Set an alternate sprite offset for the left-facing sprite (18 bytes).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="27448"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the player's sprite.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">SetPlayerSpriteDirection</td>
@@ -189,8 +199,8 @@ Next: <a href="27460.html">27460</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6B2D.html">Switch to hexadecimal</a>.</div>

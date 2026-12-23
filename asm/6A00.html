@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,7 +95,7 @@ Next: <a href="6A16.html">6A16</a>
 </td>
 </tr>
 </table>
-<div class="description">6A00: Routine at 6A00</div>
+<div class="description">6A00: Move Player Right</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -103,57 +103,69 @@ Next: <a href="6A16.html">6A16</a>
 <div class="paragraph">
 Used by the routine at <a href="6C00.html">Game_Loop</a>.
 </div>
+<div class="paragraph">
+Moves the player one step to the right through the terrain. <a href="6AAC.html">MovePlayerLeft</a> does the same for moving left.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">MovePlayerRight</td>
 <td class="address-2"><span id="6a00"></span>6A00</td>
 <td class="instruction">LD A,($7830)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7830.html">7830</a>.</td>
+<td class="comment-1" rowspan="2">Increase the position within the terrain section (*<a href="7830.html">TerrainSectionPosition</a>) by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a03"></span>6A03</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a04"></span>6A04</td>
 <td class="instruction">AND %00000111</td>
 <td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a06"></span>6A06</td>
 <td class="instruction">LD ($7830),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="7830.html">7830</a>.</td>
+<td class="comment-1" rowspan="1">Write the new position back to *<a href="7830.html">TerrainSectionPosition</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a09"></span>6A09</td>
 <td class="instruction">LD HL,($7831)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="7831.html">7831</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the terrain section pointer from *<a href="7831.html">TerrainSectionPointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a0c"></span>6A0C</td>
 <td class="instruction">LD BC,$0001</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0001.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to 0001, to move forwards through the level.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a0f"></span>6A0F</td>
-<td class="instruction">CALL Z,<a href="69BE.html#69cb">$69CB</a></td>
-<td class="comment-1" rowspan="1">Call <a href="69BE.html#69cb">69CB</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">CALL Z,<a href="69BE.html#69cb">MoveToNextTerrain</a></td>
+<td class="comment-1" rowspan="1">Call <a href="69BE.html#69cb">MoveToNextTerrain</a> if the player has moved on to the next section.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a12"></span>6A12</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="2"><span class="register">C</span>=<span class="register">A</span>*02.</td>
+<td class="comment-1" rowspan="2">Each position uses two bytes, so store the position * 02 in <span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a13"></span>6A13</td>
 <td class="instruction">LD C,A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a14"></span>6A14</td>
-<td class="instruction">JR <a href="6A27.html">$6A27</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6A27.html">6A27</a>.</td>
+<td class="instruction">JR <a href="6A27.html">UpdatePlayerPosition</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6A27.html">UpdatePlayerPosition</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -168,8 +180,8 @@ Next: <a href="6A16.html">6A16</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/27136.html">Switch to decimal</a>.</div>

@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -100,6 +100,9 @@ Next: <a href="46236.html">46236</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Copied into <a href="40448.html">LevelBuffer</a> by <a href="25770.html">ObjectPlacement_SpecialTerrain</a>, which picks each one at random.
+</div>
 </div>
 </td>
 </tr>
@@ -108,256 +111,176 @@ Next: <a href="46236.html">46236</a>
 <span id="46188"></span>
 <div class="comments">
 <div class="paragraph">
-Terrain object 1.
+Terrain object 1: a hump.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Data_Terrain_01</td>
+<td class="asm-label">Data_TerrainObject_Hump</td>
 <td class="address-1"><span id="46188"></span>46188</td>
 <td class="instruction">DEFB 73,71,72,73</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="46192"></span>
-<div class="comments">
-<div class="paragraph">
-Vertical component: No.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">The blocks to place, from left to right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46192"></span>46192</td>
 <td class="instruction">DEFB 0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Nothing goes on the row below.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="46194"></span>
 <div class="comments">
 <div class="paragraph">
-Terrain object 2.
+Terrain object 2: ice, with a sign at either end.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Data_Terrain_02</td>
+<td class="asm-label">Data_TerrainObject_Ice</td>
 <td class="address-1"><span id="46194"></span>46194</td>
 <td class="instruction">DEFB 52,54,54,53</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="46198"></span>
-<div class="comments">
-<div class="paragraph">
-Vertical component: No.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">The blocks to place, from left to right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46198"></span>46198</td>
 <td class="instruction">DEFB 0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Nothing goes on the row below.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="46200"></span>
 <div class="comments">
 <div class="paragraph">
-Terrain object 3.
+Terrain object 3: the cyan bus, with a ramp at either end.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Data_Terrain_03</td>
+<td class="asm-label">Data_TerrainObject_CyanBus</td>
 <td class="address-1"><span id="46200"></span>46200</td>
 <td class="instruction">DEFB 38,55,56,39</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="46204"></span>
-<div class="comments">
-<div class="paragraph">
-Vertical component: Yes.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">The blocks to place, from left to right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46204"></span>46204</td>
 <td class="instruction">DEFB 57,58</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">The bottom of the bus, for the row below.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="46206"></span>
 <div class="comments">
 <div class="paragraph">
-Terrain object 4.
+Terrain object 4: the red bus, with a ramp at either end.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Data_Terrain_04</td>
+<td class="asm-label">Data_TerrainObject_RedBus</td>
 <td class="address-1"><span id="46206"></span>46206</td>
 <td class="instruction">DEFB 38,61,62,39</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="46210"></span>
-<div class="comments">
-<div class="paragraph">
-Vertical component: Yes.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">The blocks to place, from left to right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46210"></span>46210</td>
 <td class="instruction">DEFB 63,64</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">The bottom of the bus, for the row below.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="46212"></span>
 <div class="comments">
 <div class="paragraph">
-Terrain object 5.
+Terrain object 5: the same as <a href="46188.html#46200">Data_TerrainObject_CyanBus</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Data_Terrain_05</td>
+<td class="asm-label">Data_TerrainObject_CyanBus_Copy</td>
 <td class="address-1"><span id="46212"></span>46212</td>
 <td class="instruction">DEFB 38,55,56,39</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="46216"></span>
-<div class="comments">
-<div class="paragraph">
-Vertical component: Yes.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">The blocks to place, from left to right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46216"></span>46216</td>
 <td class="instruction">DEFB 57,58</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">The bottom of the bus, for the row below.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="46218"></span>
 <div class="comments">
 <div class="paragraph">
-Terrain object 6.
+Terrain object 6: the same as <a href="46188.html#46206">Data_TerrainObject_RedBus</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Data_Terrain_06</td>
+<td class="asm-label">Data_TerrainObject_RedBus_Copy</td>
 <td class="address-1"><span id="46218"></span>46218</td>
 <td class="instruction">DEFB 38,61,62,39</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="46222"></span>
-<div class="comments">
-<div class="paragraph">
-Vertical component: Yes.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">The blocks to place, from left to right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46222"></span>46222</td>
 <td class="instruction">DEFB 63,64</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">The bottom of the bus, for the row below.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="46224"></span>
 <div class="comments">
 <div class="paragraph">
-Terrain object 7.
+Terrain object 7: the yellow car, with a ramp at either end.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Data_Terrain_07</td>
+<td class="asm-label">Data_TerrainObject_YellowCar</td>
 <td class="address-1"><span id="46224"></span>46224</td>
 <td class="instruction">DEFB 38,67,68,39</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="46228"></span>
-<div class="comments">
-<div class="paragraph">
-Vertical component: No.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">The blocks to place, from left to right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46228"></span>46228</td>
 <td class="instruction">DEFB 0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Nothing goes on the row below.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="46230"></span>
 <div class="comments">
 <div class="paragraph">
-Terrain object 8.
+Terrain object 8: the magenta car, with a ramp at either end.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Data_Terrain_08</td>
+<td class="asm-label">Data_TerrainObject_MagentaCar</td>
 <td class="address-1"><span id="46230"></span>46230</td>
 <td class="instruction">DEFB 38,69,70,39</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="46234"></span>
-<div class="comments">
-<div class="paragraph">
-Vertical component: No.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">The blocks to place, from left to right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46234"></span>46234</td>
 <td class="instruction">DEFB 0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Nothing goes on the row below.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -372,8 +295,8 @@ Next: <a href="46236.html">46236</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/B46C.html">Switch to hexadecimal</a>.</div>

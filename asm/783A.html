@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -95,15 +95,19 @@ Next: <a href="783C.html">783C</a>
 </td>
 </tr>
 </table>
-<div class="description">783A: Game status buffer entry at 783A</div>
+<div class="description">783A: Crash Sequence Pointer</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Points to the next step of the crash animation, which is played by <a href="6E18.html">Handler_PlayerCrash</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">CrashSequence_Pointer</td>
 <td class="address-1"><span id="783a"></span>783A</td>
 <td class="instruction">DEFW $0000</td>
 <td class="comment-0" rowspan="1"></td>
@@ -121,8 +125,8 @@ Next: <a href="783C.html">783C</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/30778.html">Switch to decimal</a>.</div>

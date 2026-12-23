@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,6 +101,9 @@ Next: <a href="EC0F.html">EC0F</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
+Used by the routine at <a href="6D49.html">PlayEngineSound</a>.
+</div>
+<div class="paragraph">
 Check if this is a new video frame and jump to the game loop if it is.
 </div>
 </div>
@@ -122,7 +125,7 @@ Check if this is a new video frame and jump to the game loop if it is.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ec02"></span>EC02</td>
 <td class="instruction">LD A,($785A)</td>
-<td class="comment-1" rowspan="3">Compare *<a href="785A.html">FrameCount</a> to <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a> .</td>
+<td class="comment-1" rowspan="3">Compare *<a href="785A.html">FrameCount</a> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -171,8 +174,8 @@ Next: <a href="EC0F.html">EC0F</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/60416.html">Switch to decimal</a>.</div>

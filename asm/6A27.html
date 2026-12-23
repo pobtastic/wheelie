@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -95,395 +95,609 @@ Next: <a href="6AA6.html">6AA6</a>
 </td>
 </tr>
 </table>
-<div class="description">6A27: Routine at 6A27</div>
+<div class="description">6A27: Update Player Position</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="6A00.html">6A00</a> and <a href="6AAC.html">6AAC</a>.
+Used by the routines at <a href="6A00.html">MovePlayerRight</a> and <a href="6AAC.html">MovePlayerLeft</a>.
+</div>
+<div class="paragraph">
+Looks up what happens at this point in the terrain, then moves the player up or down, changes their speed, and runs any action.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a27"></span>
+<div class="comments">
+<div class="paragraph">
+Each terrain section uses one of the 10 byte records at <a href="BE00.html#c000">Table_PlayerTerrainRecords</a>, which has a sprite ID and a movement byte for each of the 08 positions along it. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bits</th>
+<th colspan="1" rowspan="1">Movement Byte</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Fixed speed</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">Set if bits 2-3 are used</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2-3</td>
+<td class="centre" colspan="1" rowspan="1">Move up, move down, reduce the speed value or increase it</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">Set if there's an action</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5-7</td>
+<td class="centre" colspan="1" rowspan="1">The action number</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition</td>
 <td class="address-2"><span id="6a27"></span>6A27</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the record number for this terrain section.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a28"></span>6A28</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="4">RLCA.</td>
+<td class="comment-1" rowspan="4">Swap the two halves of the record number around.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a29"></span>6A29</td>
 <td class="instruction">RLCA</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a2a"></span>6A2A</td>
 <td class="instruction">RLCA</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a2b"></span>6A2B</td>
 <td class="instruction">RLCA</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a2c"></span>6A2C</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Keep a copy of this in <span class="register">L</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a2d"></span>6A2D</td>
 <td class="instruction">AND %00001111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3, which are the high byte of the record's offset.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a2f"></span>6A2F</td>
 <td class="instruction">ADD A,$C0</td>
-<td class="comment-1" rowspan="2"><span class="register">H</span>=C0+<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Add this to the high byte of <a href="BE00.html#c000">Table_PlayerTerrainRecords</a>, and store it in <span class="register">H</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a31"></span>6A31</td>
 <td class="instruction">LD H,A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a32"></span>6A32</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the copy of the swapped record number.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a33"></span>6A33</td>
 <td class="instruction">AND %11110000</td>
-<td class="comment-1" rowspan="1">Keep only bits 4-7.</td>
+<td class="comment-1" rowspan="1">Keep only bits 4-7, which are the low byte of the record's offset.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a35"></span>6A35</td>
 <td class="instruction">ADD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Add the offset for the player's position in this section.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a36"></span>6A36</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Complete the address in <span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a37"></span>6A37</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the sprite ID.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a38"></span>6A38</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the movement byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a39"></span>6A39</td>
 <td class="instruction">LD ($7834),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="7834.html">PlayerSpriteID</a>.</td>
+<td class="comment-1" rowspan="1">Write the sprite ID to *<a href="7834.html">PlayerSpriteID</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a3c"></span>6A3C</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the movement byte.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a3d"></span>
+<div class="comments">
+<div class="paragraph">
+Bit 0 of the movement byte is copied to the fixed speed flag.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a3d"></span>6A3D</td>
 <td class="instruction">LD HL,$7826</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7826.html">7826</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="7826.html">FixedSpeedFlag</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a40"></span>6A40</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a42"></span>6A42</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="1">Rotate the fixed speed bit into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a43"></span>6A43</td>
-<td class="instruction">JR NC,<a href="6A27.html#6a46">$6A46</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a46">6A46</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="6A27.html#6a46">UpdatePlayerPosition_TestVertical</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a46">UpdatePlayerPosition_TestVertical</a> if the speed isn't fixed here.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a45"></span>6A45</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Set the fixed speed flag.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a46"></span>
+<div class="comments">
+<div class="paragraph">
+Check if the terrain moves the player, or changes their speed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition_TestVertical</td>
 <td class="address-2"><span id="6a46"></span>6A46</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="1">Rotate bit 1 of the movement byte into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a47"></span>6A47</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Keep the rest of the movement byte in <span class="register">C</span> for later.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a48"></span>6A48</td>
-<td class="instruction">JR NC,<a href="6A27.html#6a6d">$6A6D</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a6d">6A6D</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="6A27.html#6a6d">UpdatePlayerPosition_TestWheelie</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a6d">UpdatePlayerPosition_TestWheelie</a> if the terrain doesn't move the player or change their speed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a4a"></span>6A4A</td>
 <td class="instruction">AND %00000011</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1, which were bits 2-3 of the movement byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a4c"></span>6A4C</td>
 <td class="instruction">LD L,$33</td>
-<td class="comment-1" rowspan="1">Update <span class="register">HL</span> to point to <a href="7833.html">PlayerPosition_Y</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7833.html">PlayerPosition_Y</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a4e"></span>6A4E</td>
-<td class="instruction">JR NZ,<a href="6A27.html#6a51">$6A51</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a51">6A51</a> if {} is not zero.</td>
+<td class="instruction">JR NZ,<a href="6A27.html#6a51">UpdatePlayerPosition_TestDown</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a51">UpdatePlayerPosition_TestDown</a> if this isn't 00 (move up).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a50"></span>6A50</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move the player up one row.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a51"></span>
+<div class="comments">
+<div class="paragraph">
+Check for moving down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition_TestDown</td>
 <td class="address-2"><span id="6a51"></span>6A51</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the movement by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a52"></span>6A52</td>
-<td class="instruction">JR NZ,<a href="6A27.html#6a55">$6A55</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a55">6A55</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="6A27.html#6a55">UpdatePlayerPosition_SelectSpeed</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a55">UpdatePlayerPosition_SelectSpeed</a> if this wasn't 01 (move down).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a54"></span>6A54</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move the player down one row.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a55"></span>
+<div class="comments">
+<div class="paragraph">
+The other two movements change the speed. This is the current speed if the speed is fixed here, or the speed set by the controls if not.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition_SelectSpeed</td>
 <td class="address-2"><span id="6a55"></span>6A55</td>
 <td class="instruction">LD L,$26</td>
-<td class="comment-1" rowspan="1">Update <span class="register">HL</span> to point to <a href="7826.html">7826</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7826.html">FixedSpeedFlag</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a57"></span>6A57</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the movement in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a58"></span>6A58</td>
 <td class="instruction">LD A,$23</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=23.</td>
+<td class="comment-1" rowspan="3">Subtract the fixed speed flag from 23, to pick either <a href="7822.html">Speed</a> or <a href="7823.html">TargetSpeed</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a5a"></span>6A5A</td>
 <td class="instruction">SUB (HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a5b"></span>6A5B</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a5c"></span>6A5C</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the speed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a5d"></span>6A5D</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the movement by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a5e"></span>6A5E</td>
-<td class="instruction">JR NZ,<a href="6A27.html#6a65">$6A65</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a65">6A65</a> if <span class="register">B</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="6A27.html#6a65">UpdatePlayerPosition_TestIncrease</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a65">UpdatePlayerPosition_TestIncrease</a> if this wasn't 02 (reduce the speed value).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a60"></span>6A60</td>
 <td class="instruction">CP $69</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6A27.html#6a65">6A65</a> if <span class="register">A</span> is equal to 69.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6A27.html#6a65">UpdatePlayerPosition_TestIncrease</a> if this is already the fastest speed for moving left (69).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a62"></span>6A62</td>
-<td class="instruction">JR Z,<a href="6A27.html#6a65">$6A65</a></td>
+<td class="instruction">JR Z,<a href="6A27.html#6a65">UpdatePlayerPosition_TestIncrease</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a64"></span>6A64</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Reduce the speed value by one. This is faster when moving left, and slower when moving right.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a65"></span>
+<div class="comments">
+<div class="paragraph">
+Check for increasing the speed value.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition_TestIncrease</td>
 <td class="address-2"><span id="6a65"></span>6A65</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">B</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the movement by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a66"></span>6A66</td>
-<td class="instruction">JR NZ,<a href="6A27.html#6a6d">$6A6D</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a6d">6A6D</a> if <span class="register">B</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="6A27.html#6a6d">UpdatePlayerPosition_TestWheelie</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a6d">UpdatePlayerPosition_TestWheelie</a> if this wasn't 03 (increase the speed value).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a68"></span>6A68</td>
 <td class="instruction">CP $96</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6A27.html#6a6d">6A6D</a> if <span class="register">A</span> is equal to 96.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6A27.html#6a6d">UpdatePlayerPosition_TestWheelie</a> if this is already the fastest speed for moving right (96).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a6a"></span>6A6A</td>
-<td class="instruction">JR Z,<a href="6A27.html#6a6d">$6A6D</a></td>
+<td class="instruction">JR Z,<a href="6A27.html#6a6d">UpdatePlayerPosition_TestWheelie</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a6c"></span>6A6C</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Increase the speed value by one. This is faster when moving right, and slower when moving left.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a6d"></span>
+<div class="comments">
+<div class="paragraph">
+Lift the front wheel if the player is speeding up. The more the speed has changed, the higher the wheelie.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition_TestWheelie</td>
 <td class="address-2"><span id="6a6d"></span>6A6D</td>
 <td class="instruction">LD L,$26</td>
-<td class="comment-1" rowspan="1">Update <span class="register">HL</span> to point to <a href="7826.html">7826</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7826.html">FixedSpeedFlag</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a6f"></span>6A6F</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="6A27.html#6a94">6A94</a> if *<span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="6A27.html#6a94">UpdatePlayerPosition_TestAction</a> if the speed is fixed here.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a70"></span>6A70</td>
 <td class="instruction">AND A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a71"></span>6A71</td>
-<td class="instruction">JR NZ,<a href="6A27.html#6a94">$6A94</a></td>
+<td class="instruction">JR NZ,<a href="6A27.html#6a94">UpdatePlayerPosition_TestAction</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a73"></span>6A73</td>
 <td class="instruction">LD L,$22</td>
-<td class="comment-1" rowspan="1">Update <span class="register">HL</span> to point to <a href="7822.html">Speed</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7822.html">Speed</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a75"></span>6A75</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="6A27.html#6a7b">6A7B</a> if bit 7 of *<span class="register">HL</span> is set.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="6A27.html#6a7b">UpdatePlayerPosition_FetchLastSpeed</a> if the player is moving right (bit 7 of *<span class="register">HL</span> is set).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a76"></span>6A76</td>
 <td class="instruction">BIT 7,A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a78"></span>6A78</td>
-<td class="instruction">JR NZ,<a href="6A27.html#6a7b">$6A7B</a></td>
+<td class="instruction">JR NZ,<a href="6A27.html#6a7b">UpdatePlayerPosition_FetchLastSpeed</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a7a"></span>6A7A</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1">Invert the bits in <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">The player is moving left, so invert the speed so that higher is always faster.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a7b"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same with the last speed, so that the two can be compared.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition_FetchLastSpeed</td>
 <td class="address-2"><span id="6a7b"></span>6A7B</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the speed in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a7c"></span>6A7C</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7821.html">LastSpeed</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a7d"></span>6A7D</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="6A27.html#6a83">6A83</a> if bit 7 of *<span class="register">HL</span> is set.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="6A27.html#6a83">UpdatePlayerPosition_CompareSpeeds</a> if the last speed was for moving right (bit 7 of *<span class="register">HL</span> is set).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a7e"></span>6A7E</td>
 <td class="instruction">BIT 7,A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a80"></span>6A80</td>
-<td class="instruction">JR NZ,<a href="6A27.html#6a83">$6A83</a></td>
+<td class="instruction">JR NZ,<a href="6A27.html#6a83">UpdatePlayerPosition_CompareSpeeds</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a82"></span>6A82</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Invert the last speed, as above.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a83"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the last speed with the current speed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition_CompareSpeeds</td>
 <td class="address-2"><span id="6a83"></span>6A83</td>
 <td class="instruction">SUB B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Subtract the current speed from the last speed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a84"></span>6A84</td>
-<td class="instruction">JR NC,<a href="6A27.html#6a94">$6A94</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a94">6A94</a> if {} is higher.</td>
+<td class="instruction">JR NC,<a href="6A27.html#6a94">UpdatePlayerPosition_TestAction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6A27.html#6a94">UpdatePlayerPosition_TestAction</a> if the player isn't speeding up.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a86"></span>6A86</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1">Invert the bits in <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Invert the result, to give one less than the increase in speed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a87"></span>6A87</td>
 <td class="instruction">SRL A</td>
-<td class="comment-1" rowspan="2">Shift <span class="register">A</span> right twice.</td>
+<td class="comment-1" rowspan="2">Divide this by 04, for the height of the wheelie.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a89"></span>6A89</td>
 <td class="instruction">SRL A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a8b"></span>6A8B</td>
 <td class="instruction">LD L,$34</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=34.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7834.html">PlayerSpriteID</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a8d"></span>6A8D</td>
 <td class="instruction">ADD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Add the sprite ID to the height of the wheelie.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a8e"></span>6A8E</td>
 <td class="instruction">BIT 4,A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="6A27.html#6a93">6A93</a> if bit 4 of <span class="register">A</span> is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="6A27.html#6a93">UpdatePlayerPosition_StoreSprite</a> if this is still one of the wheelie sprites (bit 4 isn't set).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a90"></span>6A90</td>
-<td class="instruction">JR Z,<a href="6A27.html#6a93">$6A93</a></td>
+<td class="instruction">JR Z,<a href="6A27.html#6a93">UpdatePlayerPosition_StoreSprite</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a92"></span>6A92</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">This is one too many, so go back to the previous sprite.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a93"></span>
+<div class="comments">
+<div class="paragraph">
+Use the wheelie sprite for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition_StoreSprite</td>
 <td class="address-2"><span id="6a93"></span>6A93</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write the new sprite ID to *<a href="7834.html">PlayerSpriteID</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="6a94"></span>
+<div class="comments">
+<div class="paragraph">
+Check if anything else happens at this position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdatePlayerPosition_TestAction</td>
 <td class="address-2"><span id="6a94"></span>6A94</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the rest of the movement byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a95"></span>6A95</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="3">RRCA.</td>
+<td class="comment-1" rowspan="3">Rotate the "action" bit into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a96"></span>6A96</td>
 <td class="instruction">RRCA</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a97"></span>6A97</td>
 <td class="instruction">RRCA</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a98"></span>6A98</td>
 <td class="instruction">RET NC</td>
-<td class="comment-1" rowspan="1">Return if {} is higher.</td>
+<td class="comment-1" rowspan="1">Return if there's no action here.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -496,27 +710,31 @@ There are 07 actions. They are contained in a jump table at: <a href="B4DC.html"
 </td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a99"></span>6A99</td>
 <td class="instruction">AND %00000111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2, which are the action number.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a9b"></span>6A9B</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="3"><span class="register">L</span>=DC+(<span class="register">A</span>*02).</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the entry for this action in <a href="B4DC.html">JumpTable_Actions</a>. Each one is 02 bytes.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a9c"></span>6A9C</td>
 <td class="instruction">ADD A,$DC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a9e"></span>6A9E</td>
 <td class="instruction">LD L,A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6a9f"></span>6A9F</td>
 <td class="instruction">LD H,$B4</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=B4.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -529,26 +747,28 @@ Fetch the related action from the jump table and jump to it.
 </td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6aa1"></span>6AA1</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="4">Fetch the address of the action.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6aa2"></span>6AA2</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6aa3"></span>6AA3</td>
 <td class="instruction">LD H,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6aa4"></span>6AA4</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="6aa5"></span>6AA5</td>
 <td class="instruction">JP (HL)</td>
 <td class="comment-1" rowspan="1">Jump to *<span class="register">HL</span>.</td>
@@ -566,8 +786,8 @@ Next: <a href="6AA6.html">6AA6</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/27175.html">Switch to decimal</a>.</div>

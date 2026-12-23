@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,7 +101,10 @@ Next: <a href="6800.html">6800</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="6800.html">6800</a>, <a href="6AAC.html">6AAC</a>, <a href="6C00.html">Game_Loop</a> and <a href="6E18.html">Handler_GameOver</a>.
+Used by the routines at <a href="6800.html">RedrawPlayarea</a>, <a href="6AAC.html">MovePlayerLeft</a>, <a href="6C00.html">Game_Loop</a> and <a href="6E18.html">Handler_PlayerCrash</a>.
+</div>
+<div class="paragraph">
+Moves the playarea attributes, once the pixels have scrolled by a whole column.
 </div>
 </div>
 </td>
@@ -110,7 +113,7 @@ Used by the routines at <a href="6800.html">6800</a>, <a href="6AAC.html">6AAC</
 <td class="asm-label">DrawPlayarea</td>
 <td class="address-2"><span id="67e9"></span>67E9</td>
 <td class="instruction">LD HL,$7814</td>
-<td class="comment-1" rowspan="4">Return if *<a href="7814.html">7814</a> is not equal to 02.</td>
+<td class="comment-1" rowspan="4">Return if *<a href="7814.html">ScrollCount</a> is not equal to 02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -131,25 +134,25 @@ Used by the routines at <a href="6800.html">6800</a>, <a href="6AAC.html">6AAC</
 <td class="asm-label"></td>
 <td class="address-1"><span id="67f0"></span>67F0</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset the scroll count to 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="67f2"></span>67F2</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7815.html">ScrollDirectionTotal</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="67f3"></span>67F3</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the scroll direction total.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="67f4"></span>67F4</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is zero.</td>
+<td class="comment-1" rowspan="2">Return if this is zero, as the scrolls cancelled each other out.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,13 +163,13 @@ Used by the routines at <a href="6800.html">6800</a>, <a href="6AAC.html">6AAC</
 <td class="asm-label"></td>
 <td class="address-1"><span id="67f6"></span>67F6</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset the scroll direction total to 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="67f8"></span>67F8</td>
 <td class="instruction">CP $02</td>
-<td class="comment-1" rowspan="2">Jump to <a href="672E.html">ScrollAttributes_Left</a> if <span class="register">A</span> is equal to 02.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="672E.html">ScrollAttributes_Left</a> if both scrolls were to the left (02).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -192,8 +195,8 @@ Next: <a href="6800.html">6800</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/26601.html">Switch to decimal</a>.</div>

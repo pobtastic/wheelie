@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,7 +101,10 @@ Next: <a href="74D3.html">74D3</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="7535.html">PrintDemoMode</a>, <a href="757E.html">GameOver</a>, <a href="763C.html">Handler_Fuel</a>, <a href="76D7.html">Handler_GhostRider</a>, <a href="77E0.html">77E0</a> and <a href="ED52.html">DisplayInstructions</a>.
+Used by the routines at <a href="7535.html">PrintDemoMode</a>, <a href="757E.html">GameOver</a>, <a href="763C.html">Handler_Fuel</a>, <a href="76D7.html">Handler_Objects</a>, <a href="77E0.html">GhostriderFinished</a> and <a href="ED52.html">DisplayInstructions</a>.
+</div>
+<div class="paragraph">
+Prints a message in the footer, which is the bottom row of the screen, using the given colour. Every message is 20 characters long.
 </div>
 </div>
 <table class="input">
@@ -124,7 +127,7 @@ Used by the routines at <a href="7535.html">PrintDemoMode</a>, <a href="757E.htm
 <span id="74c3"></span>
 <div class="comments">
 <div class="paragraph">
-Given an attribute value and a pointer to a string of 20 bytes, this routine will print a string to the footer of the screen buffer using the given attribute colour.
+Colour in the footer.
 </div>
 </div>
 </td>
@@ -133,37 +136,47 @@ Given an attribute value and a pointer to a string of 20 bytes, this routine wil
 <td class="asm-label">PrintFooterColourString</td>
 <td class="address-2"><span id="74c3"></span>74C3</td>
 <td class="instruction">LD B,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=20 (counter of number of characters in a row).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 20 columns.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="74c5"></span>74C5</td>
 <td class="instruction">LD DE,$5AE0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5AE0 (footer attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 5AE0 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label">PrintColourString_Loop</td>
 <td class="address-2"><span id="74c8"></span>74C8</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Write the attribute to the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="74c9"></span>74C9</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="74ca"></span>74CA</td>
 <td class="instruction">DJNZ <a href="74C3.html#74c8">PrintColourString_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="74C3.html#74c8">PrintColourString_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="74C3.html#74c8">PrintColourString_Loop</a> until the whole row is done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="74cc"></span>
+<div class="comments">
+<div class="paragraph">
+Now set up for printing the message.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="74cc"></span>74CC</td>
 <td class="instruction">LD B,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=20 (counter of number of characters in string).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 20 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,7 +188,7 @@ Given an attribute value and a pointer to a string of 20 bytes, this routine wil
 <td class="asm-label"></td>
 <td class="address-1"><span id="74cf"></span>74CF</td>
 <td class="instruction">LD DE,$50E0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE'</span>=50E0 (footer screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at 50E0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -205,8 +218,8 @@ Next: <a href="74D3.html">74D3</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/29891.html">Switch to decimal</a>.</div>

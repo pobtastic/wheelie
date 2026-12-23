@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -101,7 +101,7 @@ Next: <a href="73F1.html">73F1</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Input method; used by the routine at <a href="6B48.html">GetControls</a>.
+The input method for demo mode, which <a href="6B48.html">GetControls</a> jumps to.
 </div>
 </div>
 </td>
@@ -207,7 +207,7 @@ Any input jumps back to the start screen.
 <span id="73d1"></span>
 <div class="comments">
 <div class="paragraph">
-Randomly send controls for the game.
+Randomly send controls for the game. Up and down are picked at random, which chooses the route.
 </div>
 </div>
 </td>
@@ -222,12 +222,13 @@ Randomly send controls for the game.
 <td class="asm-label"></td>
 <td class="address-1"><span id="73d4"></span>73D4</td>
 <td class="instruction">AND %00001100</td>
-<td class="comment-1" rowspan="2">Ensure the random number is either 04, 08 or 0C.</td>
+<td class="comment-1" rowspan="1">Keep only bits 2-3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73d6"></span>73D6</td>
 <td class="instruction">JR Z,<a href="73B7.html#73d1">DemoModeControls</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="73B7.html#73d1">DemoModeControls</a> if neither bit is set, so that the random number is either 04, 08 or 0C.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -236,16 +237,26 @@ Randomly send controls for the game.
 <td class="comment-1" rowspan="1">Flip bits 2-3 so 04 becomes 08, 08 becomes 04 and 0C becomes 00.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="73da"></span>
+<div class="comments">
+<div class="paragraph">
+Left and right control the speed. The last byte of each terrain section holds the speed to aim for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73da"></span>73DA</td>
 <td class="instruction">LD HL,($7831)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="7831.html">7831</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the current terrain section, using *<a href="7831.html">TerrainSectionPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73dd"></span>73DD</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="3">Increment <span class="register">L</span> by three.</td>
+<td class="comment-1" rowspan="3">Move to the speed which demo mode aims for.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -261,55 +272,74 @@ Randomly send controls for the game.
 <td class="asm-label"></td>
 <td class="address-1"><span id="73e0"></span>73E0</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Keep the up and down controls in <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73e1"></span>73E1</td>
 <td class="instruction">LD A,($7822)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="7822.html">Speed</a>.</td>
+<td class="comment-1" rowspan="2">Compare the player's speed from *<a href="7822.html">Speed</a> with the speed to aim for.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73e4"></span>73E4</td>
 <td class="instruction">CP (HL)</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73e5"></span>73E5</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Start with 00, for neither left nor right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73e7"></span>73E7</td>
-<td class="instruction">JR Z,<a href="73B7.html#73ef">DemoModeInput_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="73B7.html#73ef">DemoModeInput_1</a> if <span class="register">A</span> was equal to *<span class="register">HL</span> on line <a href="73B7.html#73e4">73E4</a>.</td>
+<td class="instruction">JR Z,<a href="73B7.html#73ef">DemoModeControls_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="73B7.html#73ef">DemoModeControls_Return</a> if the player is already at this speed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73e9"></span>73E9</td>
-<td class="instruction">JR C,<a href="73B7.html#73ed">DemoModeInput_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="73B7.html#73ed">DemoModeInput_0</a> if <span class="register">A</span> was lower than *<span class="register">HL</span> on line <a href="73B7.html#73e4">73E4</a>.</td>
+<td class="instruction">JR C,<a href="73B7.html#73ed">DemoModeControls_FlipDirection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="73B7.html#73ed">DemoModeControls_FlipDirection</a> if the player's speed is lower than this.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="73eb"></span>73EB</td>
 <td class="instruction">LD A,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=03.</td>
+<td class="comment-1" rowspan="1">Start with 03 instead.</td>
 </tr>
 <tr>
-<td class="asm-label">DemoModeInput_0</td>
+<td class="routine-comment" colspan="5">
+<span id="73ed"></span>
+<div class="comments">
+<div class="paragraph">
+This gives 01 (right) if the speed is too low, or 02 (left) if it's too high.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DemoModeControls_FlipDirection</td>
 <td class="address-2"><span id="73ed"></span>73ED</td>
 <td class="instruction">XOR %00000001</td>
-<td class="comment-1" rowspan="1">Flip bits 0.</td>
+<td class="comment-1" rowspan="1">Flip bit 0.</td>
 </tr>
 <tr>
-<td class="asm-label">DemoModeInput_1</td>
+<td class="routine-comment" colspan="5">
+<span id="73ef"></span>
+<div class="comments">
+<div class="paragraph">
+Both of the choices have been made.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DemoModeControls_Return</td>
 <td class="address-2"><span id="73ef"></span>73EF</td>
 <td class="instruction">OR D</td>
-<td class="comment-1" rowspan="1">Set the bits from <span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">Add the up and down controls.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -330,8 +360,8 @@ Next: <a href="73F1.html">73F1</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../dec/asm/29623.html">Switch to decimal</a>.</div>

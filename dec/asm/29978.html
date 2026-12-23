@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -100,6 +100,26 @@ Next: <a href="30005.html">30005</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Gives the player points for jumping over a hump. The points depend on which terrain block the hump is part of. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Terrain Block</th>
+<th colspan="1" rowspan="1">Points</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">38 or 39</td>
+<td class="centre" colspan="1" rowspan="1">0017</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">54</td>
+<td class="centre" colspan="1" rowspan="1">0001</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">71 or 72</td>
+<td class="centre" colspan="1" rowspan="1">0008</td>
+</tr>
+</table>
+</div>
 </div>
 </td>
 </tr>
@@ -107,25 +127,25 @@ Next: <a href="30005.html">30005</a>
 <td class="asm-label">Handler_HumpJump</td>
 <td class="address-2"><span id="29978"></span>29978</td>
 <td class="instruction">LD HL,(30766)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="30766.html">LevelProgressPointer</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the player's level position from *<a href="30766.html">LevelProgressPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29981"></span>29981</td>
 <td class="instruction">LD DE,17</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0017.</td>
+<td class="comment-1" rowspan="1">Start with 0017 points.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29984"></span>29984</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the terrain block that the player is on.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29985"></span>29985</td>
 <td class="instruction">CP 40</td>
-<td class="comment-1" rowspan="2">Jump to <a href="29978.html#29997">HumpJumpAwardScore</a> if <span class="register">A</span> is lower than 40.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="29978.html#29997">HumpJumpAwardScore</a> if this is lower than block 40.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -136,32 +156,32 @@ Next: <a href="30005.html">30005</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29989"></span>29989</td>
 <td class="instruction">CP 70</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 70.</td>
+<td class="comment-1" rowspan="1">Compare the terrain block with 70.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29991"></span>29991</td>
 <td class="instruction">LD E,8</td>
-<td class="comment-1" rowspan="1">Alter awarded score to 0008.</td>
+<td class="comment-1" rowspan="1">Change this to 0008 points. This doesn't affect the flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29993"></span>29993</td>
 <td class="instruction">JR NC,<a href="29978.html#29997">HumpJumpAwardScore</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="29978.html#29997">HumpJumpAwardScore</a> if <span class="register">A</span> was higher than 70 (on line <a href="29978.html#29989">29989</a>).</td>
+<td class="comment-1" rowspan="1">Jump to <a href="29978.html#29997">HumpJumpAwardScore</a> if this is block 70 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="29995"></span>29995</td>
 <td class="instruction">LD E,1</td>
-<td class="comment-1" rowspan="1">Alter awarded score to 0001.</td>
+<td class="comment-1" rowspan="1">Change this to 0001 points.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="29997"></span>
 <div class="comments">
 <div class="paragraph">
-Award the score.
+Award the points.
 </div>
 </div>
 </td>
@@ -170,7 +190,7 @@ Award the score.
 <td class="asm-label">HumpJumpAwardScore</td>
 <td class="address-2"><span id="29997"></span>29997</td>
 <td class="instruction">LD HL,(30788)</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>=*<a href="30788.html">Score</a>+<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="3">Add the points to *<a href="30788.html">Score</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -181,7 +201,6 @@ Award the score.
 <td class="asm-label"></td>
 <td class="address-1"><span id="30001"></span>30001</td>
 <td class="instruction">LD (30788),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="30788.html">Score</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -202,8 +221,8 @@ Next: <a href="30005.html">30005</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/751A.html">Switch to hexadecimal</a>.</div>

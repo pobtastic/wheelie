@@ -75,12 +75,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -103,6 +103,9 @@ Next: <a href="26011.html">26011</a>
 <div class="paragraph">
 Used by the routines at <a href="26012.html">ScrollPlayarea_Left</a> and <a href="26192.html">ScrollPlayarea_Right</a>.
 </div>
+<div class="paragraph">
+Fetches the column of terrain patterns which is about to scroll on to the screen.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -112,14 +115,45 @@ Used by the routines at <a href="26012.html">ScrollPlayarea_Left</a> and <a href
 <td class="register">A</td>
 <td class="register-desc">Scroll phase</td>
 </tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Direction: 1 for left, or 255 for right</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Position in the level of the terrain block at the top of the column</td>
+</tr>
 </table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">DE'</td>
+<td class="register-desc">Points to the pattern for the top row of the playarea</td>
+</tr>
+<tr>
+<td class="register">B'</td>
+<td class="register-desc">Number of character rows in the playarea</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25956"></span>
+<div class="comments">
+<div class="paragraph">
+Each terrain block has 8 columns of 4 patterns, and the scroll phase picks the column.
+</div>
+</div>
 </td>
 </tr>
 <tr>
 <td class="asm-label">PrepareScrollData</td>
 <td class="address-2"><span id="25956"></span>25956</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="3"><span class="register">C</span>=<span class="register">A</span>*4.</td>
+<td class="comment-1" rowspan="3">Store the scroll phase * 4 in <span class="register">C</span>, for the position of the column within the block.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -141,13 +175,23 @@ Used by the routines at <a href="26012.html">ScrollPlayarea_Left</a> and <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="25960"></span>25960</td>
 <td class="instruction">LD BC,1535</td>
-<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 5 (the 255 in <span class="register">C</span> isn't used).</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B'</span> of 5 terrain blocks. <span class="register">C'</span> is set to 255, so that the copying below never changes <span class="register">B'</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25963"></span>25963</td>
 <td class="instruction">LD DE,30720</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="30720.html">30720</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at <a href="30720.html">ScrollData</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25966"></span>
+<div class="comments">
+<div class="paragraph">
+Find the data for this terrain block, which is <a href="32768.html">Graphics_Terrain</a> + (block * 32) + the position of the column.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">PrepareScrollData_Loop</td>
@@ -159,19 +203,19 @@ Used by the routines at <a href="26012.html">ScrollPlayarea_Left</a> and <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="25967"></span>25967</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1">Read the index byte.</td>
+<td class="comment-1" rowspan="1">Fetch the terrain block.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25968"></span>25968</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Move to the next byte.</td>
+<td class="comment-1" rowspan="1">Move down one row in the level.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25969"></span>25969</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="3">Rotate the index byte right three times to extract the address components.</td>
+<td class="comment-1" rowspan="3">Rotate the block number right three times. This is the same as multiplying it by 32, but with the high and low bytes swapped around.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -187,19 +231,19 @@ Used by the routines at <a href="26012.html">ScrollPlayarea_Left</a> and <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="25972"></span>25972</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1">Copy the result to <span class="register">L</span>.</td>
+<td class="comment-1" rowspan="1">Keep a copy of this in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25973"></span>25973</td>
 <td class="instruction">AND %00011111</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4, which are the high byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25975"></span>25975</td>
 <td class="instruction">ADD A,128</td>
-<td class="comment-1" rowspan="2">Add 128 to form the high byte of the graphics address in <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Add the high byte of <a href="32768.html">Graphics_Terrain</a>, and store this in <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -210,31 +254,31 @@ Used by the routines at <a href="26012.html">ScrollPlayarea_Left</a> and <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="25978"></span>25978</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1">Restore the rotated value.</td>
+<td class="comment-1" rowspan="1">Fetch the copy of the rotated block number.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25979"></span>25979</td>
 <td class="instruction">AND %11100000</td>
-<td class="comment-1" rowspan="1">Keep only bits 5-7.</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7, which are the low byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25981"></span>25981</td>
 <td class="instruction">ADD A,C</td>
-<td class="comment-1" rowspan="1">Add the scroll offset from <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Add the position of the column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25982"></span>25982</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1">Complete the graphics address in <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Store this in <span class="register">L</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25983"></span>25983</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash the graphics address on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the data address on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -246,13 +290,13 @@ Used by the routines at <a href="26012.html">ScrollPlayarea_Left</a> and <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="25985"></span>25985</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore the graphics address from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the data address from the stack into <span class="register">HL'</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25986"></span>25986</td>
 <td class="instruction">LDI</td>
-<td class="comment-1" rowspan="4">Copy 4 bytes from the graphics line to the destination.</td>
+<td class="comment-1" rowspan="4">Copy the 4 patterns for this column to the buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -273,49 +317,57 @@ Used by the routines at <a href="26012.html">ScrollPlayarea_Left</a> and <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="25994"></span>25994</td>
 <td class="instruction">DJNZ <a href="25956.html#25966">PrepareScrollData_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="25956.html#25966">PrepareScrollData_Loop</a> until all the rows have been copied.</td>
+<td class="comment-1" rowspan="1">Decrease the terrain block counter by one and loop back to <a href="25956.html#25966">PrepareScrollData_Loop</a> until the whole column has been copied.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="25996"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">DE'</span> now points to <a href="30740.html">ScrollCount</a>, so keep track of this scroll for <a href="26601.html">DrawPlayarea</a>.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25996"></span>25996</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="3">Add one to *<a href="30740.html">ScrollCount</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25997"></span>25997</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25998"></span>25998</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25999"></span>25999</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to <a href="30741.html">ScrollDirectionTotal</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26000"></span>26000</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the total.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26001"></span>26001</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26002"></span>26002</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Add the direction.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -327,25 +379,35 @@ Used by the routines at <a href="26012.html">ScrollPlayarea_Left</a> and <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="26004"></span>26004</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Write the total back to *<a href="30741.html">ScrollDirectionTotal</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="26005"></span>
+<div class="comments">
+<div class="paragraph">
+The playarea is only 16 rows tall, so skip the first two of the 20 patterns.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26005"></span>26005</td>
 <td class="instruction">LD E,2</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=2.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE'</span> at <a href="30720.html#30722">ScrollData_VisibleRows</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26007"></span>26007</td>
 <td class="instruction">LD B,16</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=16.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B'</span> of 16 character rows.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26009"></span>26009</td>
 <td class="instruction">EXX</td>
-<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -366,8 +428,8 @@ Next: <a href="26011.html">26011</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/6564.html">Switch to hexadecimal</a>.</div>
