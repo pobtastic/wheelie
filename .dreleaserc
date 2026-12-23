@@ -1,5 +1,7 @@
 # Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 GAME=wheelie
-SRCFILES=$(echo wheelie.skool {wheelie,analytics,bases,changelog,data,pages,pokes,sound}.ref {wheelie,dark,wide}.css)
-SKOOL2BINOPTS="-i -S 27934"
-WAVCONVERT="dead.wav ghostrider-finished.wav level-complete.wav out-of-fuel.wav race-is-on.wav"
+SRCFILES=$(echo wheelie.skool {wheelie,analytics,bases,changelog,data,graphics,locations,pokes,sounds}.ref wheelie.css {openseadragon.min,level-map}.js COPYING)
+DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"
+HEXCONFIG="-H -a --ini ListRefs=2 -T dark -T wide"
+SKOOL2BINOPTS="-i -S 23296"
+WAVCONVERT="brakes.wav crash.wav dead.wav engine.wav ghostrider-finished.wav level-complete.wav out-of-fuel.wav race-is-on.wav"

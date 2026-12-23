@@ -5,18 +5,19 @@
 ;
 ; To build the HTML disassembly, run these commands:
 ;   tap2sna.py @wheelie.t2s
-;   sna2skool.py -H -c sources/wheelie.ctl Wheelie.z80 > sources/wheelie.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/wheelie.ctl Wheelie.z80 > sources/wheelie.skool
 ;   skool2html.py -H sources/wheelie.skool -T dark -T wide -toOa
 
 [Config]
 Expand=#INCLUDE(Expand)
-RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;pages.ref;pokes.ref;sound.ref
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
 GameDir=wheelie
 
 [Game]
 Game=Wheelie
-Logo=#SCR$01,$00,$00,$20,$08,$A900,$B100(/images/logo)
-Copyright=&copy; 1983 Microsphere<br />&copy; 2026 ArcadeGeek LTD.
+Logo=#LOGO0,0(logo)
+Release=Wheelie RAM disassembly (work in progress) 20261223
+Copyright=&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/wheelie/
 Canonical=https://skoolkit.arcadegeek.co.uk/wheelie/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/wheelie/
@@ -26,7 +27,7 @@ AddressAnchor={address#IF({base}==16)(:04x)}
 StyleSheet=wheelie.css;skoolkit.css;skoolkit-dark.css
 
 [PageHeaders]
-GameIndex=The complete <> RAM disassembly (work in progress)
+GameIndex=The complete<>RAM disassembly (work in progress)
 
 [Index]
 MemoryMaps
@@ -34,57 +35,124 @@ Graphics
 DataTables
 Reference
 
-[Index:Graphics:Graphics and Sounds]
-Pages
-Sound
+[Index:Graphics:Graphics And Sounds]
+Graphics
+LevelMap
+Locations
+Sounds
 
-[Links]
-Pages=[Pages]
+[Links+]
+Graphics=[Graphics]
+LevelMap=[Level Map]
+Locations=[Level Sections]
+Sounds=[Sounds]
 
-[Page:Pages]
-SectionPrefix=Pages
+[Page:Graphics]
+SectionPrefix=Graphics
 
-[Paths]
-Pages=graphics/pages.html
-Sound=sound/sound.html
+[Page:LevelMap]
+JavaScript=openseadragon.min.js;level-map.js
+PageContent=#INCLUDE(LevelMap)
+
+[Page:Locations]
+SectionPrefix=Location
+
+[Page:Sounds]
+SectionPrefix=Audio
+
+[Paths+]
+Graphics=graphics/graphics.html
+LevelMap=graphics/map.html
+Locations=graphics/locations.html
+Sounds=sound/sounds.html
+
+[Titles+]
+LevelMap=Level Map
+Locations=Level Sections
+
+[PageHeaders+]
+LevelMap=Level Map
+Locations=Level Sections
+
+[LevelMap]
+<p>
+An example of each level, with the objects in their starting positions. The
+levels don't have a fixed layout: #R$6500 builds a new one each time, so these
+won't match a real game.
+</p>
+<p>
+Every level has #N$0C sections. The first and last are always the same, and
+the #N$0A in between are picked at random from the ones on the
+<a href="locations.html">Level Sections</a> page. The obstacles are picked at
+random by #R$64AA. The level number only changes the name and the objects,
+which come from #R$E600.
+</p>
+#HTML(<div class="level-map-viewer" id="level-map-viewer"></div>)
+<p class="level-map-hint">Drag to move. Scroll or pinch to zoom.</p>
 
 [Expand]
-#DEF(#TILE(a) #UDG($C500+#PEEK($a)) )
-#DEF(#TILES(a,w,h) #FOR(0,$h-1)(r,{ #FOR(0,$w-1)(c,#TILE($a+$r*$w+$c), | ) } ))
+; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+#DEF(#LOGO(dark,trans)(fname)
+  #SCR$01,$00,$00,$20,$08,$A900,$B100({ImagePath}/$fname)
+)
 
-#DEF(#COLOUR(id)
-  #LET(ink=$id&$07)#IF({ink}>=$00)(INK:
-    #MAP({ink})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE)),
-  #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:
-    #MAP({paper})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE))
-  #LET(bright=$id&$40)#IF({bright}>$00)((BRIGHT))
-  #LET(flash=$id&$80)#IF({flash}>$00)(FLASH: ON))
+; Draws terrain blocks from the pattern numbers at $8000. #TERRAINPOKE builds
+; block n at character position x,y of a picture w characters wide, using the
+; display file as workspace (with the attributes at $4800). Only every other
+; pixel line is drawn, as in the game, and the colours follow the rules at $6700.
+#DEF(#TERRAINPOKE(n,x,y,w)
+  #FOR(0,3)(ii,#FOR(0,3)(jj,
+    #LET(pp=#PEEK($8000+32*$n+8*ii+4+jj))
+    #POKES($4800+($y+jj)*$w+$x+ii,#IF({pp}<15||{pp}>143)(4,#IF({pp}<61)(5,#IF({pp}<81)(6,#IF({pp}<111)(2,3)))))
+    #FOR(0,3)(kk,#POKES($4000+8*(($y+jj)*$w+$x+ii)+2*kk,(#PEEK($7C00+4*#PEEK($8000+32*$n+8*ii+jj)+kk)&15)*16+(#PEEK($7C00+4*{pp}+kk)&15))))))
 
-#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(
-  UNKNOWN,
-  0:BLACK,
-  1:BLUE,
-  2:RED,
-  3:MAGENTA,
-  4:GREEN,
-  5:CYAN,
-  6:YELLOW,
-  7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+; A single terrain pattern: four pixels wide, using every other pixel line.
+#DEF(#TERRAINPATTERN(n,ink)
+  #PUSHS #POKES$4000,0,8
+  #FOR(0,3)(kk,#POKES($4000+2*kk,(#PEEK($7C00+4*$n+kk)&15)*16))
+  #UDGARRAY1,$ink,4($4000){0,0,16,32}(terrain-pattern-$n) #POPS)
+
+; A single terrain block.
+#DEF(#TERRAIN(n)
+  #PUSHS #POKES$4000,0,128 #TERRAINPOKE($n,0,0,4)
+  #UDGARRAY4,scale=2($4000-$4078-8)[$4800-$480F-1](terrain-$n) #POPS)
+
+; A level section join: three columns of four terrain blocks.
+#DEF(#TERRAINJOIN(n)
+  #PUSHS #POKES$4000,0,1536
+  #FOR(0,2)(cc,#FOR(0,3)(rr,#TERRAINPOKE(#PEEK($B400+12*$n+4*cc+rr),4*cc,4*rr,12)))
+  #UDGARRAY12,scale=2($4000-$45F8-8)[$4800-$48BF-1](level-section-join-$n) #POPS)
+
+; A sprite, drawn by the game's own routine at $692C on an empty screen. The
+; picture is the w x h character area at x,y.
+#DEF(#SPRITE(id,ink,row,x,y,w,h)(fname)
+  #PUSHS #POKES$4000,0,6912
+  #SIM(start=$6B40,stop=$6B43,a=$id,bc=$ink,de=$row*256+12,sp=$5FF0)
+  #SCR4,$x,$y,$w,$h($fname) #POPS)
+
+; One bounce of an object, following the rules at $716E. The height is in half
+; rows, and odd heights use the sprite which is drawn half a row higher.
+#DEF(#BOUNCE(id,ink,bee,x,y,w,h)(fname)
+  #FOR(0,13)(qq,
+    #LET(d=13-qq)
+    #IF($bee)(#LET(up=#IF({d}<6)({d},({d}&3)+2)),#LET(up=#IF({d}<8)({d},14-{d})))
+    #SPRITE($id+2*({up}&1),$ink,8-{up}/2,$x,$y,$w,$h)(*$fname-qq))
+  #FRAMES#((#FOR(0,13)||qq|$fname-qq,8|;||))($fname))
+
+; One of the terrain objects at $B46C, with solid ground on either side of the
+; blocks on the row below.
+#DEF(#TERRAINOBJECT(addr,rows)(fname)
+  #PUSHS #POKES$4000,0,1024
+  #FOR(0,3)(cc,#TERRAINPOKE(#PEEK($addr+cc),4*cc,0,16))
+  #IF($rows>1)(#FOR(0,3)(cc,#TERRAINPOKE(#IF(cc==1||cc==2)(#PEEK($addr+3+cc),0),4*cc,4,16)))
+  #UDGARRAY16,scale=2($4000-($4000+128*($rows*4-1)+120)-8)[$4800-($4800+64*$rows-1)-1]($fname) #POPS)
+
+; The carousel at $78E0, with its middle two columns turned n times.
+#DEF(#CAROUSEL(n)
+  #PUSHS
+  #FOR(0,7)(ll,
+    #LET(mid=256*#PEEK($78E1+4*ll)+#PEEK($78E2+4*ll))
+    #LET(mid=({mid}*2**(4*$n))%65535)
+    #POKES($78E1+4*ll,({mid}/256))#POKES($78E2+4*ll,({mid}&255)))
+  #UDGARRAY4,attr=$06,scale=4,step=4($78E0-$78E3)(*carousel-$n)
+  #POPS)
