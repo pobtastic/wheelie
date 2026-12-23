@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
-"""Render Wheelie's level sections, and an example of each level.
+"""Render an example of each of Wheelie's levels.
 
 The sections are stored at $8960. Every level starts and finishes with the
 first one, and $6500 picks the rest at random. There's no fixed map of a
@@ -11,8 +11,7 @@ The terrain is drawn from the pattern numbers at $8000 and the patterns at
 $7C00, with the colours chosen in the same way as $6700. The objects are
 drawn by the game's own routine at $716E, in their starting positions.
 
-Writes section-01.png to section-33.png (in "locations"), then level-map.dzi
-plus PNG tiles, into each images directory.
+Writes level-map.dzi plus PNG tiles into each images directory.
 """
 import argparse
 import math
@@ -27,11 +26,8 @@ from skoolkit.simulator import Simulator
 from skoolkit.snapshot import get_snapshot
 
 NAME = 'level-map'
-SECTION_DIR = 'locations'
 TILE_SIZE = 512
 
-SECTIONS = 0x8960
-SECTION_COUNT = 33
 LEVEL_BUFFER = 0x9E00
 OBJECTS = 0xFA00
 LEVEL_NAMES = 0xBBA0
@@ -124,12 +120,6 @@ class Terrain:
                 self.blocks[number] = draw_block(self.memory, number)
         return np.vstack([np.hstack([self.blocks[n] for n in row])
                           for row in rows])
-
-
-def section_rows(memory, index):
-    base = SECTIONS + index * ROWS * COLUMNS
-    return [memory[base + r * COLUMNS:base + (r + 1) * COLUMNS]
-            for r in range(ROWS)]
 
 
 def level_rows(memory):
@@ -237,14 +227,6 @@ def compose(memory, terrain):
     return Image.fromarray(canvas)
 
 
-def write_sections(memory, terrain, dest):
-    folder = os.path.join(dest, SECTION_DIR)
-    os.makedirs(folder, exist_ok=True)
-    for index in range(SECTION_COUNT):
-        image = Image.fromarray(terrain.draw(section_rows(memory, index)))
-        image.save(os.path.join(folder, 'section-%02d.png' % (index + 1)))
-
-
 def write_dzi(image, dest):
     width, height = image.size
     max_level = math.ceil(math.log2(max(width, height)))
@@ -279,7 +261,7 @@ def write_dzi(image, dest):
 
 def main(argv):
     parser = argparse.ArgumentParser(
-        description="Render Wheelie's level sections and Deep Zoom map.")
+        description="Render Wheelie's Deep Zoom level map.")
     parser.add_argument('snapshot', help='Wheelie Z80/SNA snapshot')
     parser.add_argument('dest', nargs='+',
                         help='HTML images directory (repeat to copy)')
@@ -293,9 +275,8 @@ def main(argv):
 
     for dest in args.dest:
         os.makedirs(dest, exist_ok=True)
-        write_sections(memory, terrain, dest)
         tiles = write_dzi(image, dest)
-    print('wrote %d sections and %d tiles' % (SECTION_COUNT, tiles), flush=True)
+    print('wrote %d tiles' % tiles, flush=True)
 
 
 if __name__ == '__main__':
