@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wheelie: Data at 55245</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Wheelie: Data at 55245. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Data at 55245" />
+<meta property="og:description" content="Wheelie: Data at 55245. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/55245.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/asm/55245.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Wheelie: Data at 55245",
+"name": "Wheelie: Data at 55245",
+"description": "Wheelie: Data at 55245. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Wheelie",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/55245.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Wheelie"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 55245"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/55245.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../wheelie.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55105.html">55105</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55245">Map</a></td>
+<td class="next">
+Next: <a href="55369.html">55369</a>
+</td>
+</tr>
+</table>
+<div class="description">55245: Graphics: Wheel (Right)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+See <a href="50432.html">Graphics_Bee_Right</a> for the format.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55245"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 147: a wheel moving right. Sprite 179 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-93" src="../../images/scr/sprite-93.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Wheel_Right</td>
+<td class="address-1"><span id="55245"></span>55245</td>
+<td class="instruction">DEFB 0,254</td>
+<td class="comment-1" rowspan="1">Column 1: move up 2 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55247"></span>55247</td>
+<td class="instruction">DEFB 0,7,8,16,18,16,8,7</td>
+<td class="comment-1" rowspan="1"><img alt="udg55247_69x4" src="../../images/udgs/udg55247_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55255"></span>55255</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55256"></span>55256</td>
+<td class="instruction">DEFB 1,0</td>
+<td class="comment-1" rowspan="1">Column 2: move right 1 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55258"></span>55258</td>
+<td class="instruction">DEFB 0,0,128,64,64,64,128,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg55258_69x4" src="../../images/udgs/udg55258_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55266"></span>55266</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55267"></span>55267</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55268"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 148: a wheel moving right, half a column further right. Sprite 180 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-94" src="../../images/scr/sprite-94.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Wheel_Right_HalfColumn</td>
+<td class="address-1"><span id="55268"></span>55268</td>
+<td class="instruction">DEFB 0,254</td>
+<td class="comment-1" rowspan="1">Column 1: move up 2 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55270"></span>55270</td>
+<td class="instruction">DEFB 0,0,0,1,1,1,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg55270_69x4" src="../../images/udgs/udg55270_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55278"></span>55278</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55279"></span>55279</td>
+<td class="instruction">DEFB 1,0</td>
+<td class="comment-1" rowspan="1">Column 2: move right 1 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55281"></span>55281</td>
+<td class="instruction">DEFB 0,112,136,4,36,4,136,112</td>
+<td class="comment-1" rowspan="1"><img alt="udg55281_69x4" src="../../images/udgs/udg55281_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55289"></span>55289</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55290"></span>55290</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55291"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 149: a wheel moving right, half a row higher. Sprite 181 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-95" src="../../images/scr/sprite-95.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Wheel_Right_HalfRow</td>
+<td class="address-1"><span id="55291"></span>55291</td>
+<td class="instruction">DEFB 0,253</td>
+<td class="comment-1" rowspan="1">Column 1: move up 3 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55293"></span>55293</td>
+<td class="instruction">DEFB 0,0,0,0,0,7,8,16</td>
+<td class="comment-1" rowspan="1"><img alt="udg55293_69x4" src="../../images/udgs/udg55293_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55301"></span>55301</td>
+<td class="instruction">DEFB 18,16,8,7,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg55301_69x4" src="../../images/udgs/udg55301_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55309"></span>55309</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55310"></span>55310</td>
+<td class="instruction">DEFB 1,255</td>
+<td class="comment-1" rowspan="1">Column 2: move right 1 column and up 1 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55312"></span>55312</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,128</td>
+<td class="comment-1" rowspan="1"><img alt="udg55312_69x4" src="../../images/udgs/udg55312_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55320"></span>55320</td>
+<td class="instruction">DEFB 64,64,128,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg55320_69x4" src="../../images/udgs/udg55320_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55328"></span>55328</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55329"></span>55329</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55330"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 150: a wheel moving right, half a row higher and half a column further right. Sprite 182 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-96" src="../../images/scr/sprite-96.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Wheel_Right_HalfRow_HalfColumn</td>
+<td class="address-1"><span id="55330"></span>55330</td>
+<td class="instruction">DEFB 0,253</td>
+<td class="comment-1" rowspan="1">Column 1: move up 3 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55332"></span>55332</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,1</td>
+<td class="comment-1" rowspan="1"><img alt="udg55332_69x4" src="../../images/udgs/udg55332_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55340"></span>55340</td>
+<td class="instruction">DEFB 1,1,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg55340_69x4" src="../../images/udgs/udg55340_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55348"></span>55348</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55349"></span>55349</td>
+<td class="instruction">DEFB 1,255</td>
+<td class="comment-1" rowspan="1">Column 2: move right 1 column and up 1 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55351"></span>55351</td>
+<td class="instruction">DEFB 0,0,0,0,0,112,136,4</td>
+<td class="comment-1" rowspan="1"><img alt="udg55351_69x4" src="../../images/udgs/udg55351_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55359"></span>55359</td>
+<td class="instruction">DEFB 36,4,136,112,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg55359_69x4" src="../../images/udgs/udg55359_69x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55367"></span>55367</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55368"></span>55368</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55105.html">55105</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55245">Map</a></td>
+<td class="next">
+Next: <a href="55369.html">55369</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
+<div><a href="../../asm/D7CD.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

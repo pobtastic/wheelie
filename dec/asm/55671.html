@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wheelie: Data at 55671</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Wheelie: Data at 55671. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Data at 55671" />
+<meta property="og:description" content="Wheelie: Data at 55671. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/55671.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/asm/55671.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Wheelie: Data at 55671",
+"name": "Wheelie: Data at 55671",
+"description": "Wheelie: Data at 55671. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Wheelie",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/55671.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Wheelie"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 55671"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/55671.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../wheelie.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55593.html">55593</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55671">Map</a></td>
+<td class="next">
+Next: <a href="55841.html">55841</a>
+</td>
+</tr>
+</table>
+<div class="description">55671: Graphics: Ghostrider</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+See <a href="50432.html">Graphics_Bee_Right</a> for the format.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55671"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 0: the ghostrider. Sprite 189 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-00" src="../../images/scr/sprite-00.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Ghostrider</td>
+<td class="address-1"><span id="55671"></span>55671</td>
+<td class="instruction">DEFB 1,255</td>
+<td class="comment-1" rowspan="1">Column 1: move right 1 column and up 1 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55673"></span>55673</td>
+<td class="instruction">DEFB 0,0,0,0,32,96,192,192</td>
+<td class="comment-1" rowspan="1"><img alt="udg55673_68x4" src="../../images/udgs/udg55673_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55681"></span>55681</td>
+<td class="instruction">DEFB 192,0,128,240,64,64,128,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg55681_68x4" src="../../images/udgs/udg55681_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55689"></span>55689</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55690"></span>55690</td>
+<td class="instruction">DEFB 255,254</td>
+<td class="comment-1" rowspan="1">Column 2: move left 1 column and up 2 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55692"></span>55692</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,12,2</td>
+<td class="comment-1" rowspan="1"><img alt="udg55692_68x4" src="../../images/udgs/udg55692_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55700"></span>55700</td>
+<td class="instruction">DEFB 226,218,41,19,139,253,25,195</td>
+<td class="comment-1" rowspan="1"><img alt="udg55700_68x4" src="../../images/udgs/udg55700_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55708"></span>55708</td>
+<td class="instruction">DEFB 63,199,72,223,62,16,8,7</td>
+<td class="comment-1" rowspan="1"><img alt="udg55708_68x4" src="../../images/udgs/udg55708_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55716"></span>55716</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55717"></span>55717</td>
+<td class="instruction">DEFB 255,255</td>
+<td class="comment-1" rowspan="1">Column 3: move left 1 column and up 1 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55719"></span>55719</td>
+<td class="instruction">DEFB 31,35,70,80,179,165,74,205</td>
+<td class="comment-1" rowspan="1"><img alt="udg55719_68x4" src="../../images/udgs/udg55719_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55727"></span>55727</td>
+<td class="instruction">DEFB 58,245,58,7,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg55727_68x4" src="../../images/udgs/udg55727_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55735"></span>55735</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55736"></span>55736</td>
+<td class="instruction">DEFB 255,255</td>
+<td class="comment-1" rowspan="1">Column 4: move left 1 column and up 1 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55738"></span>55738</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,1,62</td>
+<td class="comment-1" rowspan="1"><img alt="udg55738_68x4" src="../../images/udgs/udg55738_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55746"></span>55746</td>
+<td class="instruction">DEFB 7,58,69,142,146,130,68,56</td>
+<td class="comment-1" rowspan="1"><img alt="udg55746_68x4" src="../../images/udgs/udg55746_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55754"></span>55754</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55755"></span>55755</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55756"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 1: the ghostrider, half a column further right. Sprite 190 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-01" src="../../images/scr/sprite-01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Ghostrider_HalfColumn</td>
+<td class="address-1"><span id="55756"></span>55756</td>
+<td class="instruction">DEFB 1,254</td>
+<td class="comment-1" rowspan="1">Column 1: move right 1 column and up 2 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55758"></span>55758</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,192,32</td>
+<td class="comment-1" rowspan="1"><img alt="udg55758_68x4" src="../../images/udgs/udg55758_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55766"></span>55766</td>
+<td class="instruction">DEFB 32,160,144,48,178,214,156,60</td>
+<td class="comment-1" rowspan="1"><img alt="udg55766_68x4" src="../../images/udgs/udg55766_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55774"></span>55774</td>
+<td class="instruction">DEFB 252,112,136,255,228,4,136,112</td>
+<td class="comment-1" rowspan="1"><img alt="udg55774_68x4" src="../../images/udgs/udg55774_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55782"></span>55782</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55783"></span>55783</td>
+<td class="instruction">DEFB 255,255</td>
+<td class="comment-1" rowspan="1">Column 2: move left 1 column and up 1 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55785"></span>55785</td>
+<td class="instruction">DEFB 254,61,194,1,56,95,161,220</td>
+<td class="comment-1" rowspan="1"><img alt="udg55785_68x4" src="../../images/udgs/udg55785_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55793"></span>55793</td>
+<td class="instruction">DEFB 163,92,164,125,3,1,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg55793_68x4" src="../../images/udgs/udg55793_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55801"></span>55801</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55802"></span>55802</td>
+<td class="instruction">DEFB 255,255</td>
+<td class="comment-1" rowspan="1">Column 3: move left 1 column and up 1 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55804"></span>55804</td>
+<td class="instruction">DEFB 1,2,4,5,11,10,20,236</td>
+<td class="comment-1" rowspan="1"><img alt="udg55804_68x4" src="../../images/udgs/udg55804_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55812"></span>55812</td>
+<td class="instruction">DEFB 115,175,83,224,32,32,64,128</td>
+<td class="comment-1" rowspan="1"><img alt="udg55812_68x4" src="../../images/udgs/udg55812_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55820"></span>55820</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55821"></span>55821</td>
+<td class="instruction">DEFB 255,255</td>
+<td class="comment-1" rowspan="1">Column 4: move left 1 column and up 1 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55823"></span>55823</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg55823_68x4" src="../../images/udgs/udg55823_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55831"></span>55831</td>
+<td class="instruction">DEFB 0,3,4,8,9,8,4,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg55831_68x4" src="../../images/udgs/udg55831_68x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55839"></span>55839</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55840"></span>55840</td>
+<td class="instruction">DEFB 128</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55593.html">55593</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55671">Map</a></td>
+<td class="next">
+Next: <a href="55841.html">55841</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
+<div><a href="../../asm/D977.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wheelie: Data at C987</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Wheelie: Data at C987. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Data at C987" />
+<meta property="og:description" content="Wheelie: Data at C987. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/C987.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/asm/C987.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Wheelie: Data at C987",
+"name": "Wheelie: Data at C987",
+"description": "Wheelie: Data at C987. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Wheelie",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/C987.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Wheelie"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at C987"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/C987.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../wheelie.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C594.html">C594</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c987">Map</a></td>
+<td class="next">
+Next: <a href="CA1B.html">CA1B</a>
+</td>
+</tr>
+</table>
+<div class="description">C987: Graphics: Bee (Left)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+See <a href="C500.html">Graphics_Bee_Right</a> for the format.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c987"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite DB: a bee facing left. Sprite 60 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-db" src="../images/scr/sprite-db.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Bee_Left</td>
+<td class="address-1"><span id="c987"></span>C987</td>
+<td class="instruction">DEFB $00,$FE</td>
+<td class="comment-1" rowspan="1">Column 01: move up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c989"></span>C989</td>
+<td class="instruction">DEFB $66,$99,$31,$42,$83,$0D,$75,$FE</td>
+<td class="comment-1" rowspan="1"><img alt="udg51593_70x4" src="../images/udgs/udg51593_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c991"></span>C991</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c992"></span>C992</td>
+<td class="instruction">DEFB $FF,$00</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c994"></span>C994</td>
+<td class="instruction">DEFB $00,$00,$01,$01,$07,$0E,$0F,$04</td>
+<td class="comment-1" rowspan="1"><img alt="udg51604_70x4" src="../images/udgs/udg51604_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c99c"></span>C99C</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c99d"></span>C99D</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c99e"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite DC: a bee facing left, half a column further left.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-dc" src="../images/scr/sprite-dc.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Bee_Left_HalfColumn</td>
+<td class="address-1"><span id="c99e"></span>C99E</td>
+<td class="instruction">DEFB $00,$FE</td>
+<td class="comment-1" rowspan="1">Column 01: move up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9a0"></span>C9A0</td>
+<td class="instruction">DEFB $60,$90,$10,$20,$30,$D0,$50,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg51616_70x4" src="../images/udgs/udg51616_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9a8"></span>C9A8</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9a9"></span>C9A9</td>
+<td class="instruction">DEFB $FF,$00</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9ab"></span>C9AB</td>
+<td class="instruction">DEFB $06,$09,$13,$14,$78,$E0,$F7,$4F</td>
+<td class="comment-1" rowspan="1"><img alt="udg51627_70x4" src="../images/udgs/udg51627_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9b3"></span>C9B3</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9b4"></span>C9B4</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c9b5"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite DD: a bee facing left, with its wings down.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-dd" src="../images/scr/sprite-dd.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Bee_Left_WingsDown</td>
+<td class="address-1"><span id="c9b5"></span>C9B5</td>
+<td class="instruction">DEFB $00,$FE</td>
+<td class="comment-1" rowspan="1">Column 01: move up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9b7"></span>C9B7</td>
+<td class="instruction">DEFB $70,$90,$1E,$ED,$AD,$69,$BE,$90</td>
+<td class="comment-1" rowspan="1"><img alt="udg51639_70x4" src="../images/udgs/udg51639_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9bf"></span>C9BF</td>
+<td class="instruction">DEFB $88,$44,$44,$38,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51647_70x4" src="../images/udgs/udg51647_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9c7"></span>C9C7</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9c8"></span>C9C8</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9ca"></span>C9CA</td>
+<td class="instruction">DEFB $00,$00,$01,$07,$0E,$0F,$05,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51658_70x4" src="../images/udgs/udg51658_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9d2"></span>C9D2</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9d3"></span>C9D3</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c9d4"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite DE: a bee facing left, with its wings down, half a column further left.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-de" src="../images/scr/sprite-de.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Bee_Left_WingsDown_HalfColumn</td>
+<td class="address-1"><span id="c9d4"></span>C9D4</td>
+<td class="instruction">DEFB $00,$FE</td>
+<td class="comment-1" rowspan="1">Column 01: move up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9d6"></span>C9D6</td>
+<td class="instruction">DEFB $00,$00,$E0,$D0,$D0,$90,$E0,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51670_70x4" src="../images/udgs/udg51670_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9de"></span>C9DE</td>
+<td class="instruction">DEFB $80,$40,$40,$80,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51678_70x4" src="../images/udgs/udg51678_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9e6"></span>C9E6</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9e7"></span>C9E7</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9e9"></span>C9E9</td>
+<td class="instruction">DEFB $07,$09,$11,$7E,$EA,$F6,$5B,$09</td>
+<td class="comment-1" rowspan="1"><img alt="udg51689_70x4" src="../images/udgs/udg51689_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9f1"></span>C9F1</td>
+<td class="instruction">DEFB $08,$04,$04,$03,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51697_70x4" src="../images/udgs/udg51697_70x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9f9"></span>C9F9</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9fa"></span>C9FA</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c9fb"></span>
+<div class="comments">
+<div class="paragraph">
+Unused. This is the end of the sprite which started at <a href="C987.html#c9b5">C9D1</a>, and is a mirror image of the data at <a href="C500.html#c574">Graphics_CutPlayer_Right</a>. See there for the explanation.
+</div>
+<div class="paragraph">
+What survives of the picture: <table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="cut-sprite-left" src="../images/udgs/cut-sprite-left.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_CutPlayer_Left</td>
+<td class="address-1"><span id="c9fb"></span>C9FB</td>
+<td class="instruction">DEFB $25,$F9,$F1</td>
+<td class="comment-1" rowspan="1">The last three lines of a character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c9fe"></span>C9FE</td>
+<td class="instruction">DEFB $02,$02,$05,$04,$9C,$40,$11,$0E</td>
+<td class="comment-1" rowspan="1"><img alt="udg51710_7x4" src="../images/udgs/udg51710_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca06"></span>CA06</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca07"></span>CA07</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Last column: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca09"></span>CA09</td>
+<td class="instruction">DEFB $00,$01,$02,$0C,$11,$14,$05,$03</td>
+<td class="comment-1" rowspan="1"><img alt="udg51721_7x4" src="../images/udgs/udg51721_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca11"></span>CA11</td>
+<td class="instruction">DEFB $02,$01,$01,$01,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51729_7x4" src="../images/udgs/udg51729_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca19"></span>CA19</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca1a"></span>CA1A</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C594.html">C594</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c987">Map</a></td>
+<td class="next">
+Next: <a href="CA1B.html">CA1B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
+<div><a href="../dec/asm/51591.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

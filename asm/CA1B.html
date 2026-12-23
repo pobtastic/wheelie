@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wheelie: Data at CA1B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Wheelie: Data at CA1B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Wheelie: Data at CA1B" />
+<meta property="og:description" content="Wheelie: Data at CA1B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/CA1B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/asm/CA1B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Wheelie: Data at CA1B",
+"name": "Wheelie: Data at CA1B",
+"description": "Wheelie: Data at CA1B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Wheelie",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/CA1B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Wheelie"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at CA1B"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/CA1B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../wheelie.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C987.html">C987</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ca1b">Map</a></td>
+<td class="next">
+Next: <a href="CE0E.html">CE0E</a>
+</td>
+</tr>
+</table>
+<div class="description">CA1B: Graphics: Player (Left)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+See <a href="C500.html">Graphics_Bee_Right</a> for the format.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca1b"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 42: the player facing left, with the front wheel down (angle 06 of 06). Sprite 62 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-42" src="../images/scr/sprite-42.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_FrontDown_Six</td>
+<td class="address-1"><span id="ca1b"></span>CA1B</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Column 01: don't move.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca1d"></span>CA1D</td>
+<td class="instruction">DEFB $00,$E0,$10,$08,$48,$C8,$90,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg51741_7x4" src="../images/udgs/udg51741_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca25"></span>CA25</td>
+<td class="instruction">DEFB $C0,$80,$80,$80,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51749_7x4" src="../images/udgs/udg51749_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca2d"></span>CA2D</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca2e"></span>CA2E</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca30"></span>CA30</td>
+<td class="instruction">DEFB $04,$06,$0F,$0E,$1E,$6A,$8D,$2B</td>
+<td class="comment-1" rowspan="1"><img alt="udg51760_7x4" src="../images/udgs/udg51760_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca38"></span>CA38</td>
+<td class="instruction">DEFB $EC,$63,$64,$E8,$F1,$02,$04,$04</td>
+<td class="comment-1" rowspan="1"><img alt="udg51768_7x4" src="../images/udgs/udg51768_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca40"></span>CA40</td>
+<td class="instruction">DEFB $08,$38,$E4,$24,$04,$88,$70,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51776_7x4" src="../images/udgs/udg51776_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca48"></span>CA48</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca49"></span>CA49</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca4b"></span>CA4B</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg51787_7x4" src="../images/udgs/udg51787_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca53"></span>CA53</td>
+<td class="instruction">DEFB $0E,$30,$23,$2C,$01,$06,$04,$04</td>
+<td class="comment-1" rowspan="1"><img alt="udg51795_7x4" src="../images/udgs/udg51795_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca5b"></span>CA5B</td>
+<td class="instruction">DEFB $04,$02,$02,$01,$01,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51803_7x4" src="../images/udgs/udg51803_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca63"></span>CA63</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca64"></span>CA64</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ca65"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 43: the player facing left, with the front wheel down (angle 05 of 06). Sprite 63 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-43" src="../images/scr/sprite-43.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_FrontDown_Five</td>
+<td class="address-1"><span id="ca65"></span>CA65</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Column 01: don't move.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca67"></span>CA67</td>
+<td class="instruction">DEFB $00,$E0,$10,$08,$48,$C8,$90,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg51815_7x4" src="../images/udgs/udg51815_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca6f"></span>CA6F</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca70"></span>CA70</td>
+<td class="instruction">DEFB $FF,$00</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca72"></span>CA72</td>
+<td class="instruction">DEFB $02,$07,$07,$0E,$7E,$9A,$11,$1A</td>
+<td class="comment-1" rowspan="1"><img alt="udg51826_7x4" src="../images/udgs/udg51826_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca7a"></span>CA7A</td>
+<td class="instruction">DEFB $26,$0A,$12,$24,$C4,$08,$10,$20</td>
+<td class="comment-1" rowspan="1"><img alt="udg51834_7x4" src="../images/udgs/udg51834_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca82"></span>CA82</td>
+<td class="instruction">DEFB $40,$90,$90,$10,$20,$C0,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51842_7x4" src="../images/udgs/udg51842_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8a"></span>CA8A</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8b"></span>CA8B</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca8d"></span>CA8D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$03,$0C,$30</td>
+<td class="comment-1" rowspan="1"><img alt="udg51853_7x4" src="../images/udgs/udg51853_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca95"></span>CA95</td>
+<td class="instruction">DEFB $43,$41,$11,$02,$1F,$10,$10,$10</td>
+<td class="comment-1" rowspan="1"><img alt="udg51861_7x4" src="../images/udgs/udg51861_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ca9d"></span>CA9D</td>
+<td class="instruction">DEFB $08,$07,$00,$04,$02,$01,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51869_7x4" src="../images/udgs/udg51869_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa5"></span>CAA5</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa6"></span>CAA6</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="caa7"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 44: the player facing left, with the front wheel down (angle 04 of 06). Sprite 64 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-44" src="../images/scr/sprite-44.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_FrontDown_Four</td>
+<td class="address-1"><span id="caa7"></span>CAA7</td>
+<td class="instruction">DEFB $00,$00</td>
+<td class="comment-1" rowspan="1">Column 01: don't move.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caa9"></span>CAA9</td>
+<td class="instruction">DEFB $00,$E0,$10,$08,$48,$C8,$90,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg51881_7x4" src="../images/udgs/udg51881_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab1"></span>CAB1</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab2"></span>CAB2</td>
+<td class="instruction">DEFB $FF,$00</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cab4"></span>CAB4</td>
+<td class="instruction">DEFB $02,$07,$7F,$CE,$06,$8A,$5D,$D3</td>
+<td class="comment-1" rowspan="1"><img alt="udg51892_7x4" src="../images/udgs/udg51892_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cabc"></span>CABC</td>
+<td class="instruction">DEFB $8C,$F4,$84,$08,$10,$20,$C0,$80</td>
+<td class="comment-1" rowspan="1"><img alt="udg51900_7x4" src="../images/udgs/udg51900_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cac4"></span>CAC4</td>
+<td class="instruction">DEFB $80,$80,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51908_7x4" src="../images/udgs/udg51908_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cacc"></span>CACC</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cacd"></span>CACD</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cacf"></span>CACF</td>
+<td class="instruction">DEFB $00,$00,$00,$07,$18,$60,$40,$50</td>
+<td class="comment-1" rowspan="1"><img alt="udg51919_7x4" src="../images/udgs/udg51919_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cad7"></span>CAD7</td>
+<td class="instruction">DEFB $01,$3B,$27,$20,$20,$20,$10,$2F</td>
+<td class="comment-1" rowspan="1"><img alt="udg51927_7x4" src="../images/udgs/udg51927_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cadf"></span>CADF</td>
+<td class="instruction">DEFB $24,$20,$11,$0E,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51935_7x4" src="../images/udgs/udg51935_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae7"></span>CAE7</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cae8"></span>CAE8</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cae9"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 45: the player facing left, with the front wheel down (angle 03 of 06). Sprite 65 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-45" src="../images/scr/sprite-45.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_FrontDown_Three</td>
+<td class="address-1"><span id="cae9"></span>CAE9</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="1">Column 01: move up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caeb"></span>CAEB</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$80</td>
+<td class="comment-1" rowspan="1"><img alt="udg51947_7x4" src="../images/udgs/udg51947_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="caf3"></span>CAF3</td>
+<td class="instruction">DEFB $00,$E0,$10,$08,$C8,$08,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg51955_7x4" src="../images/udgs/udg51955_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cafb"></span>CAFB</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cafc"></span>CAFC</td>
+<td class="instruction">DEFB $FF,$00</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cafe"></span>CAFE</td>
+<td class="instruction">DEFB $03,$F6,$0F,$1E,$1E,$27,$3D,$4C</td>
+<td class="comment-1" rowspan="1"><img alt="udg51966_7x4" src="../images/udgs/udg51966_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb06"></span>CB06</td>
+<td class="instruction">DEFB $90,$20,$40,$80,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg51974_7x4" src="../images/udgs/udg51974_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb0e"></span>CB0E</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb0f"></span>CB0F</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb11"></span>CB11</td>
+<td class="instruction">DEFB $00,$03,$7C,$80,$87,$21,$22,$5F</td>
+<td class="comment-1" rowspan="1"><img alt="udg51985_7x4" src="../images/udgs/udg51985_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb19"></span>CB19</td>
+<td class="instruction">DEFB $8F,$80,$80,$81,$46,$38,$92,$82</td>
+<td class="comment-1" rowspan="1"><img alt="udg51993_7x4" src="../images/udgs/udg51993_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb21"></span>CB21</td>
+<td class="instruction">DEFB $44,$38,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52001_7x4" src="../images/udgs/udg52001_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb29"></span>CB29</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb2a"></span>CB2A</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb2b"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 46: the player facing left, with the front wheel down (angle 02 of 06). Sprite 66 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-46" src="../images/scr/sprite-46.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_FrontDown_Two</td>
+<td class="address-1"><span id="cb2b"></span>CB2B</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="1">Column 01: move up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb2d"></span>CB2D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$C0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52013_7x4" src="../images/udgs/udg52013_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb35"></span>CB35</td>
+<td class="instruction">DEFB $80,$E0,$10,$08,$C8,$C8,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52021_7x4" src="../images/udgs/udg52021_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb3d"></span>CB3D</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb3e"></span>CB3E</td>
+<td class="instruction">DEFB $FF,$00</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb40"></span>CB40</td>
+<td class="instruction">DEFB $F3,$0F,$8B,$16,$0E,$33,$CF,$30</td>
+<td class="comment-1" rowspan="1"><img alt="udg52032_7x4" src="../images/udgs/udg52032_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb48"></span>CB48</td>
+<td class="instruction">DEFB $C0,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52040_7x4" src="../images/udgs/udg52040_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb50"></span>CB50</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb51"></span>CB51</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb53"></span>CB53</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$30</td>
+<td class="comment-1" rowspan="1"><img alt="udg52051_7x4" src="../images/udgs/udg52051_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb5b"></span>CB5B</td>
+<td class="instruction">DEFB $4F,$00,$38,$31,$4E,$47,$83,$80</td>
+<td class="comment-1" rowspan="1"><img alt="udg52059_7x4" src="../images/udgs/udg52059_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb63"></span>CB63</td>
+<td class="instruction">DEFB $80,$47,$38,$24,$04,$88,$70,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52067_7x4" src="../images/udgs/udg52067_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb6b"></span>CB6B</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb6c"></span>CB6C</td>
+<td class="instruction">DEFB $FF,$00</td>
+<td class="comment-1" rowspan="1">Column 04: move left 01 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb6e"></span>CB6E</td>
+<td class="instruction">DEFB $00,$00,$01,$01,$01,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52078_7x4" src="../images/udgs/udg52078_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb76"></span>CB76</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb77"></span>CB77</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb78"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 47: the player facing left, with the front wheel down (angle 01 of 06). Sprite 67 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-47" src="../images/scr/sprite-47.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_FrontDown_One</td>
+<td class="address-1"><span id="cb78"></span>CB78</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="1">Column 01: move up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb7a"></span>CB7A</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52090_7x4" src="../images/udgs/udg52090_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb82"></span>CB82</td>
+<td class="instruction">DEFB $C0,$E0,$10,$08,$C8,$08,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52098_7x4" src="../images/udgs/udg52098_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8a"></span>CB8A</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8b"></span>CB8B</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8d"></span>CB8D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$C0,$38,$06</td>
+<td class="comment-1" rowspan="1"><img alt="udg52109_7x4" src="../images/udgs/udg52109_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb95"></span>CB95</td>
+<td class="instruction">DEFB $43,$87,$3F,$E6,$B3,$3E,$C1,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52117_7x4" src="../images/udgs/udg52117_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb9d"></span>CB9D</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb9e"></span>CB9E</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba0"></span>CBA0</td>
+<td class="instruction">DEFB $00,$00,$00,$0C,$13,$00,$0A,$30</td>
+<td class="comment-1" rowspan="1"><img alt="udg52128_7x4" src="../images/udgs/udg52128_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba8"></span>CBA8</td>
+<td class="instruction">DEFB $55,$8E,$0D,$04,$03,$80,$7F,$20</td>
+<td class="comment-1" rowspan="1"><img alt="udg52136_7x4" src="../images/udgs/udg52136_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb0"></span>CBB0</td>
+<td class="instruction">DEFB $04,$88,$70,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52144_7x4" src="../images/udgs/udg52144_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb8"></span>CBB8</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb9"></span>CBB9</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 04: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbbb"></span>CBBB</td>
+<td class="instruction">DEFB $00,$00,$01,$01,$01,$00,$01,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg52155_7x4" src="../images/udgs/udg52155_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc3"></span>CBC3</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc4"></span>CBC4</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbc5"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 48: the player facing left, on level ground. Sprite 68 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-48" src="../images/scr/sprite-48.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left</td>
+<td class="address-1"><span id="cbc5"></span>CBC5</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="1">Column 01: move up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc7"></span>CBC7</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$F0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52167_7x4" src="../images/udgs/udg52167_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbcf"></span>CBCF</td>
+<td class="instruction">DEFB $F0,$E0,$10,$88,$C8,$08,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52175_7x4" src="../images/udgs/udg52175_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbd7"></span>CBD7</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbd8"></span>CBD8</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbda"></span>CBDA</td>
+<td class="instruction">DEFB $00,$00,$00,$C0,$30,$4C,$22,$C3</td>
+<td class="comment-1" rowspan="1"><img alt="udg52186_7x4" src="../images/udgs/udg52186_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe2"></span>CBE2</td>
+<td class="instruction">DEFB $8F,$32,$91,$EA,$3F,$C2,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52194_7x4" src="../images/udgs/udg52194_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbea"></span>CBEA</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbeb"></span>CBEB</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbed"></span>CBED</td>
+<td class="instruction">DEFB $00,$03,$05,$00,$06,$18,$6F,$8F</td>
+<td class="comment-1" rowspan="1"><img alt="udg52205_7x4" src="../images/udgs/udg52205_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf5"></span>CBF5</td>
+<td class="instruction">DEFB $0F,$07,$02,$E1,$5C,$0B,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52213_7x4" src="../images/udgs/udg52213_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbfd"></span>CBFD</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbfe"></span>CBFE</td>
+<td class="instruction">DEFB $FF,$00</td>
+<td class="comment-1" rowspan="1">Column 04: move left 01 column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc00"></span>CC00</td>
+<td class="instruction">DEFB $01,$01,$01,$02,$02,$02,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52224_7x4" src="../images/udgs/udg52224_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc08"></span>CC08</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc09"></span>CC09</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc0a"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 49: the player facing left, doing a wheelie (height 01 of 07). Sprite 69 uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-49" src="../images/scr/sprite-49.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_Wheelie_One</td>
+<td class="address-1"><span id="cc0a"></span>CC0A</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="1">Column 01: move up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc0c"></span>CC0C</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$C0,$F0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52236_7x4" src="../images/udgs/udg52236_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc14"></span>CC14</td>
+<td class="instruction">DEFB $78,$E8,$10,$88,$C8,$08,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52244_7x4" src="../images/udgs/udg52244_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc1c"></span>CC1C</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc1d"></span>CC1D</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc1f"></span>CC1F</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$C0,$20</td>
+<td class="comment-1" rowspan="1"><img alt="udg52255_7x4" src="../images/udgs/udg52255_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc27"></span>CC27</td>
+<td class="instruction">DEFB $A0,$10,$48,$04,$22,$E1,$01,$1F</td>
+<td class="comment-1" rowspan="1"><img alt="udg52263_7x4" src="../images/udgs/udg52263_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc2f"></span>CC2F</td>
+<td class="instruction">DEFB $CB,$34,$EB,$07,$02,$02,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52271_7x4" src="../images/udgs/udg52271_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc37"></span>CC37</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc38"></span>CC38</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc3a"></span>CC3A</td>
+<td class="instruction">DEFB $01,$06,$3B,$43,$83,$07,$43,$41</td>
+<td class="comment-1" rowspan="1"><img alt="udg52282_7x4" src="../images/udgs/udg52282_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc42"></span>CC42</td>
+<td class="instruction">DEFB $70,$0C,$13,$E0,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52290_7x4" src="../images/udgs/udg52290_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc4a"></span>CC4A</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc4b"></span>CC4B</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 04: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc4d"></span>CC4D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$01,$02</td>
+<td class="comment-1" rowspan="1"><img alt="udg52301_7x4" src="../images/udgs/udg52301_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc55"></span>CC55</td>
+<td class="instruction">DEFB $02,$02,$01,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52309_7x4" src="../images/udgs/udg52309_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc5d"></span>CC5D</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc5e"></span>CC5E</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc5f"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 4A: the player facing left, doing a wheelie (height 02 of 07). Sprite 6A uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-4a" src="../images/scr/sprite-4a.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_Wheelie_Two</td>
+<td class="address-1"><span id="cc5f"></span>CC5F</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="1">Column 01: move up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc61"></span>CC61</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$80,$80,$40,$F0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52321_7x4" src="../images/udgs/udg52321_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc69"></span>CC69</td>
+<td class="instruction">DEFB $7C,$F8,$10,$88,$C8,$08,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52329_7x4" src="../images/udgs/udg52329_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc71"></span>CC71</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc72"></span>CC72</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc74"></span>CC74</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$38,$08,$24</td>
+<td class="comment-1" rowspan="1"><img alt="udg52340_7x4" src="../images/udgs/udg52340_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc7c"></span>CC7C</td>
+<td class="instruction">DEFB $A4,$94,$52,$65,$7C,$7E,$40,$27</td>
+<td class="comment-1" rowspan="1"><img alt="udg52348_7x4" src="../images/udgs/udg52348_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc84"></span>CC84</td>
+<td class="instruction">DEFB $15,$8A,$4B,$3F,$06,$02,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52356_7x4" src="../images/udgs/udg52356_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc8c"></span>CC8C</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc8d"></span>CC8D</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc8f"></span>CC8F</td>
+<td class="instruction">DEFB $07,$18,$60,$90,$10,$30,$08,$8C</td>
+<td class="comment-1" rowspan="1"><img alt="udg52367_7x4" src="../images/udgs/udg52367_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc97"></span>CC97</td>
+<td class="instruction">DEFB $73,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52375_7x4" src="../images/udgs/udg52375_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc9f"></span>CC9F</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca0"></span>CCA0</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 04: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca2"></span>CCA2</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$01,$01,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52386_7x4" src="../images/udgs/udg52386_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccaa"></span>CCAA</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccab"></span>CCAB</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccac"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 4B: the player facing left, doing a wheelie (height 03 of 07). Sprite 6B uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-4b" src="../images/scr/sprite-4b.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_Wheelie_Three</td>
+<td class="address-1"><span id="ccac"></span>CCAC</td>
+<td class="instruction">DEFB $00,$FF</td>
+<td class="comment-1" rowspan="1">Column 01: move up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccae"></span>CCAE</td>
+<td class="instruction">DEFB $00,$80,$80,$80,$40,$40,$C0,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52398_7x4" src="../images/udgs/udg52398_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb6"></span>CCB6</td>
+<td class="instruction">DEFB $78,$FC,$10,$88,$C8,$08,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52406_7x4" src="../images/udgs/udg52406_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccbe"></span>CCBE</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccbf"></span>CCBF</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc1"></span>CCC1</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$0C,$02,$D2,$41</td>
+<td class="comment-1" rowspan="1"><img alt="udg52417_7x4" src="../images/udgs/udg52417_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc9"></span>CCC9</td>
+<td class="instruction">DEFB $41,$64,$5C,$40,$40,$24,$13,$8A</td>
+<td class="comment-1" rowspan="1"><img alt="udg52425_7x4" src="../images/udgs/udg52425_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd1"></span>CCD1</td>
+<td class="instruction">DEFB $64,$1E,$01,$03,$02,$02,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52433_7x4" src="../images/udgs/udg52433_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd9"></span>CCD9</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccda"></span>CCDA</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccdc"></span>CCDC</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$03,$04</td>
+<td class="comment-1" rowspan="1"><img alt="udg52444_7x4" src="../images/udgs/udg52444_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cce4"></span>CCE4</td>
+<td class="instruction">DEFB $28,$48,$88,$98,$84,$42,$39,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52452_7x4" src="../images/udgs/udg52452_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccec"></span>CCEC</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cced"></span>CCED</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccee"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 4C: the player facing left, doing a wheelie (height 04 of 07). Sprite 6C uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-4c" src="../images/scr/sprite-4c.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_Wheelie_Four</td>
+<td class="address-1"><span id="ccee"></span>CCEE</td>
+<td class="instruction">DEFB $00,$FE</td>
+<td class="comment-1" rowspan="1">Column 01: move up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf0"></span>CCF0</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$80,$80,$40,$40</td>
+<td class="comment-1" rowspan="1"><img alt="udg52464_7x4" src="../images/udgs/udg52464_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf8"></span>CCF8</td>
+<td class="instruction">DEFB $20,$20,$20,$A0,$10,$10,$10,$B0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52472_7x4" src="../images/udgs/udg52472_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd00"></span>CD00</td>
+<td class="instruction">DEFB $78,$FC,$18,$88,$C8,$08,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52480_7x4" src="../images/udgs/udg52480_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd08"></span>CD08</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd09"></span>CD09</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd0b"></span>CD0B</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$03,$F8,$0A,$08</td>
+<td class="comment-1" rowspan="1"><img alt="udg52491_7x4" src="../images/udgs/udg52491_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd13"></span>CD13</td>
+<td class="instruction">DEFB $10,$18,$1C,$1E,$0F,$88,$4B,$25</td>
+<td class="comment-1" rowspan="1"><img alt="udg52499_7x4" src="../images/udgs/udg52499_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd1b"></span>CD1B</td>
+<td class="instruction">DEFB $1D,$02,$03,$03,$02,$02,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52507_7x4" src="../images/udgs/udg52507_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd23"></span>CD23</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd24"></span>CD24</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd26"></span>CD26</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$0E,$11,$22</td>
+<td class="comment-1" rowspan="1"><img alt="udg52518_7x4" src="../images/udgs/udg52518_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd2e"></span>CD2E</td>
+<td class="instruction">DEFB $26,$22,$12,$0F,$01,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52526_7x4" src="../images/udgs/udg52526_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd36"></span>CD36</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd37"></span>CD37</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd38"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 4D: the player facing left, doing a wheelie (height 05 of 07). Sprite 6D uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-4d" src="../images/scr/sprite-4d.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_Wheelie_Five</td>
+<td class="address-1"><span id="cd38"></span>CD38</td>
+<td class="instruction">DEFB $00,$FE</td>
+<td class="comment-1" rowspan="1">Column 01: move up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd3a"></span>CD3A</td>
+<td class="instruction">DEFB $00,$00,$00,$60,$10,$90,$10,$10</td>
+<td class="comment-1" rowspan="1"><img alt="udg52538_7x4" src="../images/udgs/udg52538_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd42"></span>CD42</td>
+<td class="instruction">DEFB $50,$48,$C8,$08,$08,$88,$68,$70</td>
+<td class="comment-1" rowspan="1"><img alt="udg52546_7x4" src="../images/udgs/udg52546_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd4a"></span>CD4A</td>
+<td class="instruction">DEFB $F8,$FC,$94,$4A,$48,$08,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52554_7x4" src="../images/udgs/udg52554_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd52"></span>CD52</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd53"></span>CD53</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd55"></span>CD55</td>
+<td class="instruction">DEFB $00,$00,$00,$3C,$42,$81,$82,$86</td>
+<td class="comment-1" rowspan="1"><img alt="udg52565_7x4" src="../images/udgs/udg52565_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd5d"></span>CD5D</td>
+<td class="instruction">DEFB $46,$47,$26,$24,$12,$09,$05,$03</td>
+<td class="comment-1" rowspan="1"><img alt="udg52573_7x4" src="../images/udgs/udg52573_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd65"></span>CD65</td>
+<td class="instruction">DEFB $03,$00,$01,$02,$02,$02,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52581_7x4" src="../images/udgs/udg52581_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd6d"></span>CD6D</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd6e"></span>CD6E</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd70"></span>CD70</td>
+<td class="instruction">DEFB $00,$00,$00,$03,$04,$08,$09,$08</td>
+<td class="comment-1" rowspan="1"><img alt="udg52592_7x4" src="../images/udgs/udg52592_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd78"></span>CD78</td>
+<td class="instruction">DEFB $02,$03,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52600_7x4" src="../images/udgs/udg52600_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd80"></span>CD80</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd81"></span>CD81</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd82"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 4E: the player facing left, doing a wheelie (height 06 of 07). Sprite 6E uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-4e" src="../images/scr/sprite-4e.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_Wheelie_Six</td>
+<td class="address-1"><span id="cd82"></span>CD82</td>
+<td class="instruction">DEFB $00,$FE</td>
+<td class="comment-1" rowspan="1">Column 01: move up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd84"></span>CD84</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$C4,$32,$32,$54</td>
+<td class="comment-1" rowspan="1"><img alt="udg52612_7x4" src="../images/udgs/udg52612_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd8c"></span>CD8C</td>
+<td class="instruction">DEFB $C4,$C4,$A4,$14,$04,$84,$A4,$58</td>
+<td class="comment-1" rowspan="1"><img alt="udg52620_7x4" src="../images/udgs/udg52620_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd94"></span>CD94</td>
+<td class="instruction">DEFB $68,$FC,$9C,$CE,$CA,$08,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52628_7x4" src="../images/udgs/udg52628_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd9c"></span>CD9C</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd9d"></span>CD9D</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd9f"></span>CD9F</td>
+<td class="instruction">DEFB $00,$00,$70,$87,$08,$30,$10,$90</td>
+<td class="comment-1" rowspan="1"><img alt="udg52639_7x4" src="../images/udgs/udg52639_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cda7"></span>CDA7</td>
+<td class="instruction">DEFB $68,$09,$09,$05,$05,$02,$02,$01</td>
+<td class="comment-1" rowspan="1"><img alt="udg52647_7x4" src="../images/udgs/udg52647_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdaf"></span>CDAF</td>
+<td class="instruction">DEFB $01,$01,$01,$02,$02,$02,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52655_7x4" src="../images/udgs/udg52655_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdb7"></span>CDB7</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdb8"></span>CDB8</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdba"></span>CDBA</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$01,$01,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52666_7x4" src="../images/udgs/udg52666_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdc2"></span>CDC2</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdc3"></span>CDC3</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cdc4"></span>
+<div class="comments">
+<div class="paragraph">
+Sprite 4F: the player facing left, doing a wheelie (height 07 of 07). Sprite 6F uses the same data, but half a row higher.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sprite-4f" src="../images/scr/sprite-4f.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Player_Left_Wheelie_Seven</td>
+<td class="address-1"><span id="cdc4"></span>CDC4</td>
+<td class="instruction">DEFB $01,$FE</td>
+<td class="comment-1" rowspan="1">Column 01: move right 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdc6"></span>CDC6</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$40,$20</td>
+<td class="comment-1" rowspan="1"><img alt="udg52678_7x4" src="../images/udgs/udg52678_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdce"></span>CDCE</td>
+<td class="instruction">DEFB $20,$40,$40,$80,$80,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52686_7x4" src="../images/udgs/udg52686_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd6"></span>CDD6</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd7"></span>CDD7</td>
+<td class="instruction">DEFB $FF,$FF</td>
+<td class="comment-1" rowspan="1">Column 02: move left 01 column and up 01 row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdd9"></span>CDD9</td>
+<td class="instruction">DEFB $00,$00,$70,$88,$04,$02,$06,$19</td>
+<td class="comment-1" rowspan="1"><img alt="udg52697_7x4" src="../images/udgs/udg52697_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cde1"></span>CDE1</td>
+<td class="instruction">DEFB $3C,$49,$54,$68,$24,$F1,$D1,$91</td>
+<td class="comment-1" rowspan="1"><img alt="udg52705_7x4" src="../images/udgs/udg52705_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cde9"></span>CDE9</td>
+<td class="instruction">DEFB $BA,$FE,$5C,$4E,$4E,$0A,$10,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg52713_7x4" src="../images/udgs/udg52713_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdf1"></span>CDF1</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdf2"></span>CDF2</td>
+<td class="instruction">DEFB $FF,$FE</td>
+<td class="comment-1" rowspan="1">Column 03: move left 01 column and up 02 rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdf4"></span>CDF4</td>
+<td class="instruction">DEFB $00,$00,$07,$08,$11,$13,$11,$09</td>
+<td class="comment-1" rowspan="1"><img alt="udg52724_7x4" src="../images/udgs/udg52724_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cdfc"></span>CDFC</td>
+<td class="instruction">DEFB $05,$01,$01,$01,$01,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52732_7x4" src="../images/udgs/udg52732_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce04"></span>CE04</td>
+<td class="instruction">DEFB $00,$00,$01,$02,$02,$02,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg52740_7x4" src="../images/udgs/udg52740_7x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce0c"></span>CE0C</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">End of the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ce0d"></span>CE0D</td>
+<td class="instruction">DEFB $80</td>
+<td class="comment-1" rowspan="1">End of the sprite.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C987.html">C987</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ca1b">Map</a></td>
+<td class="next">
+Next: <a href="CE0E.html">CE0E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
+<div><a href="../dec/asm/51739.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>
