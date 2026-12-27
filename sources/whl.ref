@@ -199,10 +199,10 @@ LIST#
 )
 
 ; The picture of a level, which level-map.js turns into a viewer. The pictures
-; are drawn by utils/render_wheelie_map.py.
+; are drawn by draw_level() in whl.py.
 #DEF(#LEVELVIEWER(n)
   #HTML(<div class="level-map-viewer">
-  <img alt="Level $n" src="../images/levels/level-$n.png" />
+  #CALL(draw_level($n))
   </div>
   <p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
   on a Mac) and scroll to zoom.</p>)
