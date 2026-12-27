@@ -1,5 +1,4 @@
 ; Copyright Microsphere 1983, 2026 ArcadeGeek LTD.
-; NOTE: Disassembly is Work-In-Progress.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g.
 ; Print_HighScore_Loop.
 
@@ -17,8 +16,9 @@
 > $4000 @expand=#DEF(#ROUTES(addr)#LET(down=#PEEK($addr))#LET(ahead=#PEEK($addr+1))#LET(up=#PEEK($addr+2))#IF({down}=={ahead}&&{ahead}=={up})(always #ROUTE({ahead}),down for #ROUTE({down}); neither for #ROUTE({ahead}); up for #ROUTE({up})))
 
 b $4000 Loading Screen
-N $4000 #UDGTABLE { =h Wheelie Loading Screen. } { #SCR$02(loading) } UDGTABLE#
 @ $4000 label=Loading
+D $4000 The screen which is shown while the game loads.
+N $4000 #UDGTABLE { =h Wheelie Loading Screen. } { #SCR$02(loading) } UDGTABLE#
   $4000,$1800,$20 Pixels.
   $5800,$0300,$20 Attributes.
 
@@ -50,6 +50,7 @@ B $5E5F,$05A1,$08
 
 c $6400 Get Random Number
 @ $6400 label=GetRandomNumber
+D $6400 Fetches the next random number, without changing any other registers.
 R $6400 O:A Random number
 N $6400 Random numbers are just data pulled from #R$7900 (sequentially).
   $6400,$01 Stash #REGhl on the stack.
@@ -78,13 +79,15 @@ D $6414 Uses the frame counter to pick a random place to start from in #R$7900.
   $641A,$02 Jump to #R$641D if this isn't zero.
   $641C,$01 Use #N$01 instead of zero.
 N $641D Convert this to a page from #N$79 to #N$7B.
-@ $641D label=SkipNonZero
+@ $641D label=SetRandomNumberSeed_StorePage
   $641D,$03 Add #N($78), and store the page in #REGh.
   $6420,$03 Write the position to *#R$781E.
   $6423,$01 Return.
 
 c $6424 Copy Level Data to Level Buffer
 @ $6424 label=CopyLevelDataToBuffer
+D $6424 Copies one section of the level into the level buffer, and leaves #REGde
+. pointing to where the next section goes.
 R $6424 HL Source data pointer
 R $6424 DE Destination buffer pointer
   $6424,$02 Set a counter in #REGc for #N$05 rows to copy.
@@ -211,13 +214,13 @@ N $6499 Move on to the end of the next section.
 
 u $64A4
 
-c $64AA Level Object Placement And Special Terrain Generation
-@ $64AA label=ObjectPlacement_SpecialTerrain
-N $64AA Search the level buffer for special terrain markers (#N$32) and replace
-. with objects/ terrain.
+c $64AA Place Level Objects
+@ $64AA label=PlaceLevelObjects
+D $64AA Replaces each special terrain marker (#N$32) in the level buffer with an
+. object from #R$B46C, picked at random.
   $64AA,$03 Point #REGhl at #R$9E00.
   $64AD,$03 Set the length of the level buffer in #REGbc (#N$0A00 bytes).
-@ $64B0 label=ObjectPlacement_SpecialTerrain_Loop
+@ $64B0 label=PlaceLevelObjects_Loop
   $64B0,$04 Search for the next #N$32 marker in the level buffer.
   $64B4,$03 Return if no more markers were found.
 N $64B7 A marker was found.
@@ -283,7 +286,7 @@ N $64F4 Place simple terrain (block type: #N$01).
   $64F7,$02 Decrease the byte counter by one and loop back to #R$64F4 until all
 . bytes have been written into the buffer.
 N $64F9 Continue searching for the next terrain markers.
-@ $64F9 label=ObjectPlacement_SpecialTerrain_Next
+@ $64F9 label=PlaceLevelObjects_Next
   $64F9,$02 Restore the buffer counter and level buffer position from the stack.
   $64FB,$02 Jump to #R$64B0.
 
@@ -582,16 +585,16 @@ N $6705 The terrain pattern decides the colour.
 @ $6705 label=FillNewAttributeColumn_Loop
   $6705,$01 Read the terrain data into #REGa.
   $6706,$01 Move to the next column of terrain data.
-  $6707,$02 Set the default colour in #REGc to #INK$04.
+  $6707,$02 Set the default colour in #REGc to #COLOUR$04.
   $6709,$08 Jump to #R$6722 if the terrain byte is lower than #N($0F), or is
 . #N$90 or higher.
-  $6711,$01 Increment the colour byte in #REGc by one (to #INK$05).
+  $6711,$01 Increment the colour byte in #REGc by one (to #COLOUR$05).
   $6712,$04 Jump to #R$6722 if the terrain byte is lower than #N$3D.
-  $6716,$01 Increment the colour byte in #REGc by one (to #INK$06).
+  $6716,$01 Increment the colour byte in #REGc by one (to #COLOUR$06).
   $6717,$04 Jump to #R$6722 if the terrain byte is lower than #N$51.
-  $671B,$02 Set the colour in #REGc to #INK$02.
+  $671B,$02 Set the colour in #REGc to #COLOUR$02.
   $671D,$04 Jump to #R$6722 if the terrain byte is lower than #N$6F.
-  $6721,$01 Increment the colour byte in #REGc by one (to #INK$03).
+  $6721,$01 Increment the colour byte in #REGc by one (to #COLOUR$03).
 N $6722 The colour has been picked, so use it.
 @ $6722 label=SetNewAttributeColumn_Colour
   $6722,$01 Write the attribute byte in #REGc to the attribute buffer pointer.
@@ -725,7 +728,7 @@ N $682E Read one half-row of keys.
 . #TABLE(default,centre,centre,centre,centre,centre,centre)
 . { =h,r2 Port Number | =h,c5 Bit }
 . { =h 0 | =h 1 | =h 2 | =h 3 | =h 4 }
-. { #N$FE | SHIFT | Z | X | C | V }
+. { #N$FE | CAPS SHIFT | Z | X | C | V }
 . { #N$FD | A | S | D | F | G }
 . { #N$FB | Q | W | E | R | T }
 . { #N$F7 | 1 | 2 | 3 | 4 | 5 }
@@ -794,6 +797,8 @@ u $687D
 
 c $6880 Display Speedometer
 @ $6880 label=DisplaySpeedometer
+D $6880 Updates the speedometer on the panel. The faster the player is moving,
+. the earlier the copy starts from in #R$B49C.
 R $6880 A The speed value
 R $6880 DE Points to #N$5A45 (attribute buffer), which is the speedometer
 E $6880 Continue on to #R$6893.
@@ -809,8 +814,10 @@ N $6885 Strip off the direction bit.
   $688F,$02 Update #REGl to #N$A7 - the scaled speed value.
   $6891,$02 Set #REGh to the high byte of the display data table.
 
-c $6893 Copy #N$0C Bytes
-@ $6893 label=CopyTwelveBytes
+c $6893 Update Gauge
+@ $6893 label=UpdateGauge
+D $6893 Updates one of the gauges on the panel, by copying its attributes to the
+. attribute buffer.
 R $6893 HL Source address
 R $6893 DE Destination address
   $6893,$18 Copy #N$0C bytes from the source address to the destination
@@ -821,11 +828,13 @@ u $68AC
 
 c $68AD Remove Sprites
 @ $68AD label=RemoveSprites
+D $68AD Takes every sprite off the screen, by putting back the background which
+. was saved when they were drawn.
   $68AD,$05 Return if *#R$781B is zero (no sprite blocks on the screen).
 N $68B2 Whilst this routine is clearing sprites, the data is stored per
-. character block, e.g. a kangaroo may span 3 character blocks - and data is
-. stored individually for each of those three blocks, so the count is +3 for
-. a kangaroo (when it is covering those three blocks).
+. character block, e.g. a wallaby may span #N$03 character blocks - and data
+. is stored individually for each of those blocks, so the count is +#N$03 for a
+. wallaby (when it is covering those #N$03 blocks).
   $68B2,$03 Point #REGhl at the end of the saved data, using *#R$781C.
   $68B5,$01 Set a counter in #REGb of the number of character blocks needed to
 . clear all the sprites.
@@ -860,6 +869,8 @@ u $68E8
 
 c $68EC Complete Sprite Sequence
 @ $68EC label=CompleteSpriteSequence
+D $68EC Finishes drawing a sprite, by storing how much background has been saved
+. so far. The next sprite then carries on from there.
 R $68EC B' Active block counter
 R $68EC HL' Sprite background buffer pointer
   $68EC,$01 Switch to the shadow registers.
@@ -870,6 +881,9 @@ R $68EC HL' Sprite background buffer pointer
 
 c $68F6 Draw Sprite
 @ $68F6 label=DrawSprite
+D $68F6 Draws #N$04 pixel lines of a sprite, which is half a character block.
+. The background only uses every other pixel line, so just the first and third
+. lines are saved.
 R $68F6 BC Sprite data pointer
 R $68F6 HL Screen buffer address
 R $68F6 HL' Sprite background buffer
@@ -896,8 +910,8 @@ R $68F6 HL' Sprite background buffer
   $690E,$01 Move to the next sprite data byte.
   $690F,$01 Return.
 
-c $6910 Convert Screen Buffer Address To Attribute Buffer
-@ $6910 label=ScreenBufferToAttributeBuffer
+c $6910 Convert Screen Address
+@ $6910 label=ConvertScreenAddress
 D $6910 This only works for the top two thirds of the screen, which is where the
 . playarea is.
 R $6910 HL Screen buffer address
@@ -985,7 +999,7 @@ N $6948 The sprite is made of columns of character blocks. Each column starts
 . with its offset from the last block drawn.
   $6948,$01 Fetch the column offset.
 N $6949 Move to the start of this column.
-@ $6949 label=ProcessNextFrame
+@ $6949 label=DrawSpriteObject_ColumnLoop
   $6949,$01 Move to the row offset.
   $694A,$02 Add the column offset to the screen column.
   $694C,$01 Fetch the row offset.
@@ -998,10 +1012,10 @@ N $6950 Check if this block is on the screen.
   $6950,$04 Jump to #R$6959 if the row is #N$10 or higher.
   $6954,$05 Jump to #R$696E if the column is lower than #N$20.
 N $6959 The block is off the screen, so skip it.
-@ $6959 label=SkipToNextFrame
+@ $6959 label=DrawSpriteObject_SkipBlock
   $6959,$06 Move past the #N($0008,$04,$04) bytes of pixel data for this block.
 N $695F Check for the end of the column (#N$FF).
-@ $695F label=CheckNextFrame
+@ $695F label=DrawSpriteObject_TestTerminator
   $695F,$02 Set the zero flag if this is the end of the column.
   $6961,$02 Set the row offset to #N($01), for the block directly below.
   $6963,$02 Jump back to #R$694E if there's another block in this column.
@@ -1013,7 +1027,7 @@ N $6965 The column is finished, so check for the end of the sprite (#N$80).
   $696B,$03 Jump to #R$68EC.
 N $696E The block is on the screen, so draw it. First, convert the row and
 . column into a screen buffer address.
-@ $696E label=DrawVisibleFrame
+@ $696E label=DrawSpriteObject_DrawBlock
   $696E,$03 Add the row to the high byte of the screen buffer.
   $6971,$02,b$01 Keep only bits 3 and 6, which select the third of the screen.
   $6973,$01 Store the high byte of the address in #REGh.
@@ -1278,6 +1292,8 @@ u $6AA6
 
 c $6AAC Move Player Left
 @ $6AAC label=MovePlayerLeft
+D $6AAC Moves the player one step to the left through the terrain. #R$6A00 does
+. the same for moving right.
   $6AAC,$04 Decrease the position within the terrain section (*#R$7830) by one.
   $6AB0,$02,b$01 Keep only bits 0-2.
   $6AB2,$03 Write the new position back to *#R$7830.
@@ -1305,7 +1321,7 @@ N $6AC9 The player has slowed down enough to turn around, and is now facing
   $6ADE,$02 Set #REGa to the slowest speed for moving left (#N$7F).
 N $6AE0 Both directions meet here to set the new speed.
 @ $6AE0 label=TurnAround_SetSpeed
-  $6AE0,$08 Write the new speed to #R$7821, #R$7822 and #R$7823.
+  $6AE0,$08 Write the new speed to *#R$7821, *#R$7822 and *#R$7823.
   $6AE8,$03 Write #N$00 to *#R$7824.
   $6AEB,$04 Write #N$01 to *#R$781A.
   $6AEF,$08 Fetch the third byte of the current terrain section, which holds the
@@ -1332,19 +1348,20 @@ N $6B10 The player has turned around, and is now facing right.
 
 u $6B2A
 
-c $6B2D Handler: Player Sprite
-@ $6B2D label=Handler_PlayerSprite
+c $6B2D Draw Player Sprite
+@ $6B2D label=DrawPlayerSprite
+D $6B2D Draws the player in the middle of the playarea, a few columns further
+. right when they're moving left.
   $6B2D,$03 Fetch the speed from *#R$7822.
-  $6B30,$02 Set the sprite offset in #REGe (#N$0D bytes).
+  $6B30,$02 Set the screen column in #REGe to #N$0D.
   $6B32,$02 Check the direction bit.
-  $6B34,$02 Jump to #R$6B38 if the player is moving forwards.
-  $6B36,$02 Set an alternate sprite offset for the left-facing sprite (#N$12
-. bytes).
+  $6B34,$02 Jump to #R$6B38 if the player is moving right.
+  $6B36,$02 Use column #N$12 instead, as the player is moving left.
 N $6B38 Draw the player's sprite.
 @ $6B38 label=SetPlayerSpriteDirection
-  $6B38,$02 Set #INK$07 to #REGc.
-  $6B3A,$04 Fetch #R$7833 in #REGd.
-  $6B3E,$02 Fetch #R$7834 in #REGa.
+  $6B38,$02 Set #REGc to #COLOUR$07.
+  $6B3A,$04 Fetch *#R$7833 into #REGd.
+  $6B3E,$02 Fetch *#R$7834 into #REGa.
   $6B40,$03 Call #R$692C.
   $6B43,$01 Return.
 
@@ -1358,6 +1375,7 @@ u $6B47
 c $6B48 Get Controls
 @ $6B48 label=GetControls
 D $6B48 Reads the player's input, using whichever control method is in use.
+R $6B48 O:A The player's input, see #R$7828
   $6B48,$03 Fetch the address of the control method from *#R$782C.
   $6B4B,$01 Jump to the control method.
 
@@ -1371,17 +1389,17 @@ N $6B4F Set up the directional indicator colours based on the input combination.
 . The indicators show which direction the player will move on slopes.
 N $6B4F Note that the middle body section is shared between the "UP" and "DOWN"
 . arrows, this is why the logic controls three colour variables.
-  $6B4F,$02 Initialise the "UP" indicator colour in #REGc to #INK$00 (OFF).
-  $6B51,$03 Set #INK$06 (ON) for both #REGd (the middle body section of the
+  $6B4F,$02 Initialise the "UP" indicator colour in #REGc to #COLOUR$00 (OFF).
+  $6B51,$03 Set #COLOUR$06 (ON) for both #REGd (the middle body section of the
 . indicators) and #REGe (the "DOWN" indicator).
   $6B54,$04 Jump to #R$6B61 if "DOWN" is being pressed.
 N $6B58 A "DOWN" key is not being pressed, so activate the "UP" indicator.
-  $6B58,$01 Change the "UP" indicator colour in #REGc to #INK$06 (ON).
-  $6B59,$02 Clear the "DOWN" indicator colour in #REGe to #INK$00 (OFF).
+  $6B58,$01 Change the "UP" indicator colour in #REGc to #COLOUR$06 (ON).
+  $6B59,$02 Clear the "DOWN" indicator colour in #REGe to #COLOUR$00 (OFF).
   $6B5B,$04 Jump to #R$6B61 if "UP" is being pressed.
 N $6B5F Neither "UP" nor "DOWN" is being pressed, so clear both indicators.
-  $6B5F,$01 Clear the "UP" indicator colour in #REGc to #INK$00 (OFF).
-  $6B60,$01 Clear the middle body section colour in #REGd to #INK$00 (OFF).
+  $6B5F,$01 Clear the "UP" indicator colour in #REGc to #COLOUR$00 (OFF).
+  $6B60,$01 Clear the middle body section colour in #REGd to #COLOUR$00 (OFF).
 N $6B61 Paint the indicators.
 N $6B61 First paint the "UP" section.
 @ $6B61 label=UpdateIndicatorDisplay
@@ -1494,7 +1512,7 @@ N $6BEB Update the gauges on the panel.
 
 u $6BFC
 
-c $6C00 Game Loop
+c $6C00 Run Game Loop
 @ $6C00 label=Game_Loop
 D $6C00 Runs once for each frame. When the playarea is due to move it updates
 . everything, and on the frames in between it only handles the controls and the
@@ -1585,8 +1603,8 @@ N $6C9E Unused. Nothing gets here, as the call above never returns.
   $6C9E,$01 Wait for the next frame.
   $6C9F,$0B No operation.
 
-c $6CAA Game Initialisation
-@ $6CAA label=GameInitialisation
+c $6CAA Start New Game
+@ $6CAA label=StartNewGame
 D $6CAA Resets everything for a new game, builds the level, and draws the
 . playarea.
   $6CAA,$03 Call #R$75AA.
@@ -1602,14 +1620,14 @@ N $6CAD Reset the game states.
 N $6CCA Write #N$80 to #FOR$00,$02,,$01(n,#R($7821+n), , and ). This is the
 . slowest speed, facing right.
   $6CCA,$02 Set a counter in #REGb for #N$03 speeds.
-@ $6CCC label=GameInitialisation_SpeedLoop
+@ $6CCC label=StartNewGame_SpeedLoop
   $6CCC,$02 Set this speed to #N$80.
   $6CCE,$01 Move on to the next speed.
   $6CCF,$02 Decrease the counter by one and loop back to #R$6CCC until all of
 . the speeds are set.
 N $6CD1 Write #N$00 to #FOR$00,$07,,$01(n,#R($7824+n), , and ).
   $6CD1,$02 Set a counter in #REGb for #N$08 states.
-@ $6CD3 label=GameInitialisation_ClearLoop
+@ $6CD3 label=StartNewGame_ClearLoop
   $6CD3,$02 Clear this state.
   $6CD5,$01 Move on to the next state.
   $6CD6,$02 Decrease the counter by one and loop back to #R$6CD3 until all of
@@ -1630,33 +1648,34 @@ N $6CFA Demo mode starts further along the level. Move left from column #N$E0
 . until there's somewhere suitable for the player to start: either block
 . #N($01), or blocks #N$2E to #N$31.
   $6CFA,$03 Point #REGhl at #R$A1E0.
-@ $6CFD label=GameInitialisation_DemoStartLoop
+@ $6CFD label=StartNewGame_DemoStartLoop
   $6CFD,$01 Fetch the terrain block.
   $6CFE,$01 Move left one column.
   $6CFF,$03 Jump to #R$6D0A if this is block #N$01.
   $6D02,$04 Jump back to #R$6CFD to try again if this is block #N$32 or higher.
   $6D06,$04 Jump back to #R$6CFD to try again if this is lower than block #N$2E.
 N $6D0A This is where the player starts.
-@ $6D0A label=GameInitialisation_StoreDemoStart
+@ $6D0A label=StartNewGame_StoreDemoStart
   $6D0A,$02 Set #REGa to the column of this block, as #REGl has already moved
 . past it.
   $6D0C,$03 Write this to the low byte of *#R$782E.
   $6D0F,$02 Move left two more columns, so that the playarea starts #N$03
 . columns behind the player.
 N $6D11 Draw the playarea.
-@ $6D11 label=GameInitialisation_DrawPlayarea
+@ $6D11 label=StartNewGame_DrawPlayarea
   $6D11,$02 Set #REGh to the first row of the level, #R$9E00(#N$9E).
   $6D13,$01 Set the scroll phase in #REGa to #N($00).
   $6D14,$03 Call #R$6800.
 N $6D17 Everything is ready, so start the game on the next frame.
-@ $6D17 label=GameInitialisation_StartGame
+@ $6D17 label=StartNewGame_StartGame
   $6D17,$04 Set #REGa to the value which *#SKOOLKID$5C78(FRAMES) will have when
 . the next frame starts.
   $6D1B,$03 Jump to #R$EBF6.
 
 > $6D1E @org
-c $6D1E Alias: Initialise Game
-@ $6D1E label=Alias_InitialiseGame
+c $6D1E Launch Game
+@ $6D1E label=LaunchGame
+D $6D1E #R$5D11 jumps here once the game has been moved into place.
   $6D1E,$03 Jump to #R$E80E.
 
 u $6D21
@@ -1665,6 +1684,8 @@ C $6D25,$03 Jump to #R$6CAA.
 
 c $6D28 Display Rev Counter
 @ $6D28 label=DisplayRevCounter
+D $6D28 Updates the rev counter on the panel. The revs depend on the player's
+. speed, and are higher while accelerating.
 R $6D28 A Speed
 R $6D28 DE Attribute buffer address
   $6D28,$05 Flip the speed if the player is moving left, so that a higher number
@@ -1965,7 +1986,7 @@ N $6EAF Play the "player dead" audio.
 N $6EAF #HTML(#AUDIO0(dead.wav)(#INCLUDE(Dead)))
   $6EAF,$02 Set a counter in #REGb of #N$14 for the number of times to play the
 . sound and turn the carousel.
-@ $6EB1 label=Handler_PlayerDead
+@ $6EB1 label=PlayerDead_Loop
   $6EB1,$02 Stash the counter and the screen buffer address on the stack.
   $6EB3,$01 Use the counter to pick the border colour.
   $6EB4,$02,b$01 Keep only the border colour (bits 0-2).
@@ -2081,7 +2102,7 @@ D $6F4A Starts the crash for riding into a wall.
 . set).
   $6F54,$02 Point #REGhl at #R$BC8F instead.
 N $6F56 Start the crash.
-@ $6F56 label=HitWallMovingRight
+@ $6F56 label=HitWall_StoreSequence
   $6F56,$03 Write the crash sequence to *#R$783A.
   $6F59,$05 Write #N$04 to *#R$782A.
   $6F5E,$01 Return.
@@ -2136,7 +2157,7 @@ N $6F80 #TABLE(default,centre,centre,centre,centre)
   $6F90,$02 Jump to #R$6F94 if the player is moving right.
   $6F92,$02 Point #REGhl at #R$BD21 instead.
 N $6F94 Start the crash.
-@ $6F94 label=HitHumpMovingRight
+@ $6F94 label=HitHump_StoreSequence
   $6F94,$03 Write the crash sequence to *#R$783A.
   $6F97,$01 Return.
 
@@ -2144,7 +2165,7 @@ u $6F98
 
 c $6F99 Handler: Ice
 @ $6F99 label=Handler_Ice
-N $6F99 If you hit ice too fast the bike will slide (crash) and you fall off.
+D $6F99 If you hit ice too fast the bike will slide (crash) and you fall off.
 N $6F99 The parameters are; #TABLE(default,centre,centre,centre,centre)
 . { =h,r2 Direction | =h,c2 Bike Range | =h,r2 Crash Point }
 . { =h Lowest | =h Highest }
@@ -2169,7 +2190,7 @@ N $6FAA The bike slides, so start the crash.
 . set).
   $6FB9,$02 Point #REGhl at #R$BDC7 instead.
 N $6FBB Store the crash sequence for this direction.
-@ $6FBB label=CrashIceMovingRight
+@ $6FBB label=CrashIce_StoreSequence
   $6FBB,$03 Write the crash sequence to *#R$783A.
   $6FBE,$01 Return.
 
@@ -2337,18 +2358,21 @@ N $7075 Move on to the second row.
 
 u $7087
 
-c $7088 Contextual Random Number
+c $7088 Get Contextual Random Number
 @ $7088 label=ContextualRandomNumber
-R $7088 H Seed value
+D $7088 Limits the choice of random number to #N$00 or #N$01 for the second row
+. of a level section. Every other row can have any number.
+R $7088 H Row in the level buffer (the high byte of the level position)
 R $7088 O:A Random number between #N$00-#N$FF
   $7088,$03 Call #R$6400.
   $708B,$01 Keep the random number in #REGe.
-  $708C,$01 Get the seed number.
-@ $708D label=CheckSeedNumber
-  $708D,$04 Jump to #R$709B if the seed number in #REGh is lower than #N$9F.
-  $7091,$02 Jump to #R$7097 if the seed number in #REGh is equal to #N$9F.
-N $7093 Else, subtract #N$05 and loop back to try again.
-  $7093,$02 Subtract #N$05 from the seed number.
+  $708C,$01 Fetch the row.
+@ $708D label=ContextualRandomNumber_TestRow
+  $708D,$04 Jump to #R$709B if the row is lower than #N$9F.
+  $7091,$02 Jump to #R$7097 if the row is equal to #N$9F.
+N $7093 Each section is #N$05 rows tall, so take this off and try again. The
+. second row of any section ends up as #N$9F.
+  $7093,$02 Subtract #N$05 from the row.
   $7095,$02 Jump back to #R$708D.
 N $7097 Return either #N$00 or #N$01 using bit 0 of the random number.
 @ $7097 label=ReturnBoolean
@@ -2474,8 +2498,10 @@ N $714E The random number has bit 2 set for down, bit 3 set for up, or neither
 N $715E Unused.
   $715E,$03 No operation.
 
-c $7161 Check Demo Mode
-@ $7161 label=Check_DemoMode
+c $7161 Restart After Out Of Fuel
+@ $7161 label=RestartAfterOutOfFuel
+D $7161 Replaces the "out of fuel" message in the footer (with the demo mode
+. message, or nothing in a normal game), and then restarts the player.
   $7161,$03 Call #R$7535.
   $7164,$03 Jump to #R$6ED4.
 
@@ -2508,8 +2534,9 @@ N $719A The carry flag is set if any part of the object is on the screen.
   $719E,$07 Halve the distance to give the column in #REGe. Add the remainder to
 . #N$90 to give the sprite frame in #REGb, so there's a different frame for each
 . half column.
-  $71A5,$04 Fetch the row byte, and store it in #REGl. Decrease the animation
-. frame by one.
+  $71A5,$02 Fetch the row byte.
+  $71A7,$01 Decrease the animation frame by one.
+  $71A8,$01 Store the row byte in #REGl.
   $71A9,$02,b$01 Keep only bits 5-7.
   $71AB,$05 Use the other set of sprite frames if bit 7 is set (the object is
 . facing the other way).
@@ -2600,8 +2627,9 @@ N $7216 Every section of the level gets its own copy of the same #N$08 objects.
 N $7226 There aren't any objects in the very last section. An object is removed
 . by setting bit 7 of its first byte, and the high byte of its own address
 . always has this bit set.
-  $7226,$03 Set a counter in #REGb of #N$08 objects.
-  $7229,$01 Set the size of each object (#N$08 bytes).
+  $7226,$01 Set #REGh to #N($00), as the section counter has reached zero.
+  $7227,$02 Set a counter in #REGb of #N$08 objects.
+  $7229,$01 Set #REGhl to the size of each object (#N($0008,$04,$04) bytes).
   $722A,$01 Point #REGhl at the first object of the last section, with the
 . object size in #REGde.
 @ $722B label=InitialiseNewLevel_RemoveLastPageLoop
@@ -2881,9 +2909,10 @@ N $73AF Move on to the next object.
 
 u $73B6
 
-c $73B7 Demo Mode Input
+c $73B7 Get Demo Mode Input
 @ $73B7 label=DemoModeInput
 D $73B7 The input method for demo mode, which #R$6B48 jumps to.
+R $73B7 O:A The input for demo mode, see #R$7828
 N $73B7 In demo mode, we never let the game run out of fuel or lives.
   $73B7,$05 Write #N$04 to *#R$7839.
   $73BC,$06 Write #N$3400 to *#R$783C.
@@ -2986,7 +3015,8 @@ N $7437 Calculate the tens of thousands digit. This takes off 10,224 instead of
 . the score prints too low, by 224 for each time this is taken off. If 10,000 to
 . 10,223 is left over then the thousands digit is 10, which prints as ":".
   $7437,$03 Set #REGbc to -10,224.
-  $743A,$02 Set the digit counter in #REGa to -01.
+  $743A,$02 Start the digit counter in #REGa from #N($FF), as the loop adds
+. one to it first.
 @ $743C label=ExtractTenThousands_Loop
   $743C,$01 Increment the digit counter by one.
   $743D,$01 Subtract 10,224 from the score.
@@ -2996,7 +3026,8 @@ N $7437 Calculate the tens of thousands digit. This takes off 10,224 instead of
   $7443,$01 Move to the next score digit position.
 N $7444 Calculate the thousands digit.
   $7444,$03 Set #REGbc to -1,000.
-  $7447,$02 Set the digit counter in #REGa to -01.
+  $7447,$02 Start the digit counter in #REGa from #N($FF), as the loop adds
+. one to it first.
 @ $7449 label=ExtractThousands_Loop
   $7449,$01 Increment the digit counter by one.
   $744A,$01 Subtract 1,000 from the score remainder.
@@ -3006,7 +3037,8 @@ N $7444 Calculate the thousands digit.
   $7450,$01 Move to the next score digit position.
 N $7451 Calculate the hundreds digit.
   $7451,$03 Set #REGbc to -100.
-  $7454,$02 Set the digit counter in #REGa to -01.
+  $7454,$02 Start the digit counter in #REGa from #N($FF), as the loop adds
+. one to it first.
 @ $7456 label=ExtractHundreds_Loop
   $7456,$01 Increment the digit counter by one.
   $7457,$01 Subtract 100 from the score remainder.
@@ -3016,7 +3048,8 @@ N $7451 Calculate the hundreds digit.
   $745D,$01 Move to the next score digit position.
 N $745E Calculate the tens digit.
   $745E,$02 Set #REGbc to -10. Only the low byte needs to change.
-  $7460,$02 Set the digit counter in #REGa to -01.
+  $7460,$02 Start the digit counter in #REGa from #N($FF), as the loop adds
+. one to it first.
 @ $7462 label=ExtractTens_Loop
   $7462,$01 Increment the digit counter by one.
   $7463,$01 Subtract 10 from the score remainder.
@@ -3030,14 +3063,14 @@ N $7468 Store the units digit.
 N $746C Print the five digits.
   $746C,$01 Switch to the shadow registers.
   $746D,$03 Point #REGbc' at #R$784B.
-N $7470 Work out the ZX Spectrum ROM location of the number UDG, e.g. "1" would
+N $7470 Work out the ZX Spectrum ROM font location of the digit, e.g. "1" would
 . be #SKOOLKID$3D00,$3D89(#N$3D89).
 N $7470 This calculation avoids the whitespace at the top and bottom of the ROM
-. UDG; in the code below you'll see it only copies six bytes/ lines.
+. character; in the code below you'll see it only copies #N$06 bytes/ lines.
 @ $7470 label=PrintScoreDigit_Loop
   $7470,$01 Fetch the score digit value.
-  $7471,$08 Point #REGhl' at the second line of this digit, which is #N$3D81 +
-. (digit * #N$08).
+  $7471,$08 Point #REGhl' at the second line of this digit in the
+. #SKOOLKID$3D00(ZX Spectrum ROM font), which is #N$3D81 + (digit * #N$08).
 N $7479 Print the digit, one pixel line at a time.
   $7479,$16 Copy #N$06 lines of the digit from the font to the screen buffer.
   $748F,$02 Move back up to the first line of the digit.
@@ -3068,8 +3101,12 @@ u $74A9
 
 c $74AA Print Graphic
 @ $74AA label=PrintGraphic
-R $74AA L The low-order byte to point to a UDG address
-N $74AA Set the high-order byte value for the UDG address.
+D $74AA Prints one of the game's own characters, and moves the screen position
+. right by one column. This always switches back to the normal registers when it
+. finishes.
+R $74AA L Low byte of the address of the graphic
+R $74AA DE Screen buffer address to print to
+N $74AA All of these graphics are stored in the same page.
   $74AA,$02 Set #REGh to #N$78.
   $74AC,$02 Jump to #R$74B5.
 
@@ -3080,13 +3117,14 @@ D $74AE Prints one character, and moves the screen position right by one column.
 R $74AE A Character to print
 R $74AE DE' Screen buffer address to print to
   $74AE,$01 Switch to the shadow registers.
-  $74AF,$06 Point #REGhl' at the character in the ZX Spectrum ROM font, which is
+  $74AF,$06 Point #REGhl' at the character in the
+. #SKOOLKID$3D00(ZX Spectrum ROM font), which is
 . #N$3C00 + (character * #N$08).
 N $74B5 #R$74AA joins here, to print one of the game's own graphics instead.
 @ $74B5 label=PrintUDG
   $74B5,$02 Set a counter in #REGb' of #N$08 pixel lines.
   $74B7,$01 Keep a copy of the high byte of the screen position in #REGc'.
-@ $74B8 label=PrintUDGG_Loop
+@ $74B8 label=PrintUDG_Loop
   $74B8,$02 Copy this line of the character to the screen buffer.
   $74BA,$01 Move to the next line of the character.
   $74BB,$01 Move down one pixel line on the screen.
@@ -3120,8 +3158,8 @@ N $74CC Now set up for printing the message.
   $74CF,$03 Point #REGde' at #N$50E0 (screen buffer).
   $74D2,$01 Switch back to the normal registers.
 
-c $74D3 Print Loop
-@ $74D3 label=Print_Loop
+c $74D3 Print String
+@ $74D3 label=PrintString
 D $74D3 Prints a string of characters.
 R $74D3 B Number of characters to print
 R $74D3 HL Address of the string
@@ -3519,6 +3557,10 @@ c $76D7 Handler: Objects
 @ $76D7 label=Handler_Objects
 D $76D7 Draws an object, the ghostrider or the finish flag, and then checks if
 . the player has hit it. The colour it was drawn with decides what happens next.
+R $76D7 A Sprite ID
+R $76D7 C Object colour
+R $76D7 D Sprite row
+R $76D7 E Sprite column
 N $76D7 #TABLE(default,centre,centre)
 . { =h Colour | =h Result }
 . { #N($42), #N$43 or #N$46 | The player crashes }
@@ -3597,7 +3639,7 @@ N $775F #HTML(#AUDIO0(crash.wav)(#INCLUDE(Crash)))
 @ $775F label=Crash
   $775F,$01 Stash the object pointer on the stack.
   $7760,$02 Set a counter in #REGb of #N$06 flashes.
-N $7762 Show just the player, with a red border and a low noise.
+N $7762 Show just the player, with the border set to #INK$02 and a low noise.
 @ $7762 label=Crash_Loop
   $7762,$01 Stash the flash counter on the stack.
   $7763,$03 Call #R$68AD.
@@ -3616,8 +3658,8 @@ N $7762 Show just the player, with a red border and a low noise.
   $7779,$02 Check if the counter has reached zero.
   $777B,$01 Fetch the speaker and border value again.
   $777C,$02 Jump back to #R$7770 until the noise is over.
-N $777E Show just the object which was hit, with a yellow border and a higher
-. noise.
+N $777E Show just the object which was hit, with the border set to #INK$06 and
+. a higher noise.
   $777E,$03 Call #R$68AD.
   $7781,$03 Call #R$7314.
   $7784,$02 Set the delay between speaker flips to #N$14.
@@ -3670,7 +3712,7 @@ N $77CF Wait for the player to be ready for the next level.
 
 u $77DB
 
-c $77E0 Ghostrider Finished
+c $77E0 Handler: Ghostrider Finished
 @ $77E0 label=GhostriderFinished
 D $77E0 The ghostrider won the race, so the game is over.
   $77E0,$06 No operation.
@@ -3683,8 +3725,8 @@ N $77E6 #HTML(#FONT$3D00,attr=$87,chars=0(THE GHOSTRIDER HAS
 N $77EE Play the "ghostrider has finished" audio.
 N $77EE #HTML(#AUDIO0(ghostrider-finished.wav)(#INCLUDE(GhostriderFinished)))
   $77EE,$03 Call #R$EC68.
-N $77F1 Set the player lives to #N$01 this is decreased to #N$00 by #R$7552 so
-. is how the player receives a "Game Over".
+N $77F1 Leave the player with #N$01 life. #R$7552 then takes this away, which is
+. how the player receives a "Game Over".
   $77F1,$05 Write #N$01 to *#R$7839.
   $77F6,$03 Jump to #R$7552.
 
@@ -3804,6 +3846,7 @@ D $7828 Relates to the direction for the current player input.
 . { #N$02 | Left }
 . { #N$04 | Down }
 . { #N$08 | Up }
+. { #N$10 | Freeze }
 . TABLE#
 B $7828,$01
 
@@ -3972,6 +4015,8 @@ u $7860
 
 b $7864 Graphics: Blank
 @ $7864 label=Graphics_Blank
+D $7864 Printed by #R$754F to blank out the bikes for any lives which have been
+. lost.
   $7864,$08 #UDGTABLE(default,centre) { #UDG$7864 } UDGTABLE#
 
 b $786C Graphics: Up Arrow Head
@@ -4017,13 +4062,17 @@ N $788C The complete down arrow:
 . { #UDG$7894,attr=$06(down-arrow-head-right) }
 . UDGTABLE#
 
-b $789C Graphics: Bike (Start Screen)
-@ $789C label=Graphics_StartScreenBike
+b $789C Graphics: Bike
+@ $789C label=Graphics_Bike
+D $789C Printed by #R$754F for each life which is left, and by #R$E891 for the
+. row of bikes at the top of the start screen.
 N $789C #UDGARRAY$02,attr=$1F,scale=$04,step=$01((#PC)-(#PC+$08)-$08)(bike)
-  $789C,$10,$08
+  $789C,$08 #UDG(#PC,$1F)
+L $789C,$08,$02,$02
 
-t $78AC Messaging: Ghostrider Is Finished
+t $78AC Messaging: Ghostrider Has Finished
 @ $78AC label=Messaging_GhostriderFinished
+D $78AC Printed in the footer by #R$77E0, when the ghostrider wins the race.
   $78AC,$20 "#STR(#PC,$04,$20)".
 
 b $78CC Data: Engine Sound
@@ -4035,9 +4084,10 @@ D $78CC The delays which #R$6D49 uses for the engine. The first #N$04 bytes are
 
 b $78E0 Graphics: Carousel
 @ $78E0 label=Graphics_Carousel
-D $78E0 This is bit rotated by the routine at: #R$6E18.
+D $78E0 #R$6E18 copies this to the screen, and then makes it spin by rotating
+. the middle two columns of the copy.
   $78E0,$20,$04 #UDGTABLE
-. { #UDGARRAY$04,attr=$06,scale=$04,step=$04((#PC)-(#PC+$1C)-$01-$20)(carousel) }
+. { #UDGARRAY4,attr=$06,scale=$04,step=$04((#PC)-(#PC+$1C)-$01-$20)(carousel) }
 . UDGTABLE#
 
 b $7900 Table: Random Numbers
@@ -4226,6 +4276,7 @@ L $9E00,$0100,$0A
 
 t $A800 Messaging: Start Screen
 @ $A800 label=Messaging_StartScreen
+D $A800 Printed by #R$E891, as four blocks of text with two rows in each.
   $A800,$20 "#STR(#PC,$04,$20)".
   $A820,$20 "#STR(#PC,$04,$20)".
   $A840,$20 "#STR(#PC,$04,$20)".
@@ -4237,12 +4288,16 @@ t $A800 Messaging: Start Screen
 
 b $A900 Start Page Footer
 @ $A900 label=Footer_StartScreen
+D $A900 Copied to the bottom third of the start screen by #R$E8E4.
 N $A900 #SCR$02,$00,$00,$20,$08,$A900,$B100(footer)
   $A900,$0800,$20 Pixels.
   $B100,$0100,$20 Attributes.
 
 b $B200 Sprite Background Buffer
 @ $B200 label=SpriteBackgroundBuffer
+D $B200 Holds the background beneath the sprites, so that #R$68AD can put it
+. back. #R$692C saves #N$07 bytes for each block it draws: the attribute, its
+. address, and then four pixel lines.
   $B200,$0200,$08
 
 b $B400 Data: Level Section Joins
@@ -4254,7 +4309,12 @@ N $B400 Leaves on the #MAP((#PC-$B400)/$24)(fifth,0:third,1:fourth) row, and
 . enters on the
 . #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 N $B400 #UDGTABLE(default,centre)
-. { #TERRAINJOIN((#PC-$B400)/$0C) }
+. { #PUSHS #POKES$4000,$00,$0600
+. #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+. #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+. #LET(n=(#PC-$B400)/$0C)
+. #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+. #POPS }
 . UDGTABLE#
   $B400,$0C,$04
 L $B400,$0C,$09
@@ -4299,16 +4359,15 @@ B $B49A,$02 Nothing goes on the row below.
 g $B49C Table: Speedometer Attributes
 @ $B49C label=Table_SpeedometerAttributes
 D $B49C Used by the routine at #R$6880.
-N $B49C These attribute bytes are copied to the attribute buffer using #R$6893.
-. The idea is that, #N$0C bytes are copied to represent the speed gauge, but
-. where they start from is determined by a calculation on the speed.
+N $B49C #N$0C of these attribute bytes are copied to the attribute buffer to
+. draw the speed gauge, using #R$6893. The speed decides which byte the copy
+. starts from.
 .
-. The absolute minimum speed is #N$80 for right movement and #N$7F for left
-. movement, so after the calculation will use a starting address of #N$B4A7 to
-. copy the #N$0C bytes.
+. The slowest speeds are #N$80 for moving right and #N$7F for moving left. These
+. both start from #R$B49C(#N$B4A7).
 .
-. The maximum speeds are #N$96 for right movement and #N$69 for left movement,
-. these both use a starting address of #N$B49C to copy the #N$0C bytes.
+. The fastest speeds are #N$96 for moving right and #N$69 for moving left. These
+. both start from the beginning of the table.
 B $B49C,$01 Attribute: #COLOUR(#PEEK(#PC)).
 L $B49C,$01,$17,$02
 
@@ -4358,29 +4417,36 @@ L $B500,$12,$4B
 
 t $BA46 Messaging: Game Over
 @ $BA46 label=Messaging_GameOver
+D $BA46 Printed in the footer by #R$757E.
   $BA46,$20 "#STR(#PC,$04,$20)".
 
 t $BA66 Messaging: Demo Mode
 @ $BA66 label=Messaging_DemoMode
+D $BA66 Printed in the footer by #R$7535, when the game is in demo mode.
   $BA66,$20 "#STR(#PC,$04,$20)".
 
 t $BA86 Messaging: Out Of Fuel
 @ $BA86 label=Messaging_OutOfFuel
+D $BA86 Printed in the footer by #R$763C.
   $BA86,$20 "#STR(#PC,$04,$20)".
 
 t $BAA6 Messaging: The Race Is On
 @ $BAA6 label=Messaging_RaceIsOn
+D $BAA6 Printed in the footer by #R$76D7, when the player reaches the
+. ghostrider.
   $BAA6,$20 "#STR(#PC,$04,$20)".
 
 t $BAC6 Messaging: New Code
 @ $BAC6 label=Messaging_NewCode
+D $BAC6 Printed in the footer by #R$76D7, when the player completes a level.
+. #R$ED39 puts the password for the next level into it first.
   $BAC6,$20 "#STR(#PC,$04,$20)".
 
 b $BAE6 Table: Fuel Gauge Attributes
 @ $BAE6 label=Table_FuelGaugeAttributes
 D $BAE6 #R$763C copies #N$0C of these attributes to the fuel gauge. It starts
-. from #N$BAE6 for a full tank, and moves along by one as each part of the tank
-. empties.
+. from the first one for a full tank, and moves along by one as each part of the
+. tank empties.
   $BAE6,$01 Attribute: #COLOUR(#PEEK(#PC)).
 L $BAE6,$01,$1A
 
@@ -4401,16 +4467,16 @@ N $BB00 Terrain section #N((#PC-$BB00)/$04).
 L $BB00,$04,$28
 
 t $BBA0 Messaging: Level Names
-D $BBA0 Printed by #R$74DC.
-N $BBA0 Level 1.
 @ $BBA0 label=Messaging_TheBouncingHedgehogs
+D $BBA0 Printed by #R$74DC.
+N $BBA0 Level #N$01.
 B $BBA0,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BBA1,$1B,$09 #UDGTABLE(default,centre)
 . { #FONT$3D00,attr=$42,chars=0(   THE   )(level-01-01) }
 . { #FONT$3D00,attr=$42,chars=0(BOUNCING )(level-01-02) }
 . { #FONT$3D00,attr=$42,chars=0(HEDGEHOGS)(level-01-03) }
 . UDGTABLE#
-N $BBBC Level 2.
+N $BBBC Level #N$02.
 @ $BBBC label=Messaging_TheWilyWallabies
 B $BBBC,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BBBD,$1B,$09 #UDGTABLE(default,centre)
@@ -4418,7 +4484,7 @@ B $BBBC,$01 Attribute #COLOUR(#PEEK(#PC)).
 . { #FONT$3D00,attr=$45,chars=0(  WILY   )(level-02-02) }
 . { #FONT$3D00,attr=$45,chars=0(WALLABIES)(level-02-03) }
 . UDGTABLE#
-N $BBD8 Level 3.
+N $BBD8 Level #N$03.
 @ $BBD8 label=Messaging_TheKillerBees
 B $BBD8,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BBD9,$1B,$09 #UDGTABLE(default,centre)
@@ -4426,7 +4492,7 @@ B $BBD8,$01 Attribute #COLOUR(#PEEK(#PC)).
 . { #FONT$3D00,attr=$46,chars=0( KILLER  )(level-03-02) }
 . { #FONT$3D00,attr=$46,chars=0(  BEES   )(level-03-03) }
 . UDGTABLE#
-N $BBF4 Level 4.
+N $BBF4 Level #N$04.
 @ $BBF4 label=Messaging_AllThatBounces
 B $BBF4,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BBF5,$1B,$09 #UDGTABLE(default,centre)
@@ -4434,7 +4500,7 @@ B $BBF4,$01 Attribute #COLOUR(#PEEK(#PC)).
 . { #FONT$3D00,attr=$50,chars=0(  THAT   )(level-04-02) }
 . { #FONT$3D00,attr=$50,chars=0( BOUNCES )(level-04-03) }
 . UDGTABLE#
-N $BC10 Level 5.
+N $BC10 Level #N$05.
 @ $BC10 label=Messaging_TheSwarm
 B $BC10,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BC11,$1B,$09 #UDGTABLE(default,centre)
@@ -4442,7 +4508,7 @@ B $BC10,$01 Attribute #COLOUR(#PEEK(#PC)).
 . { #FONT$3D00,attr=$70,chars=0(  SWARM  )(level-05-02) }
 . { #FONT$3D00,attr=$70,chars=0(         )(level-05-03) }
 . UDGTABLE#
-N $BC2C Level 6.
+N $BC2C Level #N$06.
 @ $BC2C label=Messaging_SpringAndSting
 B $BC2C,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BC2D,$1B,$09 #UDGTABLE(default,centre)
@@ -4450,7 +4516,7 @@ B $BC2C,$01 Attribute #COLOUR(#PEEK(#PC)).
 . { #FONT$3D00,attr=$56,chars=0(   AND   )(level-06-02) }
 . { #FONT$3D00,attr=$56,chars=0(  STING  )(level-06-03) }
 . UDGTABLE#
-N $BC48 Level 7.
+N $BC48 Level #N$07.
 @ $BC48 label=Messaging_NightmarePark
 B $BC48,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BC49,$1B,$09 #UDGTABLE(default,centre)
@@ -4458,7 +4524,7 @@ B $BC48,$01 Attribute #COLOUR(#PEEK(#PC)).
 . { #FONT$3D00,attr=$44,chars=0(  PARK   )(level-07-02) }
 . { #FONT$3D00,attr=$44,chars=0(         )(level-07-03) }
 . UDGTABLE#
-N $BC64 Level 8.
+N $BC64 Level #N$08.
 @ $BC64 label=Messaging_AbandonAllHope
 B $BC64,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BC65,$1B,$09 #UDGTABLE(default,centre)
@@ -4625,10 +4691,14 @@ B $C300,$E0,$08
 
 t $C3E0 Messaging: MPH
 @ $C3E0 label=Messaging_MPH
+D $C3E0 Printed on the panel by #R$75AA, next to the speedometer.
   $C3E0,$04 "#STR(#PC,$04,$04)".
 
 b $C3E4 Graphics: Up Arrow Head
 @ $C3E4 label=Graphics_UpArrowHead
+D $C3E4 The low bytes of the addresses for the left and right sides of this
+. graphic. #R$75AA only uses the first one, as the right side always follows the
+. left side in memory.
 N $C3E4 #UDGTABLE(default,centre)
 . { #UDGARRAY$02,attr=$06,scale=$04,step=$01($786C-$7874-$08)(up-arrow-head) }
 . UDGTABLE#
@@ -4637,10 +4707,14 @@ N $C3E4 #UDGTABLE(default,centre)
 
 t $C3E6 Messaging: Fuel
 @ $C3E6 label=Messaging_Fuel
+D $C3E6 Printed on the panel by #R$75AA, next to the fuel gauge.
   $C3E6,$04 "#STR(#PC,$04,$04)".
 
 b $C3EA Graphics: Arrow Middle
 @ $C3EA label=Graphics_ArrowMiddle
+D $C3EA The low bytes of the addresses for the left and right sides of this
+. graphic. #R$75AA only uses the first one, as the right side always follows the
+. left side in memory.
 N $C3EA #UDGTABLE(default,centre)
 . { #UDGARRAY$02,attr=$06,scale=$04,step=$01($787C-$7884-$08)(arrow-middle) }
 . UDGTABLE#
@@ -4649,10 +4723,14 @@ N $C3EA #UDGTABLE(default,centre)
 
 t $C3EC Messaging: RPM
 @ $C3EC label=Messaging_RPM
+D $C3EC Printed on the panel by #R$75AA, next to the rev counter.
   $C3EC,$04 "#STR(#PC,$04,$04)".
 
 b $C3F0 Graphics: Down Arrow Head
 @ $C3F0 label=Graphics_DownArrowHead
+D $C3F0 The low bytes of the addresses for the left and right sides of this
+. graphic. #R$75AA only uses the first one, as the right side always follows the
+. left side in memory.
 N $C3F0 #UDGTABLE(default,centre)
 . { #UDGARRAY$02,attr=$06,scale=$04,step=$01($788C-$7894-$08)(down-arrow-head) }
 . UDGTABLE#
@@ -4661,10 +4739,12 @@ N $C3F0 #UDGTABLE(default,centre)
 
 t $C3F2 Messaging: Score
 @ $C3F2 label=Messaging_Score
+D $C3F2 Printed below the panel by #R$75AA, next to the player's score.
   $C3F2,$06 "#STR(#PC,$04,$06)".
 
 t $C3F8 Messaging: Target
 @ $C3F8 label=Messaging_Target
+D $C3F8 Printed below the panel by #R$75AA, next to the high score.
   $C3F8,$07 "#STR(#PC,$04,$07)".
   $C3FF,$01
 
@@ -7306,49 +7386,53 @@ N $E600 The type sets the colour, which decides what happens when the player
 . { #N$02 | #COLOUR$42 }
 . { #N$03 | #COLOUR$46 }
 . TABLE#
-N $E600 Level 1.
+N $E600 Level #N$01.
   $E600,$08 #IF(#PEEK(#PC)&$80)(Not used,Type #N(#PEEK(#PC+$05)/$20&$03)).
 L $E600,$08,$08,$02
-N $E640 Level 2.
+N $E640 Level #N$02.
 @ $E640 label=Table_LevelObjects_LevelTwo
   $E640,$08 #IF(#PEEK(#PC)&$80)(Not used,Type #N(#PEEK(#PC+$05)/$20&$03)).
 L $E640,$08,$08,$02
-N $E680 Level 3.
+N $E680 Level #N$03.
 @ $E680 label=Table_LevelObjects_LevelThree
   $E680,$08 #IF(#PEEK(#PC)&$80)(Not used,Type #N(#PEEK(#PC+$05)/$20&$03)).
 L $E680,$08,$08,$02
-N $E6C0 Level 4.
+N $E6C0 Level #N$04.
 @ $E6C0 label=Table_LevelObjects_LevelFour
   $E6C0,$08 #IF(#PEEK(#PC)&$80)(Not used,Type #N(#PEEK(#PC+$05)/$20&$03)).
 L $E6C0,$08,$08,$02
-N $E700 Level 5.
+N $E700 Level #N$05.
 @ $E700 label=Table_LevelObjects_LevelFive
   $E700,$08 #IF(#PEEK(#PC)&$80)(Not used,Type #N(#PEEK(#PC+$05)/$20&$03)).
 L $E700,$08,$08,$02
-N $E740 Level 6.
+N $E740 Level #N$06.
 @ $E740 label=Table_LevelObjects_LevelSix
   $E740,$08 #IF(#PEEK(#PC)&$80)(Not used,Type #N(#PEEK(#PC+$05)/$20&$03)).
 L $E740,$08,$08,$02
-N $E780 Level 7.
+N $E780 Level #N$07.
 @ $E780 label=Table_LevelObjects_LevelSeven
   $E780,$08 #IF(#PEEK(#PC)&$80)(Not used,Type #N(#PEEK(#PC+$05)/$20&$03)).
 L $E780,$08,$08,$02
-N $E7C0 Level 8.
+N $E7C0 Level #N$08.
 @ $E7C0 label=Table_LevelObjects_LevelEight
   $E7C0,$08 #IF(#PEEK(#PC)&$80)(Not used,Type #N(#PEEK(#PC+$05)/$20&$03)).
 L $E7C0,$08,$08,$02
 
 c $E800 Initialise Demo Mode
 @ $E800 label=InitialiseDemoMode
+D $E800 Starts demo mode, by changing the control method to #R$73B7. The demo
+. starts on level #N($07), as #R$7200 adds one to #R$7820 (which counts from
+. zero).
   $E800,$06 Write #R$73B7 to *#R$782C.
   $E806,$05 Write #N$05 to *#R$7820.
   $E80B,$03 Jump to #R$6CAA.
 
 c $E80E Initialise Game
 @ $E80E label=InitialiseGame
+D $E80E Sets the game up after loading, and then runs the start screen.
   $E80E,$04 Set #REGsp to #N$FFFF.
   $E812,$03 Call #R$6414.
-  $E815,$06 Write #R$6828 to #R$7850.
+  $E815,$06 Write #R$6828 to *#R$7850.
 N $E81B The game comes back to here when it's over, and after the instructions
 . and controls pages.
 @ $E81B label=StartScreen
@@ -7403,6 +7487,7 @@ N $E86C See #POKE(infinite_fuel,Infinite Fuel).
 
 t $E871 Messaging: Welcome
 @ $E871 label=Messaging_Welcome
+D $E871 Printed on the top row of the start screen by #R$E891.
   $E871,$20 "#STR(#PC,$04,$20)".
 
 c $E891 Display Start Screen
@@ -7469,8 +7554,8 @@ N $E8D6 Leave a blank row between the blocks of text.
 
 u $E8E0
 
-c $E8E4 Display Pink Footer
-@ $E8E4 label=DisplayPinkFooter
+c $E8E4 Display Start Screen Footer
+@ $E8E4 label=DisplayStartScreenFooter
 D $E8E4 Draws the footer of the start screen in the bottom third of the screen,
 . using #R$A900.
   $E8E4,$03 Point #REGde at #N$5000 (screen buffer).
@@ -7487,6 +7572,7 @@ N $E8EF The attributes follow on from the pixels, so #REGhl already points to
 c $E8F6 Get Kempston Joystick Input
 @ $E8F6 label=KempstonJoystickInput
 D $E8F6 The input method for a Kempston Joystick, which #R$6B48 jumps to.
+R $E8F6 O:A The player's input, see #R$7828
   $E8F6,$02 Read Kempston Joystick input.
   $E8F8,$01 Return.
 
@@ -7494,14 +7580,20 @@ u $E8F9
 
 t $E900 Messaging: Control Selection
 @ $E900 label=Messaging_ControlSelection
-  $E900,$A0,$20 Wheelie control selection page.
+D $E900 Used by #R$EB43, for choosing the controls and for setting user-defined
+. keys.
+  $E900,$20 "#STR(#PC,$04,$20)".
+L $E900,$20,$05
 @ $E9A0 label=Messaging_Blank
   $E9A0,$40,$20 Empty blanking space.
   $E9E0,$20 "#STR(#PC,$04,$20)".
+N $EA00 Printed above the name of the control which is being set (#R$EA60,
+. #R$EA80, #R$EAA0, #R$EAC0 or #R$EAE0).
 @ $EA00 label=Messaging_ChangeControls
-  $EA00,$20 Change controls for (#R$EA60, #R$EA80, #R$EAA0, #R$EAC0, #R$EAE0).
+  $EA00,$20 "#STR(#PC,$04,$20)".
 @ $EA20 label=Messaging_Warning
-  $EA20,$40,$20 Warning message.
+  $EA20,$20 "#STR(#PC,$04,$20)".
+L $EA20,$20,$02
 @ $EA60 label=Messaging_Left
   $EA60,$20 "#STR(#PC,$04,$20)".
 @ $EA80 label=Messaging_Right
@@ -7683,10 +7775,12 @@ N $EBCA #PUSHS #UDGTABLE(default,centre) {
 
 c $EBE3 Clear Screen And Pause
 @ $EBE3 label=ClearScreen_Pause
+D $EBE3 Clears the screen and then pauses, before the player chooses their own
+. keys.
 E $EBE3 Continue on to #R$EBE6.
   $EBE3,$03 Call #R$749C.
 
-c $EBE6 Long Pause
+c $EBE6 Pause Game
 @ $EBE6 label=PauseLong
 D $EBE6 Pauses for about 2.4 seconds, by counting down #N$10000 steps #N$05
 . times.
@@ -7700,7 +7794,7 @@ D $EBE6 Pauses for about 2.4 seconds, by counting down #N$10000 steps #N$05
 . all of them are done.
   $EBF2,$01 Return.
 
-c $EBF3 Frame Synchronisation
+c $EBF3 Wait For Next Frame
 @ $EBF3 label=WaitForNextFrame
 D $EBF3 Waits for the next frame, and then jumps to the game loop.
   $EBF3,$03 Fetch *#R$785A.
@@ -7717,8 +7811,8 @@ N $EBF9 Wait loop, hold further execution until the frame counter changes to the
 
 u $EBFF
 
-c $EC00 Frame Synchronisation Check
-@ $EC00 label=FrameSyncCheck
+c $EC00 Check For New Frame
+@ $EC00 label=CheckForNewFrame
 D $EC00 Check if this is a new video frame and jump to the game loop if it is.
   $EC00,$01 Switch to the shadow registers.
   $EC01,$01 Save the #REGa register to #REGc' temporarily.
@@ -7754,7 +7848,7 @@ D $EC1E Sets the player's keys to the ones which the AGF interface sends.
   $EC27,$02 Copy the keys.
   $EC29,$01 Return.
 
-c $EC2A Hit Ghostrider Again
+c $EC2A Handler: Hit Ghostrider Again
 @ $EC2A label=HitGhostriderAgain
 D $EC2A The player hit the ghostrider after the race had already started. This
 . leaves them with their last life, and then makes them crash.
@@ -7807,28 +7901,34 @@ N $EC58 Change the border colour for the next note.
   $EC5A,$02,b$01 Keep only bits 0-2 (the border colour) and bit 4 (the speaker).
   $EC5C,$02 Jump to #R$EC37.
 
-c $EC5E Sounds: Level Complete
+c $EC5E Play Level Complete Melody
 @ $EC5E label=Sounds_LevelComplete
+D $EC5E Played when the player completes a level.
 N $EC5E #HTML(#AUDIO0(level-complete.wav)(#INCLUDE(LevelComplete)))
   $EC5E,$03 Point #REGhl at #R$EEE8.
   $EC61,$02 Jump to #R$EC35.
 
-c $EC63 Sounds: The Race Is On!
+c $EC63 Play The Race Is On! Melody
 @ $EC63 label=Sounds_TheRaceIsOn
+D $EC63 Played when the player reaches the ghostrider, which starts the race.
 N $EC63 #HTML(#AUDIO0(race-is-on.wav)(#INCLUDE(RaceIsOn)))
   $EC63,$03 Point #REGhl at #R$EF4F.
   $EC66,$02 Jump to #R$EC35.
 
-c $EC68 Sounds: Ghostrider Has Finished
+c $EC68 Play Ghostrider Has Finished Melody
 @ $EC68 label=Sounds_GhostriderFinished
+D $EC68 Played when the ghostrider wins the race.
 N $EC68 #HTML(#AUDIO0(ghostrider-finished.wav)(#INCLUDE(GhostriderFinished)))
   $EC68,$03 Point #REGhl at #R$EFC2.
   $EC6B,$02 Jump to #R$EC35.
 
 u $EC6D
 
-c $EC6E Player Typed Input
+c $EC6E Get Typed Input
 @ $EC6E label=PlayerTypedInput
+D $EC6E Waits for the player to press a key, and converts lower case letters to
+. upper case.
+R $EC6E O:A ASCII code of the key
   $EC6E,$04 Write #N$00 (cursor type "C", "K" or "L") to
 . *#SKOOLKID$5C41(MODE).
   $EC72,$04 Set CAPS LOCK on, using bit 3 of *#SKOOLKID$5C6A(FLAGS2).
@@ -7844,7 +7944,7 @@ N $EC82 The jump lands one byte into the instruction at #R$EC6E, which looks
   $EC82,$04 Jump to #R$EC6E(#N$EC6F) if the ASCII value of the pressed key is
 . #N$80 or higher (anything higher is invalid).
   $EC86,$03 Return if the ASCII value is lower than #N$60.
-  $EC89,$02 Reset bit 5 of #REGa.
+  $EC89,$02 Convert the letter to upper case.
   $EC8B,$01 Return.
 
 u $EC8C
@@ -8153,24 +8253,31 @@ u $EE09
 
 t $EE14 Messaging: Code Entry
 @ $EE14 label=Messaging_CodeEntry
+D $EE14 Printed by #R$ECAB, to ask for the password of a level.
   $EE14,$40,$20 #TABLE(default,centre) #FOR$00,$20,$20(n,{ "#STR(#PC+n,$04,$20)"
 . }, ) TABLE#
 
 t $EE54 Messaging: Code Mistake
 @ $EE54 label=Messaging_Mistake
+D $EE54 Printed by #R$ECAB, when the password doesn't match any of the levels.
   $EE54,$20 "#STR(#PC,$04,$20)".
 
 t $EE74 Messaging: How To Play Wheelie
 @ $EE74 label=Messaging_HowToPlay
+D $EE74 Printed on the top row of the instructions by #R$ED52.
   $EE74,$20 "#STR(#PC,$04,$20)".
 
 t $EE94 Messaging: Press Any Key
 @ $EE94 label=Messaging_PressAnyKey
+D $EE94 Printed in the footer of the instructions by #R$ED52.
   $EE94,$20 "#STR(#PC,$04,$20)".
 
 t $EEB4 Messaging: Code Letter Position
 @ $EEB4 label=Messaging_CodeLetterPosition
-  $EEB4,$0C,$03
+D $EEB4 Printed by #R$ECAB over the "1ST" in #R$EE14, as each of the other
+. letters is entered.
+  $EEB4,$03 "#STR(#PC,$04,$03)".
+L $EEB4,$03,$04
 
 t $EEC0 Messaging: Passwords
 @ $EEC0 label=Messaging_Passwords
@@ -8206,19 +8313,27 @@ u $EFFF
 
 t $F000 Messaging: Instructions (Page 1)
 @ $F000 label=Messaging_Instructions_FirstPage
-  $F000,$0280,$20 Page 1.
+D $F000 The first page of instructions, printed by #R$ED52.
+  $F000,$20 "#STR(#PC,$04,$20)".
+L $F000,$20,$14
 
 t $F280 Messaging: Instructions (Page 2)
 @ $F280 label=Messaging_Instructions_SecondPage
-  $F280,$0280,$20 Page 2.
+D $F280 The second page of instructions, printed by #R$ED52.
+  $F280,$20 "#STR(#PC,$04,$20)".
+L $F280,$20,$14
 
 t $F500 Messaging: Instructions (Page 3)
 @ $F500 label=Messaging_Instructions_ThirdPage
-  $F500,$0280,$20 Page 3.
+D $F500 The third page of instructions, printed by #R$ED52.
+  $F500,$20 "#STR(#PC,$04,$20)".
+L $F500,$20,$14
 
 t $F780 Messaging: Instructions (Page 4)
 @ $F780 label=Messaging_Instructions_FourthPage
-  $F780,$0280,$20 Page 4.
+D $F780 The fourth page of instructions, printed by #R$ED52.
+  $F780,$20 "#STR(#PC,$04,$20)".
+L $F780,$20,$14
 
 g $FA00 Objects
 @ $FA00 label=Objects

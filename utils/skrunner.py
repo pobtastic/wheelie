@@ -4,7 +4,7 @@ import sys
 import os
 
 WHEELIE_HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WHEELIE_SKOOL = '{}/sources/wheelie.skool'.format(WHEELIE_HOME)
+WHL_SKOOL = '{}/sources/whl.skool'.format(WHEELIE_HOME)
 
 SKOOLKIT_HOME = os.environ.get('SKOOLKIT_HOME')
 SKOOLKIT_TOOLS = "{}/tools".format(SKOOLKIT_HOME)
@@ -24,12 +24,12 @@ else:
 sys.stderr.write("Found SkoolKit in {}\n".format(skool2html.PACKAGE_DIR))
 
 def run_skool2asm():
-    skool2asm.main(['-H'] + sys.argv[1:] + [WHEELIE_SKOOL])
+    skool2asm.main(['-H'] + sys.argv[1:] + [WHL_SKOOL])
 
 def run_skool2html():
     options = "-c Config/InitModule={}:publish -d {}/build/html".format(SKOOLKIT_TOOLS, WHEELIE_HOME)
     art.tprint("Wheelie")
     hex = '-H --ini ListRefs=2 -c Config/GameDir=wheelie --var pub=2'
     dec = '-D --ini ListRefs=2 -c Config/GameDir=wheelie/dec --var pub=4'
-    skool2html.main(options.split() + hex.split() + sys.argv[1:] + [WHEELIE_SKOOL])
-    skool2html.main(options.split() + dec.split() + sys.argv[1:] + [WHEELIE_SKOOL])
+    skool2html.main(options.split() + hex.split() + sys.argv[1:] + [WHL_SKOOL])
+    skool2html.main(options.split() + dec.split() + sys.argv[1:] + [WHL_SKOOL])

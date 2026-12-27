@@ -173,7 +173,13 @@ once.
 Spins next to the player after a crash. There's only one picture at #R$78E0, and
 #R$6E18 turns it by rotating the middle two columns by #N$04 pixels at a time.
 
-#UDGTABLE { #FOR(0,3)(n,#CAROUSEL(n))
+#UDGTABLE { #FOR(0,3)||nn|#PUSHS
+#FOR(0,7)(ll,
+#LET(mid=256*#PEEK($78E1+4*ll)+#PEEK($78E2+4*ll))
+#LET(mid=({mid}*2**(4*nn))%65535)
+#POKES($78E1+4*ll,({mid}/256))#POKES($78E2+4*ll,({mid}&255)))
+#UDGARRAY4,attr=$06,scale=4,step=4($78E0-$78E3)(*carousel-nn)
+#POPS||
 #FRAMES(carousel-0,$0C;carousel-1;carousel-2;carousel-3)(carousel-animated) } UDGTABLE#
 
 [Graphics:arrows:Arrows]

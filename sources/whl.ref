@@ -5,19 +5,19 @@
 ;
 ; To build the HTML disassembly, run these commands:
 ;   tap2sna.py @wheelie.t2s
-;   sna2skool.py -H --ini ListRefs=2 -c sources/wheelie.ctl Wheelie.z80 > sources/wheelie.skool
-;   skool2html.py -H sources/wheelie.skool -T dark -T wide -toOa
+;   sna2skool.py -H --ini ListRefs=2 -c sources/whl.ctl Wheelie.z80 > sources/whl.skool
+;   skool2html.py -H sources/whl.skool -T dark -T wide -toOa
 
 [Config]
 Expand=#INCLUDE(Expand)
 RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;graphics.ref;locations.ref;pokes.ref;sounds.ref
 GameDir=wheelie
-HtmlWriterClass=:wheelie.WheelieHtmlWriter
+HtmlWriterClass=:whl.WheelieHtmlWriter
 
 [Game]
 Game=Wheelie
 Logo=#LOGO0,0(logo)
-Release=Wheelie RAM disassembly (work in progress) 20261223
+Release=Wheelie RAM disassembly 20261223
 Copyright=&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/wheelie/
 Canonical=https://skoolkit.arcadegeek.co.uk/wheelie/
@@ -27,14 +27,21 @@ LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}
 StyleSheet=wheelie.css;skoolkit.css;skoolkit-dark.css
 
-[PageHeaders]
-GameIndex=The complete<>RAM disassembly (work in progress)
-
 [Index]
 MemoryMaps
 Graphics
 DataTables
 Reference
+
+[Index:MemoryMaps:Memory Maps]
+MemoryMap
+RoutinesMap
+DataMap
+MessagesMap
+UnusedMap
+
+[Index:DataTables:Data Tables And Buffers]
+GameStatusBuffer
 
 [Index:Graphics:Graphics And Sounds]
 Graphics
@@ -53,7 +60,7 @@ SectionPrefix=Graphics
 
 [Page:LevelMap]
 JavaScript=openseadragon.min.js;level-map.js
-PageContent=#INCLUDE(LevelMap)
+SectionPrefix=Level
 
 [Page:Locations]
 SectionPrefix=Location
@@ -68,33 +75,137 @@ Locations=graphics/locations.html
 Sounds=sound/sounds.html
 
 [Titles+]
+GameStatusBuffer=Game Status Buffer
 LevelMap=Level Map
 Locations=Level Sections
+MemoryMap=Memory Map
+UnusedMap=Unused Addresses
 
 [PageHeaders+]
+Asm-g=Game Status Buffer
 LevelMap=Level Map
 Locations=Level Sections
 
-[LevelMap]
-<p>
-An example of each level, with the objects in their starting positions. The
-levels don't have a fixed layout: #R$6500 builds a new one each time, so these
-won't match a real game.
-</p>
-<p>
-Every level has #N$0C sections. The first and last are always the same, and
-the #N$0A in between are picked at random from the ones on the
-<a href="locations.html">Level Sections</a> page. The obstacles are picked at
-random by #R$64AA. The level number only changes the name and the objects,
-which come from #R$E600.
-</p>
-#HTML(<div class="level-map-viewer" id="level-map-viewer"></div>)
-<p class="level-map-hint">Drag to move. Scroll or pinch to zoom.</p>
+[Level:about:How The Levels Are Made]
+The pictures below are an example of each level, with the objects in their
+starting positions. The levels don't have a fixed layout: #R$6500 builds a new
+one each time, so these won't match a real game.
+
+Every level has #N$0C sections. The first and last are always the same, and the
+#N$0A in between are picked at random from the ones on the
+#LINK(Locations)(Level Sections) page. The
+#LINK(Graphics#obstacles)(obstacles) are picked at random by #R$64AA. The level
+number only changes the name and the objects.
+
+[Level:level-1:Level #N$01]
+"THE BOUNCING HEDGEHOGS". The name is at #R$BBA0, and the objects are at
+#R$E600.
+
+Objects:
+#LIST
+{ #LINK(Graphics#wheel)(wheels) }
+{ #LINK(Graphics#hedgehogs)(hedgehogs) }
+LIST#
+
+#LEVELVIEWER(1)
+
+[Level:level-2:Level #N$02]
+"THE WILY WALLABIES". The name is at #R$BBBC, and the objects are at #R$E640.
+
+Objects:
+#LIST
+{ #LINK(Graphics#wheel)(wheels) }
+{ #LINK(Graphics#wallabies)(wallabies) }
+LIST#
+
+#LEVELVIEWER(2)
+
+[Level:level-3:Level #N$03]
+"THE KILLER BEES". The name is at #R$BBD8, and the objects are at #R$E680.
+
+Objects:
+#LIST
+{ #LINK(Graphics#wheel)(wheels) }
+{ #LINK(Graphics#bees)(bees) }
+LIST#
+
+#LEVELVIEWER(3)
+
+[Level:level-4:Level #N$04]
+"ALL THAT BOUNCES". The name is at #R$BBF4, and the objects are at #R$E6C0.
+
+Objects:
+#LIST
+{ #LINK(Graphics#wheel)(wheels) }
+{ #LINK(Graphics#hedgehogs)(hedgehogs) }
+{ #LINK(Graphics#wallabies)(wallabies) }
+LIST#
+
+#LEVELVIEWER(4)
+
+[Level:level-5:Level #N$05]
+"THE SWARM". The name is at #R$BC10, and the objects are at #R$E700.
+
+Objects:
+#LIST
+{ #LINK(Graphics#wheel)(wheels) }
+{ #LINK(Graphics#bees)(bees) }
+LIST#
+
+#LEVELVIEWER(5)
+
+[Level:level-6:Level #N$06]
+"SPRING AND STING". The name is at #R$BC2C, and the objects are at #R$E740.
+
+Objects:
+#LIST
+{ #LINK(Graphics#wheel)(wheels) }
+{ #LINK(Graphics#wallabies)(wallabies) }
+{ #LINK(Graphics#bees)(bees) }
+LIST#
+
+#LEVELVIEWER(6)
+
+[Level:level-7:Level #N$07]
+"NIGHTMARE PARK". The name is at #R$BC48, and the objects are at #R$E780.
+
+Objects:
+#LIST
+{ #LINK(Graphics#wheel)(wheels) }
+{ #LINK(Graphics#hedgehogs)(hedgehogs) }
+{ #LINK(Graphics#wallabies)(wallabies) }
+{ #LINK(Graphics#bees)(bees) }
+LIST#
+
+#LEVELVIEWER(7)
+
+[Level:level-8:Level #N$08]
+"ABANDON ALL HOPE!". The name is at #R$BC64, and the objects are at #R$E7C0.
+
+Objects:
+#LIST
+{ #LINK(Graphics#wheel)(wheels) }
+{ #LINK(Graphics#hedgehogs)(hedgehogs) }
+{ #LINK(Graphics#wallabies)(wallabies) }
+{ #LINK(Graphics#bees)(bees) }
+LIST#
+
+#LEVELVIEWER(8)
 
 [Expand]
 ; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
 #DEF(#LOGO(dark,trans)(fname)
   #SCR$01,$00,$00,$20,$08,$A900,$B100({ImagePath}/$fname)
+)
+
+; The picture of a level, which level-map.js turns into a viewer. The pictures
+; are drawn by utils/render_wheelie_map.py.
+#DEF(#LEVELVIEWER(n)
+  #HTML(<div class="level-map-viewer">
+  <img alt="Level $n" src="../images/levels/level-$n.png" />
+  </div>
+  <p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
+  on a Mac) and scroll to zoom.</p>)
 )
 
 ; Draws terrain blocks from the pattern numbers at $8000. #TERRAINPOKE builds
@@ -117,12 +228,6 @@ which come from #R$E600.
 #DEF(#TERRAIN(n)
   #PUSHS #POKES$4000,0,128 #TERRAINPOKE($n,0,0,4)
   #UDGARRAY4,scale=2($4000-$4078-8)[$4800-$480F-1](terrain-$n) #POPS)
-
-; A level section join: three columns of four terrain blocks.
-#DEF(#TERRAINJOIN(n)
-  #PUSHS #POKES$4000,0,1536
-  #FOR(0,2)(cc,#FOR(0,3)(rr,#TERRAINPOKE(#PEEK($B400+12*$n+4*cc+rr),4*cc,4*rr,12)))
-  #UDGARRAY12,scale=2($4000-$45F8-8)[$4800-$48BF-1](level-section-join-$n) #POPS)
 
 ; A sprite, drawn by the game's own routine at $692C on an empty screen. The
 ; picture is the w x h character area at x,y.
@@ -147,13 +252,3 @@ which come from #R$E600.
   #FOR(0,3)(cc,#TERRAINPOKE(#PEEK($addr+cc),4*cc,0,16))
   #IF($rows>1)(#FOR(0,3)(cc,#TERRAINPOKE(#IF(cc==1||cc==2)(#PEEK($addr+3+cc),0),4*cc,4,16)))
   #UDGARRAY16,scale=2($4000-($4000+128*($rows*4-1)+120)-8)[$4800-($4800+64*$rows-1)-1]($fname) #POPS)
-
-; The carousel at $78E0, with its middle two columns turned n times.
-#DEF(#CAROUSEL(n)
-  #PUSHS
-  #FOR(0,7)(ll,
-    #LET(mid=256*#PEEK($78E1+4*ll)+#PEEK($78E2+4*ll))
-    #LET(mid=({mid}*2**(4*$n))%65535)
-    #POKES($78E1+4*ll,({mid}/256))#POKES($78E2+4*ll,({mid}&255)))
-  #UDGARRAY4,attr=$06,scale=4,step=4($78E0-$78E3)(*carousel-$n)
-  #POPS)

@@ -11,12 +11,11 @@ The terrain is drawn from the pattern numbers at $8000 and the patterns at
 $7C00, with the colours chosen in the same way as $6700. The objects are
 drawn by the game's own routine at $716E, in their starting positions.
 
-Writes level-map.dzi plus PNG tiles into each images directory.
+Writes one PNG for each level (levels/level-1.png and so on) into each images
+directory.
 """
 import argparse
-import math
 import os
-import shutil
 import sys
 
 import numpy as np
@@ -25,8 +24,7 @@ from skoolkit import ROM48, read_bin_file
 from skoolkit.simulator import Simulator
 from skoolkit.snapshot import get_snapshot
 
-NAME = 'level-map'
-TILE_SIZE = 512
+DIRECTORY = 'levels'
 
 LEVEL_BUFFER = 0x9E00
 OBJECTS = 0xFA00
@@ -40,10 +38,6 @@ ROWS = 5
 BLOCK = 32
 # The playarea starts from the third character row of the level.
 TOP = 16
-
-TITLE_H = 32
-GAP = 16
-TITLE_EVERY = 2048
 
 PC = 24
 STOP = 0x0000
@@ -195,73 +189,26 @@ def draw_objects(memory, image):
 def level_name(memory, level):
     base = LEVEL_NAMES + (level - 1) * 28
     text = ''.join(chr(c) for c in memory[base + 1:base + 28])
-    return ' '.join(text.split()), memory[base]
+    return ' '.join(text.split())
 
 
-def draw_text(memory, image, text, x, y, colour):
-    for i, char in enumerate(text):
-        glyph = memory[0x3C00 + ord(char) * 8:0x3C08 + ord(char) * 8]
-        for line, bits in enumerate(glyph):
-            for bit in range(8):
-                if bits & (128 >> bit):
-                    px, py = x + (i * 8 + bit) * 2, y + line * 2
-                    image[py:py + 2, px:px + 2] = colour
-
-
-def compose(memory, terrain):
-    width = LEVEL_SECTIONS * COLUMNS * BLOCK
-    height = ROWS * BLOCK
-    pitch = TITLE_H + height + GAP
-    canvas = np.zeros((LEVELS * pitch, width, 3), np.uint8)
+def render_levels(memory):
+    """Return a picture of each level, in order."""
+    terrain = Terrain(memory)
+    images = []
     for level in range(1, LEVELS + 1):
         built = build_level(memory, level)
         image = terrain.draw(level_rows(built))
         count = draw_objects(built, image)
-        name, _ = level_name(memory, level)
-        top = (level - 1) * pitch
-        title = 'LEVEL %d: %s' % (level, name)
-        for x in range(8, width, TITLE_EVERY):
-            draw_text(memory, canvas, title, x, top + 8, COLOURS[15])
-        canvas[top + TITLE_H:top + TITLE_H + height] = image
-        print('level %d: %s, %d objects' % (level, name, count), flush=True)
-    return Image.fromarray(canvas)
-
-
-def write_dzi(image, dest):
-    width, height = image.size
-    max_level = math.ceil(math.log2(max(width, height)))
-    files_dir = os.path.join(dest, NAME + '_files')
-    if os.path.isdir(files_dir):
-        shutil.rmtree(files_dir)
-    with open(os.path.join(dest, NAME + '.dzi'), 'w') as handle:
-        handle.write(
-            '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<Image xmlns="http://schemas.microsoft.com/deepzoom/2008"\n'
-            '       Format="png" Overlap="0" TileSize="%d">\n'
-            '  <Size Width="%d" Height="%d"/>\n'
-            '</Image>\n' % (TILE_SIZE, width, height)
-        )
-
-    written = 0
-    for level in range(max_level, -1, -1):
-        level_dir = os.path.join(files_dir, str(level))
-        os.makedirs(level_dir)
-        lw, lh = image.size
-        for ty in range(math.ceil(lh / TILE_SIZE)):
-            for tx in range(math.ceil(lw / TILE_SIZE)):
-                x, y = tx * TILE_SIZE, ty * TILE_SIZE
-                tile = image.crop((x, y, min(x + TILE_SIZE, lw),
-                                   min(y + TILE_SIZE, lh)))
-                tile.save(os.path.join(level_dir, '%d_%d.png' % (tx, ty)))
-                written += 1
-        image = image.resize((math.ceil(lw / 2), math.ceil(lh / 2)),
-                             Image.Resampling.BOX)
-    return written
+        print('level %d: %s, %d objects' % (level, level_name(memory, level),
+                                            count), flush=True)
+        images.append(Image.fromarray(image))
+    return images
 
 
 def main(argv):
     parser = argparse.ArgumentParser(
-        description="Render Wheelie's Deep Zoom level map.")
+        description="Render an example of each of Wheelie's levels.")
     parser.add_argument('snapshot', help='Wheelie Z80/SNA snapshot')
     parser.add_argument('dest', nargs='+',
                         help='HTML images directory (repeat to copy)')
@@ -269,14 +216,13 @@ def main(argv):
 
     memory = list(get_snapshot(args.snapshot))
     memory[0:0x4000] = list(read_bin_file(ROM48))
-    terrain = Terrain(memory)
-    image = compose(memory, terrain)
-    print('image %dx%d' % image.size, flush=True)
-
+    images = render_levels(memory)
     for dest in args.dest:
-        os.makedirs(dest, exist_ok=True)
-        tiles = write_dzi(image, dest)
-    print('wrote %d tiles' % tiles, flush=True)
+        directory = os.path.join(dest, DIRECTORY)
+        os.makedirs(directory, exist_ok=True)
+        for level, image in enumerate(images, 1):
+            image.save(os.path.join(directory, 'level-%d.png' % level))
+    print('wrote %d levels' % len(images), flush=True)
 
 
 if __name__ == '__main__':

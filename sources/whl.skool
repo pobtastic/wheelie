@@ -13,7 +13,7 @@
 
 ; Loading Screen
 ;
-; .
+; The screen which is shown while the game loads.
 ;
 ; .
 ;
@@ -492,6 +492,8 @@ u$5D27 DEFB $78,$78,$78,$78,$78,$78,$78,$78
 ;
 ; Used by the routines at #R$64AA, #R$6500, #R$7088, #R$709D, #R$7200 and
 ; #R$73B7.
+; .
+; Fetches the next random number, without changing any other registers.
 ;
 ; O:A Random number
 ;
@@ -527,7 +529,7 @@ c$6414 LD HL,($5C78) ; Fetch *#SKOOLKID$5C78(FRAMES).
  $641A JR NZ,$641D   ; Jump to #R$641D if this isn't zero.
  $641C INC A         ; Use #N$01 instead of zero.
 ; Convert this to a page from #N$79 to #N$7B.
-@label=SkipNonZero
+@label=SetRandomNumberSeed_StorePage
 *$641D ADD A,$78     ; {Add #N($78), and store the page in #REGh.
  $641F LD H,A        ; }
  $6420 LD ($781E),HL ; Write the position to *#R$781E.
@@ -536,6 +538,9 @@ c$6414 LD HL,($5C78) ; Fetch *#SKOOLKID$5C78(FRAMES).
 ; Copy Level Data to Level Buffer
 ;
 ; Used by the routine at #R$6500.
+; .
+; Copies one section of the level into the level buffer, and leaves #REGde
+; pointing to where the next section goes.
 ;
 ; HL Source data pointer
 ; DE Destination buffer pointer
@@ -693,19 +698,17 @@ c$6440 LD A,$0A      ; Start with the #N$0A random sections.
 ; Unused
 u$64A4 DEFB $00,$00,$00,$00,$00,$00
 
-; Level Object Placement And Special Terrain Generation
+; Place Level Objects
 ;
 ; Used by the routine at #R$6500.
-;
 ; .
-;
-; Search the level buffer for special terrain markers (#N$32) and replace
-; with objects/ terrain.
-@label=ObjectPlacement_SpecialTerrain
+; Replaces each special terrain marker (#N$32) in the level buffer with an
+; object from #R$B46C, picked at random.
+@label=PlaceLevelObjects
 c$64AA LD HL,$9E00   ; Point #REGhl at #R$9E00.
  $64AD LD BC,$0A00   ; Set the length of the level buffer in #REGbc (#N$0A00
                      ; bytes).
-@label=ObjectPlacement_SpecialTerrain_Loop
+@label=PlaceLevelObjects_Loop
 *$64B0 LD A,$32      ; {Search for the next #N$32 marker in the level buffer.
  $64B2 CPIR          ; }
  $64B4 LD A,B        ; {Return if no more markers were found.
@@ -789,7 +792,7 @@ c$64AA LD HL,$9E00   ; Point #REGhl at #R$9E00.
  $64F7 DJNZ $64F4    ; Decrease the byte counter by one and loop back to #R$64F4 until all
                      ; bytes have been written into the buffer.
 ; Continue searching for the next terrain markers.
-@label=ObjectPlacement_SpecialTerrain_Next
+@label=PlaceLevelObjects_Next
 *$64F9 POP BC        ; {Restore the buffer counter and level buffer position
  $64FA POP HL        ; from the stack.}
  $64FB JR $64B0      ; Jump to #R$64B0.
@@ -1274,21 +1277,24 @@ c$6700 LD DE,$7802   ; Point #REGde at the new column of terrain data, #R$7802.
 @label=FillNewAttributeColumn_Loop
 *$6705 LD A,(DE)     ; Read the terrain data into #REGa.
  $6706 INC E         ; Move to the next column of terrain data.
- $6707 LD C,$04      ; Set the default colour in #REGc to #INK$04.
+ $6707 LD C,$04      ; Set the default colour in #REGc to #COLOUR$04.
  $6709 CP $0F        ; {Jump to #R$6722 if the terrain byte is lower than #N($0F), or is
  $670B JR C,$6722    ; #N$90 or higher.
  $670D CP $90        ;
  $670F JR NC,$6722   ; }
- $6711 INC C         ; Increment the colour byte in #REGc by one (to #INK$05).
+ $6711 INC C         ; Increment the colour byte in #REGc by one (to
+                     ; #COLOUR$05).
  $6712 CP $3D        ; {Jump to #R$6722 if the terrain byte is lower than
  $6714 JR C,$6722    ; #N$3D.}
- $6716 INC C         ; Increment the colour byte in #REGc by one (to #INK$06).
+ $6716 INC C         ; Increment the colour byte in #REGc by one (to
+                     ; #COLOUR$06).
  $6717 CP $51        ; {Jump to #R$6722 if the terrain byte is lower than
  $6719 JR C,$6722    ; #N$51.}
- $671B LD C,$02      ; Set the colour in #REGc to #INK$02.
+ $671B LD C,$02      ; Set the colour in #REGc to #COLOUR$02.
  $671D CP $6F        ; {Jump to #R$6722 if the terrain byte is lower than
  $671F JR C,$6722    ; #N$6F.}
- $6721 INC C         ; Increment the colour byte in #REGc by one (to #INK$03).
+ $6721 INC C         ; Increment the colour byte in #REGc by one (to
+                     ; #COLOUR$03).
 ; The colour has been picked, so use it.
 @label=SetNewAttributeColumn_Colour
 *$6722 LD (HL),C     ; Write the attribute byte in #REGc to the attribute
@@ -1525,7 +1531,7 @@ c$6828 LD DE,$FE00   ; Set #REGd to #N$FE and #REGe to #N$00.
                      ; #TABLE(default,centre,centre,centre,centre,centre,centre)
                      ; { =h,r2 Port Number | =h,c5 Bit }
                      ; { =h 0 | =h 1 | =h 2 | =h 3 | =h 4 }
-                     ; { #N$FE | SHIFT | Z | X | C | V }
+                     ; { #N$FE | CAPS SHIFT | Z | X | C | V }
                      ; { #N$FD | A | S | D | F | G }
                      ; { #N$FB | Q | W | E | R | T }
                      ; { #N$F7 | 1 | 2 | 3 | 4 | 5 }
@@ -1617,6 +1623,9 @@ u$687D DEFB $00,$00,$00
 ; Display Speedometer
 ;
 ; Used by the routine at #R$6B4C.
+; .
+; Updates the speedometer on the panel. The faster the player is moving,
+; the earlier the copy starts from in #R$B49C.
 ;
 ; A The speed value
 ; DE Points to #N$5A45 (attribute buffer), which is the speedometer
@@ -1640,13 +1649,16 @@ c$6880 BIT 7,A       ; {Jump to #R$6885 if the player is moving right.
  $6891 LD H,$B4      ; Set #REGh to the high byte of the display data table.
 ; Continue on to #R$6893.
 
-; Copy #N$0C Bytes
+; Update Gauge
 ;
 ; Used by the routines at #R$6D28 and #R$763C.
+; .
+; Updates one of the gauges on the panel, by copying its attributes to the
+; attribute buffer.
 ;
 ; HL Source address
 ; DE Destination address
-@label=CopyTwelveBytes
+@label=UpdateGauge
 c$6893 LDI           ; {Copy #N$0C bytes from the source address to the destination
  $6895 LDI           ; address.
  $6897 LDI           ;
@@ -1667,14 +1679,17 @@ u$68AC DEFB $00
 ; Remove Sprites
 ;
 ; Used by the routines at #R$6AAC, #R$6C00, #R$6E18, #R$763C and #R$76D7.
+; .
+; Takes every sprite off the screen, by putting back the background which
+; was saved when they were drawn.
 @label=RemoveSprites
 c$68AD LD A,($781B)  ; {Return if *#R$781B is zero (no sprite blocks on the
  $68B0 AND A         ; screen).
  $68B1 RET Z         ; }
 ; Whilst this routine is clearing sprites, the data is stored per
-; character block, e.g. a kangaroo may span 3 character blocks - and data is
-; stored individually for each of those three blocks, so the count is +3 for
-; a kangaroo (when it is covering those three blocks).
+; character block, e.g. a wallaby may span #N$03 character blocks - and data
+; is stored individually for each of those blocks, so the count is +#N$03 for a
+; wallaby (when it is covering those #N$03 blocks).
  $68B2 LD HL,($781C) ; Point #REGhl at the end of the saved data, using
                      ; *#R$781C.
  $68B5 LD B,A        ; Set a counter in #REGb of the number of character blocks needed to
@@ -1739,6 +1754,9 @@ u$68E8 DEFB $00,$00,$00,$00
 ; Complete Sprite Sequence
 ;
 ; Used by the routines at #R$692C and #R$6DA8.
+; .
+; Finishes drawing a sprite, by storing how much background has been saved
+; so far. The next sprite then carries on from there.
 ;
 ; B' Active block counter
 ; HL' Sprite background buffer pointer
@@ -1754,6 +1772,10 @@ c$68EC EXX           ; Switch to the shadow registers.
 ; Draw Sprite
 ;
 ; Used by the routines at #R$692C and #R$6DA8.
+; .
+; Draws #N$04 pixel lines of a sprite, which is half a character block.
+; The background only uses every other pixel line, so just the first and third
+; lines are saved.
 ;
 ; BC Sprite data pointer
 ; HL Screen buffer address
@@ -1788,7 +1810,7 @@ c$68F6 LD A,(HL)     ; Read the current screen data (row #N$01).
  $690E INC BC        ; Move to the next sprite data byte.
  $690F RET           ; Return.
 
-; Convert Screen Buffer Address To Attribute Buffer
+; Convert Screen Address
 ;
 ; Used by the routines at #R$692C and #R$6DA8.
 ; .
@@ -1799,7 +1821,7 @@ c$68F6 LD A,(HL)     ; Read the current screen data (row #N$01).
 ;
 ; The high byte needs to be #N$58 for the top third of the screen, or
 ; #N$59 for the middle third.
-@label=ScreenBufferToAttributeBuffer
+@label=ConvertScreenAddress
 c$6910 LD A,H        ; {Set the carry flag if this is in the top third of the
  $6911 SUB $48       ; screen.}
  $6913 SBC A,A       ; Set #REGa to #N$FF if the carry flag is set, or #N$00 if
@@ -1902,7 +1924,7 @@ c$692C LD B,A        ; Keep the sprite frame ID in #REGb.
 ; with its offset from the last block drawn.
  $6948 LD A,(BC)     ; Fetch the column offset.
 ; Move to the start of this column.
-@label=ProcessNextFrame
+@label=DrawSpriteObject_ColumnLoop
 *$6949 INC BC        ; Move to the row offset.
  $694A ADD A,E       ; {Add the column offset to the screen column.
  $694B LD E,A        ; }
@@ -1920,13 +1942,13 @@ c$692C LD B,A        ; Keep the sprite frame ID in #REGb.
  $6955 CP $20        ;
  $6957 JR C,$696E    ; }
 ; The block is off the screen, so skip it.
-@label=SkipToNextFrame
+@label=DrawSpriteObject_SkipBlock
 *$6959 LD HL,$0008   ; {Move past the #N($0008,$04,$04) bytes of pixel data for
  $695C ADD HL,BC     ; this block.
  $695D LD B,H        ;
  $695E LD C,L        ; }
 ; Check for the end of the column (#N$FF).
-@label=CheckNextFrame
+@label=DrawSpriteObject_TestTerminator
 *$695F LD A,(BC)     ; {Set the zero flag if this is the end of the column.
  $6960 INC A         ; }
  $6961 LD A,$01      ; Set the row offset to #N($01), for the block directly
@@ -1942,7 +1964,7 @@ c$692C LD B,A        ; Keep the sprite frame ID in #REGb.
  $696B JP $68EC      ; Jump to #R$68EC.
 ; The block is on the screen, so draw it. First, convert the row and
 ; column into a screen buffer address.
-@label=DrawVisibleFrame
+@label=DrawSpriteObject_DrawBlock
 *$696E LD A,D        ; {Add the row to the high byte of the screen buffer.
  $696F ADD A,$40     ; }
  $6971 AND %01001000 ; Keep only bits 3 and 6, which select the third of the
@@ -2292,6 +2314,9 @@ u$6AA6 DEFB $00,$00,$00,$00,$00,$00
 ; Move Player Left
 ;
 ; Used by the routine at #R$6C00.
+; .
+; Moves the player one step to the left through the terrain. #R$6A00 does
+; the same for moving right.
 @label=MovePlayerLeft
 c$6AAC LD A,($7830)  ; {Decrease the position within the terrain section
  $6AAF DEC A         ; (*#R$7830) by one.}
@@ -2331,7 +2356,7 @@ c$6AAC LD A,($7830)  ; {Decrease the position within the terrain section
  $6ADE LD A,$7F      ; Set #REGa to the slowest speed for moving left (#N$7F).
 ; Both directions meet here to set the new speed.
 @label=TurnAround_SetSpeed
-*$6AE0 LD HL,$7821   ; {Write the new speed to #R$7821, #R$7822 and #R$7823.
+*$6AE0 LD HL,$7821   ; {Write the new speed to *#R$7821, *#R$7822 and *#R$7823.
  $6AE3 LD (HL),A     ;
  $6AE4 INC L         ;
  $6AE5 LD (HL),A     ;
@@ -2387,22 +2412,24 @@ c$6AAC LD A,($7830)  ; {Decrease the position within the terrain section
 ; Unused
 u$6B2A DEFB $00,$00,$00
 
-; Handler: Player Sprite
+; Draw Player Sprite
 ;
 ; Used by the routines at #R$6E18, #R$7311, #R$763C and #R$76D7.
-@label=Handler_PlayerSprite
+; .
+; Draws the player in the middle of the playarea, a few columns further
+; right when they're moving left.
+@label=DrawPlayerSprite
 c$6B2D LD A,($7822)  ; Fetch the speed from *#R$7822.
- $6B30 LD E,$0D      ; Set the sprite offset in #REGe (#N$0D bytes).
+ $6B30 LD E,$0D      ; Set the screen column in #REGe to #N$0D.
  $6B32 BIT 7,A       ; Check the direction bit.
- $6B34 JR NZ,$6B38   ; Jump to #R$6B38 if the player is moving forwards.
- $6B36 LD E,$12      ; Set an alternate sprite offset for the left-facing sprite (#N$12
-                     ; bytes).
+ $6B34 JR NZ,$6B38   ; Jump to #R$6B38 if the player is moving right.
+ $6B36 LD E,$12      ; Use column #N$12 instead, as the player is moving left.
 ; Draw the player's sprite.
 @label=SetPlayerSpriteDirection
-*$6B38 LD C,$07      ; Set #INK$07 to #REGc.
- $6B3A LD HL,$7833   ; {Fetch #R$7833 in #REGd.
+*$6B38 LD C,$07      ; Set #REGc to #COLOUR$07.
+ $6B3A LD HL,$7833   ; {Fetch *#R$7833 into #REGd.
  $6B3D LD D,(HL)     ; }
- $6B3E INC L         ; {Fetch #R$7834 in #REGa.
+ $6B3E INC L         ; {Fetch *#R$7834 into #REGa.
  $6B3F LD A,(HL)     ; }
  $6B40 CALL $692C    ; Call #R$692C.
  $6B43 RET           ; Return.
@@ -2420,6 +2447,8 @@ u$6B47 DEFB $00
 ; Used by the routine at #R$6C00.
 ; .
 ; Reads the player's input, using whichever control method is in use.
+;
+; O:A The player's input, see #R$7828
 @label=GetControls
 c$6B48 LD HL,($782C) ; Fetch the address of the control method from *#R$782C.
  $6B4B JP (HL)       ; Jump to the control method.
@@ -2439,24 +2468,24 @@ c$6B4C LD ($7828),A  ; Store the current player input state in *#R$7828.
 ; .
 ; Note that the middle body section is shared between the "UP" and "DOWN"
 ; arrows, this is why the logic controls three colour variables.
- $6B4F LD C,$00      ; Initialise the "UP" indicator colour in #REGc to #INK$00
-                     ; (OFF).
- $6B51 LD DE,$0606   ; Set #INK$06 (ON) for both #REGd (the middle body section of the
+ $6B4F LD C,$00      ; Initialise the "UP" indicator colour in #REGc to
+                     ; #COLOUR$00 (OFF).
+ $6B51 LD DE,$0606   ; Set #COLOUR$06 (ON) for both #REGd (the middle body section of the
                      ; indicators) and #REGe (the "DOWN" indicator).
  $6B54 BIT 2,A       ; {Jump to #R$6B61 if "DOWN" is being pressed.
  $6B56 JR NZ,$6B61   ; }
 ; A "DOWN" key is not being pressed, so activate the "UP" indicator.
- $6B58 LD C,E        ; Change the "UP" indicator colour in #REGc to #INK$06
+ $6B58 LD C,E        ; Change the "UP" indicator colour in #REGc to #COLOUR$06
                      ; (ON).
- $6B59 LD E,$00      ; Clear the "DOWN" indicator colour in #REGe to #INK$00
+ $6B59 LD E,$00      ; Clear the "DOWN" indicator colour in #REGe to #COLOUR$00
                      ; (OFF).
  $6B5B BIT 3,A       ; {Jump to #R$6B61 if "UP" is being pressed.
  $6B5D JR NZ,$6B61   ; }
 ; Neither "UP" nor "DOWN" is being pressed, so clear both indicators.
- $6B5F LD C,E        ; Clear the "UP" indicator colour in #REGc to #INK$00
+ $6B5F LD C,E        ; Clear the "UP" indicator colour in #REGc to #COLOUR$00
                      ; (OFF).
- $6B60 LD D,E        ; Clear the middle body section colour in #REGd to #INK$00
-                     ; (OFF).
+ $6B60 LD D,E        ; Clear the middle body section colour in #REGd to
+                     ; #COLOUR$00 (OFF).
 ; Paint the indicators.
 ; .
 ; First paint the "UP" section.
@@ -2604,7 +2633,7 @@ c$6B4C LD ($7828),A  ; Store the current player input state in *#R$7828.
 ; Unused
 u$6BFC DEFB $00,$00,$00,$00
 
-; Game Loop
+; Run Game Loop
 ;
 ; Used by the routines at #R$EBF3 and #R$EC00.
 ; .
@@ -2727,13 +2756,13 @@ c$6C00 LD A,($782B)  ; {Flip bit 0 of *#R$782B.
  $6CA8 NOP           ;
  $6CA9 NOP           ; }
 
-; Game Initialisation
+; Start New Game
 ;
 ; Used by the routines at #R$E800 and #R$ECAB.
 ; .
 ; Resets everything for a new game, builds the level, and draws the
 ; playarea.
-@label=GameInitialisation
+@label=StartNewGame
 c$6CAA CALL $75AA    ; Call #R$75AA.
 ; This entry point is used by the routine at #R$76D7.
 ; .
@@ -2757,14 +2786,14 @@ c$6CAA CALL $75AA    ; Call #R$75AA.
 ; Write #N$80 to #FOR$00,$02,,$01(n,#R($7821+n), , and ). This is the
 ; slowest speed, facing right.
  $6CCA LD B,$03      ; Set a counter in #REGb for #N$03 speeds.
-@label=GameInitialisation_SpeedLoop
+@label=StartNewGame_SpeedLoop
 *$6CCC LD (HL),$80   ; Set this speed to #N$80.
  $6CCE INC L         ; Move on to the next speed.
  $6CCF DJNZ $6CCC    ; Decrease the counter by one and loop back to #R$6CCC until all of
                      ; the speeds are set.
 ; Write #N$00 to #FOR$00,$07,,$01(n,#R($7824+n), , and ).
  $6CD1 LD B,$08      ; Set a counter in #REGb for #N$08 states.
-@label=GameInitialisation_ClearLoop
+@label=StartNewGame_ClearLoop
 *$6CD3 LD (HL),$00   ; Clear this state.
  $6CD5 INC L         ; Move on to the next state.
  $6CD6 DJNZ $6CD3    ; Decrease the counter by one and loop back to #R$6CD3 until all of
@@ -2796,7 +2825,7 @@ c$6CAA CALL $75AA    ; Call #R$75AA.
 ; until there's somewhere suitable for the player to start: either block
 ; #N($01), or blocks #N$2E to #N$31.
  $6CFA LD HL,$A1E0   ; Point #REGhl at #R$A1E0.
-@label=GameInitialisation_DemoStartLoop
+@label=StartNewGame_DemoStartLoop
 *$6CFD LD A,(HL)     ; Fetch the terrain block.
  $6CFE DEC L         ; Move left one column.
  $6CFF DEC A         ; {Jump to #R$6D0A if this is block #N$01.
@@ -2806,31 +2835,33 @@ c$6CAA CALL $75AA    ; Call #R$75AA.
  $6D06 CP $2D        ; {Jump back to #R$6CFD to try again if this is lower than
  $6D08 JR C,$6CFD    ; block #N$2E.}
 ; This is where the player starts.
-@label=GameInitialisation_StoreDemoStart
+@label=StartNewGame_StoreDemoStart
 *$6D0A LD A,L        ; {Set #REGa to the column of this block, as #REGl has already moved
  $6D0B INC A         ; past it.}
  $6D0C LD ($782E),A  ; Write this to the low byte of *#R$782E.
  $6D0F DEC L         ; {Move left two more columns, so that the playarea starts #N$03
  $6D10 DEC L         ; columns behind the player.}
 ; Draw the playarea.
-@label=GameInitialisation_DrawPlayarea
+@label=StartNewGame_DrawPlayarea
 *$6D11 LD H,$9E      ; Set #REGh to the first row of the level, #R$9E00(#N$9E).
  $6D13 XOR A         ; Set the scroll phase in #REGa to #N($00).
  $6D14 CALL $6800    ; Call #R$6800.
 ; This entry point is used by the routine at #R$6E18.
 ; .
 ; Everything is ready, so start the game on the next frame.
-@label=GameInitialisation_StartGame
+@label=StartNewGame_StartGame
 *$6D17 LD A,($5C78)  ; {Set #REGa to the value which *#SKOOLKID$5C78(FRAMES) will have when
  $6D1A INC A         ; the next frame starts.}
  $6D1B JP $EBF6      ; Jump to #R$EBF6.
 
 @org
 
-; Alias: Initialise Game
+; Launch Game
 ;
 ; Used by the routine at #R$5D11.
-@label=Alias_InitialiseGame
+; .
+; #R$5D11 jumps here once the game has been moved into place.
+@label=LaunchGame
 c$6D1E JP $E80E      ; Jump to #R$E80E.
 
 ; Unused
@@ -2841,6 +2872,9 @@ u$6D21 LD HL,$FFFF   ; {Set #REGsp to #N$FFFF.
 ; Display Rev Counter
 ;
 ; Used by the routine at #R$6B4C.
+; .
+; Updates the rev counter on the panel. The revs depend on the player's
+; speed, and are higher while accelerating.
 ;
 ; A Speed
 ; DE Attribute buffer address
@@ -3241,7 +3275,7 @@ c$6E18 CALL $68AD    ; Call #R$68AD.
 ; #HTML(#AUDIO0(dead.wav)(#INCLUDE(Dead)))
  $6EAF LD B,$14      ; Set a counter in #REGb of #N$14 for the number of times to play the
                      ; sound and turn the carousel.
-@label=Handler_PlayerDead
+@label=PlayerDead_Loop
 *$6EB1 PUSH BC       ; {Stash the counter and the screen buffer address on the
  $6EB2 PUSH HL       ; stack.}
  $6EB3 LD A,B        ; Use the counter to pick the border colour.
@@ -3379,7 +3413,7 @@ c$6F4A LD HL,$BC80   ; Point #REGhl at #R$BC80.
  $6F52 JR NZ,$6F56   ; }
  $6F54 LD L,$8F      ; Point #REGhl at #R$BC8F instead.
 ; Start the crash.
-@label=HitWallMovingRight
+@label=HitWall_StoreSequence
 *$6F56 LD ($783A),HL ; Write the crash sequence to *#R$783A.
  $6F59 LD A,$04      ; {Write #N$04 to *#R$782A.
  $6F5B LD ($782A),A  ; }
@@ -3446,7 +3480,7 @@ c$6F7D LD A,($7834)  ; Fetch *#R$7834.
  $6F90 JR Z,$6F94    ; Jump to #R$6F94 if the player is moving right.
  $6F92 LD L,$21      ; Point #REGhl at #R$BD21 instead.
 ; Start the crash.
-@label=HitHumpMovingRight
+@label=HitHump_StoreSequence
 *$6F94 LD ($783A),HL ; Write the crash sequence to *#R$783A.
  $6F97 RET           ; Return.
 
@@ -3455,12 +3489,10 @@ u$6F98 DEFB $00
 
 ; Handler: Ice
 ;
-; .
-;
-; .
-;
 ; If you hit ice too fast the bike will slide (crash) and you fall off.
+;
 ; .
+;
 ; The parameters are; #TABLE(default,centre,centre,centre,centre)
 ; { =h,r2 Direction | =h,c2 Bike Range | =h,r2 Crash Point }
 ; { =h Lowest | =h Highest }
@@ -3488,7 +3520,7 @@ c$6F99 LD A,($7822)  ; Fetch the speed from *#R$7822.
  $6FB7 JR NZ,$6FBB   ; }
  $6FB9 LD L,$C7      ; Point #REGhl at #R$BDC7 instead.
 ; Store the crash sequence for this direction.
-@label=CrashIceMovingRight
+@label=CrashIce_StoreSequence
 *$6FBB LD ($783A),HL ; Write the crash sequence to *#R$783A.
  $6FBE RET           ; Return.
 
@@ -3709,23 +3741,26 @@ c$7048 LD HL,($782E) ; {Replace the "GAS" block at *#R$782E with plain ground
 ; Unused
 u$7087 DEFB $00
 
-; Contextual Random Number
+; Get Contextual Random Number
 ;
 ; Used by the routine at #R$64AA.
+; .
+; Limits the choice of random number to #N$00 or #N$01 for the second row
+; of a level section. Every other row can have any number.
 ;
-;   H Seed value
+;   H Row in the level buffer (the high byte of the level position)
 ; O:A Random number between #N$00-#N$FF
 @label=ContextualRandomNumber
 c$7088 CALL $6400    ; Call #R$6400.
  $708B LD E,A        ; Keep the random number in #REGe.
- $708C LD A,H        ; Get the seed number.
-@label=CheckSeedNumber
-*$708D CP $9F        ; {Jump to #R$709B if the seed number in #REGh is lower
- $708F JR C,$709B    ; than #N$9F.}
- $7091 JR Z,$7097    ; Jump to #R$7097 if the seed number in #REGh is equal to
-                     ; #N$9F.
-; Else, subtract #N$05 and loop back to try again.
- $7093 SUB $05       ; Subtract #N$05 from the seed number.
+ $708C LD A,H        ; Fetch the row.
+@label=ContextualRandomNumber_TestRow
+*$708D CP $9F        ; {Jump to #R$709B if the row is lower than #N$9F.
+ $708F JR C,$709B    ; }
+ $7091 JR Z,$7097    ; Jump to #R$7097 if the row is equal to #N$9F.
+; Each section is #N$05 rows tall, so take this off and try again. The
+; second row of any section ends up as #N$9F.
+ $7093 SUB $05       ; Subtract #N$05 from the row.
  $7095 JR $708D      ; Jump back to #R$708D.
 ; Return either #N$00 or #N$01 using bit 0 of the random number.
 @label=ReturnBoolean
@@ -3931,10 +3966,13 @@ c$709D LD C,(HL)     ; {Return if this object has been removed (bit 7 of the fir
  $715F NOP           ;
  $7160 NOP           ; }
 
-; Check Demo Mode
+; Restart After Out Of Fuel
 ;
 ; Used by the routine at #R$763C.
-@label=Check_DemoMode
+; .
+; Replaces the "out of fuel" message in the footer (with the demo mode
+; message, or nothing in a normal game), and then restarts the player.
+@label=RestartAfterOutOfFuel
 c$7161 CALL $7535    ; Call #R$7535.
  $7164 JP $6ED4      ; Jump to #R$6ED4.
 
@@ -3994,10 +4032,10 @@ c$716E LD A,($7817)  ; {Work out how far the screen has scrolled, using #R$7817 
  $71A1 ADC A,$90     ; half column.
  $71A3 SUB E         ;
  $71A4 LD B,A        ; }
- $71A5 DEC L         ; {Fetch the row byte, and store it in #REGl. Decrease the animation
- $71A6 LD A,(HL)     ; frame by one.
- $71A7 DEC D         ;
- $71A8 LD L,A        ; }
+ $71A5 DEC L         ; {Fetch the row byte.
+ $71A6 LD A,(HL)     ; }
+ $71A7 DEC D         ; Decrease the animation frame by one.
+ $71A8 LD L,A        ; Store the row byte in #REGl.
  $71A9 AND %11100000 ; Keep only bits 5-7.
  $71AB RLA           ; {Use the other set of sprite frames if bit 7 is set (the object is
  $71AC JR NC,$71B0   ; facing the other way).
@@ -4124,9 +4162,11 @@ c$7200 LD HL,$7820   ; Point #REGhl at #R$7820.
 ; There aren't any objects in the very last section. An object is removed
 ; by setting bit 7 of its first byte, and the high byte of its own address
 ; always has this bit set.
- $7226 LD H,A        ; {Set a counter in #REGb of #N$08 objects.
- $7227 LD B,$08      ; }
- $7229 LD L,B        ; Set the size of each object (#N$08 bytes).
+ $7226 LD H,A        ; Set #REGh to #N($00), as the section counter has reached
+                     ; zero.
+ $7227 LD B,$08      ; Set a counter in #REGb of #N$08 objects.
+ $7229 LD L,B        ; Set #REGhl to the size of each object (#N($0008,$04,$04)
+                     ; bytes).
  $722A EX DE,HL      ; Point #REGhl at the first object of the last section, with the
                      ; object size in #REGde.
 @label=InitialiseNewLevel_RemoveLastPageLoop
@@ -4488,11 +4528,11 @@ c$7396 LD HL,$FA47   ; Point #REGhl at the high byte of the first object's level
 ; Unused
 u$73B6 DEFB $03
 
-; Demo Mode Input
+; Get Demo Mode Input
 ;
 ; The input method for demo mode, which #R$6B48 jumps to.
 ;
-; .
+; O:A The input for demo mode, see #R$7828
 ;
 ; In demo mode, we never let the game run out of fuel or lives.
 @label=DemoModeInput
@@ -4639,7 +4679,8 @@ c$7420 LD HL,($7844) ; Fetch the score from *#R$7844.
 ; the score prints too low, by 224 for each time this is taken off. If 10,000 to
 ; 10,223 is left over then the thousands digit is 10, which prints as ":".
  $7437 LD BC,$D810   ; Set #REGbc to -10,224.
- $743A LD A,$FF      ; Set the digit counter in #REGa to -01.
+ $743A LD A,$FF      ; Start the digit counter in #REGa from #N($FF), as the loop adds
+                     ; one to it first.
 @label=ExtractTenThousands_Loop
 *$743C INC A         ; Increment the digit counter by one.
  $743D ADD HL,BC     ; Subtract 10,224 from the score.
@@ -4649,7 +4690,8 @@ c$7420 LD HL,($7844) ; Fetch the score from *#R$7844.
  $7443 INC E         ; Move to the next score digit position.
 ; Calculate the thousands digit.
  $7444 LD BC,$FC18   ; Set #REGbc to -1,000.
- $7447 LD A,$FF      ; Set the digit counter in #REGa to -01.
+ $7447 LD A,$FF      ; Start the digit counter in #REGa from #N($FF), as the loop adds
+                     ; one to it first.
 @label=ExtractThousands_Loop
 *$7449 INC A         ; Increment the digit counter by one.
  $744A ADD HL,BC     ; Subtract 1,000 from the score remainder.
@@ -4659,7 +4701,8 @@ c$7420 LD HL,($7844) ; Fetch the score from *#R$7844.
  $7450 INC E         ; Move to the next score digit position.
 ; Calculate the hundreds digit.
  $7451 LD BC,$FF9C   ; Set #REGbc to -100.
- $7454 LD A,$FF      ; Set the digit counter in #REGa to -01.
+ $7454 LD A,$FF      ; Start the digit counter in #REGa from #N($FF), as the loop adds
+                     ; one to it first.
 @label=ExtractHundreds_Loop
 *$7456 INC A         ; Increment the digit counter by one.
  $7457 ADD HL,BC     ; Subtract 100 from the score remainder.
@@ -4669,7 +4712,8 @@ c$7420 LD HL,($7844) ; Fetch the score from *#R$7844.
  $745D INC E         ; Move to the next score digit position.
 ; Calculate the tens digit.
  $745E LD C,$F6      ; Set #REGbc to -10. Only the low byte needs to change.
- $7460 LD A,$FF      ; Set the digit counter in #REGa to -01.
+ $7460 LD A,$FF      ; Start the digit counter in #REGa from #N($FF), as the loop adds
+                     ; one to it first.
 @label=ExtractTens_Loop
 *$7462 INC A         ; Increment the digit counter by one.
  $7463 ADD HL,BC     ; Subtract 10 from the score remainder.
@@ -4683,15 +4727,15 @@ c$7420 LD HL,($7844) ; Fetch the score from *#R$7844.
 ; Print the five digits.
  $746C EXX           ; Switch to the shadow registers.
  $746D LD BC,$784B   ; Point #REGbc' at #R$784B.
-; Work out the ZX Spectrum ROM location of the number UDG, e.g. "1" would
+; Work out the ZX Spectrum ROM font location of the digit, e.g. "1" would
 ; be #SKOOLKID$3D00,$3D89(#N$3D89).
 ; .
 ; This calculation avoids the whitespace at the top and bottom of the ROM
-; UDG; in the code below you'll see it only copies six bytes/ lines.
+; character; in the code below you'll see it only copies #N$06 bytes/ lines.
 @label=PrintScoreDigit_Loop
 *$7470 LD A,(BC)     ; Fetch the score digit value.
- $7471 ADD A,A       ; {Point #REGhl' at the second line of this digit, which is #N$3D81 +
- $7472 ADD A,A       ; (digit * #N$08).
+ $7471 ADD A,A       ; {Point #REGhl' at the second line of this digit in the
+ $7472 ADD A,A       ; #SKOOLKID$3D00(ZX Spectrum ROM font), which is #N$3D81 + (digit * #N$08).
  $7473 ADD A,A       ;
  $7474 ADD A,$81     ;
  $7476 LD L,A        ;
@@ -4756,10 +4800,15 @@ u$74A9 DEFB $D9
 ; Print Graphic
 ;
 ; Used by the routines at #R$754F, #R$75AA and #R$E891.
+; .
+; Prints one of the game's own characters, and moves the screen position
+; right by one column. This always switches back to the normal registers when it
+; finishes.
 ;
-; L The low-order byte to point to a UDG address
+; L Low byte of the address of the graphic
+; DE Screen buffer address to print to
 ;
-; Set the high-order byte value for the UDG address.
+; All of these graphics are stored in the same page.
 @label=PrintGraphic
 c$74AA LD H,$78      ; Set #REGh to #N$78.
  $74AC JR $74B5      ; Jump to #R$74B5.
@@ -4775,9 +4824,9 @@ c$74AA LD H,$78      ; Set #REGh to #N$78.
 ; DE' Screen buffer address to print to
 @label=PrintLetter
 c$74AE EXX           ; Switch to the shadow registers.
- $74AF ADD A,A       ; {Point #REGhl' at the character in the ZX Spectrum ROM font, which is
- $74B0 LD L,A        ; #N$3C00 + (character * #N$08).
- $74B1 LD H,$0F      ;
+ $74AF ADD A,A       ; {Point #REGhl' at the character in the
+ $74B0 LD L,A        ; #SKOOLKID$3D00(ZX Spectrum ROM font), which is
+ $74B1 LD H,$0F      ; #N$3C00 + (character * #N$08).
  $74B3 ADD HL,HL     ;
  $74B4 ADD HL,HL     ; }
 ; This entry point is used by the routine at #R$74AA.
@@ -4787,7 +4836,7 @@ c$74AE EXX           ; Switch to the shadow registers.
 *$74B5 LD B,$08      ; Set a counter in #REGb' of #N$08 pixel lines.
  $74B7 LD C,D        ; Keep a copy of the high byte of the screen position in
                      ; #REGc'.
-@label=PrintUDGG_Loop
+@label=PrintUDG_Loop
 *$74B8 LD A,(HL)     ; {Copy this line of the character to the screen buffer.
  $74B9 LD (DE),A     ; }
  $74BA INC L         ; Move to the next line of the character.
@@ -4829,7 +4878,7 @@ c$74C3 LD B,$20      ; Set a counter in #REGb of #N$20 columns.
  $74D2 EXX           ; Switch back to the normal registers.
 ; Continue on to #R$74D3.
 
-; Print Loop
+; Print String
 ;
 ; Used by the routines at #R$74DC, #R$75AA, #R$E891, #R$EB43, #R$EC8E, #R$ECAB
 ; and #R$ED52.
@@ -4840,7 +4889,7 @@ c$74C3 LD B,$20      ; Set a counter in #REGb of #N$20 columns.
 ;   HL Address of the string
 ;   DE' Screen buffer address to print to
 ; O:HL Address just past the end of the string
-@label=Print_Loop
+@label=PrintString
 c$74D3 LD A,(HL)     ; Fetch a character from the string.
  $74D4 CALL $74AE    ; Call #R$74AE.
  $74D7 INC HL        ; Move to the next character of the string.
@@ -5337,7 +5386,10 @@ u$76D3 DEFB $00,$00,$00,$00
 ; Draws an object, the ghostrider or the finish flag, and then checks if
 ; the player has hit it. The colour it was drawn with decides what happens next.
 ;
-; .
+; A Sprite ID
+; C Object colour
+; D Sprite row
+; E Sprite column
 ;
 ; #TABLE(default,centre,centre)
 ; { =h Colour | =h Result }
@@ -5453,7 +5505,7 @@ c$76D7 CALL $692C    ; Call #R$692C.
 @label=Crash
 *$775F PUSH HL       ; Stash the object pointer on the stack.
  $7760 LD B,$06      ; Set a counter in #REGb of #N$06 flashes.
-; Show just the player, with a red border and a low noise.
+; Show just the player, with the border set to #INK$02 and a low noise.
 @label=Crash_Loop
 *$7762 PUSH BC       ; Stash the flash counter on the stack.
  $7763 CALL $68AD    ; Call #R$68AD.
@@ -5473,8 +5525,8 @@ c$76D7 CALL $692C    ; Call #R$692C.
  $777A OR L          ; }
  $777B LD A,D        ; Fetch the speaker and border value again.
  $777C JR NZ,$7770   ; Jump back to #R$7770 until the noise is over.
-; Show just the object which was hit, with a yellow border and a higher
-; noise.
+; Show just the object which was hit, with the border set to #INK$06 and
+; a higher noise.
  $777E CALL $68AD    ; Call #R$68AD.
  $7781 CALL $7314    ; Call #R$7314.
  $7784 LD C,$14      ; Set the delay between speaker flips to #N$14.
@@ -5544,7 +5596,7 @@ c$76D7 CALL $692C    ; Call #R$692C.
 ; Unused
 u$77DB DEFB $00,$00,$00,$00,$00
 
-; Ghostrider Finished
+; Handler: Ghostrider Finished
 ;
 ; Used by the routine at #R$72C3.
 ; .
@@ -5567,8 +5619,8 @@ c$77E0 NOP           ; {No operation.
 ; .
 ; #HTML(#AUDIO0(ghostrider-finished.wav)(#INCLUDE(GhostriderFinished)))
  $77EE CALL $EC68    ; Call #R$EC68.
-; Set the player lives to #N$01 this is decreased to #N$00 by #R$7552 so
-; is how the player receives a "Game Over".
+; Leave the player with #N$01 life. #R$7552 then takes this away, which is
+; how the player receives a "Game Over".
  $77F1 LD HL,$7839   ; {Write #N$01 to *#R$7839.
  $77F4 LD (HL),$01   ; }
  $77F6 JP $7552      ; Jump to #R$7552.
@@ -5715,6 +5767,7 @@ g$7827 DEFB $07
 ; { #N$02 | Left }
 ; { #N$04 | Down }
 ; { #N$08 | Up }
+; { #N$10 | Freeze }
 ; TABLE#
 @label=PlayerInput
 g$7828 DEFB $07
@@ -5912,6 +5965,9 @@ g$785B DEFB $35
 u$7860 DEFB $06,$06,$00,$03
 
 ; Graphics: Blank
+;
+; Printed by #R$754F to blank out the bikes for any lives which have been
+; lost.
 @label=Graphics_Blank
 b$7864 DEFB $00,$00,$00,$00,$00,$00,$00,$00 ; #UDGTABLE(default,centre) {
                                             ; #UDG$7864 } UDGTABLE#
@@ -5968,18 +6024,21 @@ b$788C DEFB $FF,$7F,$3F,$1F,$0F,$07,$03,$01 ; #UDGTABLE(default,centre)
                                             ; { #UDG$7894,attr=$06(down-arrow-head-right) }
                                             ; UDGTABLE#
 
-; Graphics: Bike (Start Screen)
+; Graphics: Bike
 ;
-; .
+; Printed by #R$754F for each life which is left, and by #R$E891 for the
+; row of bikes at the top of the start screen.
 ;
 ; .
 ;
 ; #UDGARRAY$02,attr=$1F,scale=$04,step=$01((#PC)-(#PC+$08)-$08)(bike)
-@label=Graphics_StartScreenBike
-b$789C DEFB $00,$00,$70,$7F,$3F,$49,$5E,$30
- $78A4 DEFB $00,$E0,$D0,$C8,$98,$F4,$24,$18
+@label=Graphics_Bike
+b$789C DEFB $00,$00,$70,$7F,$3F,$49,$5E,$30 ; #UDG(#PC,$1F)
+ $78A4 DEFB $00,$E0,$D0,$C8,$98,$F4,$24,$18 ; #UDG(#PC,$1F)
 
-; Messaging: Ghostrider Is Finished
+; Messaging: Ghostrider Has Finished
+;
+; Printed in the footer by #R$77E0, when the ghostrider wins the race.
 @label=Messaging_GhostriderFinished
 t$78AC DEFM "  THE GHOSTRIDER HAS FINISHED   " ; "#STR(#PC,$04,$20)".
 
@@ -5995,10 +6054,11 @@ b$78CC DEFB $10,$03,$16,$04,$28,$04,$1E,$06
 
 ; Graphics: Carousel
 ;
-; This is bit rotated by the routine at: #R$6E18.
+; #R$6E18 copies this to the screen, and then makes it spin by rotating
+; the middle two columns of the copy.
 @label=Graphics_Carousel
 b$78E0 DEFB $00,$55,$00,$00 ; {#UDGTABLE
- $78E4 DEFB $00,$00,$00,$00 ; { #UDGARRAY$04,attr=$06,scale=$04,step=$04((#PC)-(#PC+$1C)-$01-$20)(carousel) }
+ $78E4 DEFB $00,$00,$00,$00 ; { #UDGARRAY4,attr=$06,scale=$04,step=$04((#PC)-(#PC+$1C)-$01-$20)(carousel) }
  $78E8 DEFB $01,$00,$41,$40 ; UDGTABLE#
  $78EC DEFB $00,$00,$00,$00 ;
  $78F0 DEFB $04,$00,$14,$10 ;
@@ -7809,6 +7869,8 @@ g$9E00 DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,
  $A7E0 DEFB $78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78,$78
 
 ; Messaging: Start Screen
+;
+; Printed by #R$E891, as four blocks of text with two rows in each.
 @label=Messaging_StartScreen
 t$A800 DEFM " PRESS TOP ROW (KEYS 1-0) FOR A " ; "#STR(#PC,$04,$20)".
  $A820 DEFM "          DEMONSTRATION         " ; "#STR(#PC,$04,$20)".
@@ -7821,7 +7883,7 @@ t$A800 DEFM " PRESS TOP ROW (KEYS 1-0) FOR A " ; "#STR(#PC,$04,$20)".
 
 ; Start Page Footer
 ;
-; .
+; Copied to the bottom third of the start screen by #R$E8E4.
 ;
 ; .
 ;
@@ -7901,6 +7963,10 @@ b$A900 DEFB $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,
  $B1E0 DEFB $18,$18,$18,$18,$18,$18,$18,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$1F,$18,$18,$18,$18,$18,$18,$18 ; }
 
 ; Sprite Background Buffer
+;
+; Holds the background beneath the sprites, so that #R$68AD can put it
+; back. #R$692C saves #N$07 bytes for each block it draws: the attribute, its
+; address, and then four pixel lines.
 @label=SpriteBackgroundBuffer
 b$B200 DEFB $78,$78,$78,$78,$78,$78,$78,$78
  $B208 DEFB $78,$78,$78,$78,$78,$78,$78,$78
@@ -7980,7 +8046,12 @@ b$B200 DEFB $78,$78,$78,$78,$78,$78,$78,$78
 ; #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 ; .
 ; #UDGTABLE(default,centre)
-; { #TERRAINJOIN((#PC-$B400)/$0C) }
+; { #PUSHS #POKES$4000,$00,$0600
+; #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+; #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+; #LET(n=(#PC-$B400)/$0C)
+; #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+; #POPS }
 ; UDGTABLE#
 @label=Data_LevelSectionJoins
 b$B400 DEFB $2C,$01,$00,$00
@@ -7991,7 +8062,12 @@ b$B400 DEFB $2C,$01,$00,$00
 ; #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 ; .
 ; #UDGTABLE(default,centre)
-; { #TERRAINJOIN((#PC-$B400)/$0C) }
+; { #PUSHS #POKES$4000,$00,$0600
+; #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+; #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+; #LET(n=(#PC-$B400)/$0C)
+; #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+; #POPS }
 ; UDGTABLE#
  $B40C DEFB $28,$0E,$00,$00
  $B410 DEFB $00,$14,$05,$00
@@ -8001,7 +8077,12 @@ b$B400 DEFB $2C,$01,$00,$00
 ; #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 ; .
 ; #UDGTABLE(default,centre)
-; { #TERRAINJOIN((#PC-$B400)/$0C) }
+; { #PUSHS #POKES$4000,$00,$0600
+; #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+; #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+; #LET(n=(#PC-$B400)/$0C)
+; #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+; #POPS }
 ; UDGTABLE#
  $B418 DEFB $28,$0E,$00,$00
  $B41C DEFB $00,$1B,$0B,$00
@@ -8011,7 +8092,12 @@ b$B400 DEFB $2C,$01,$00,$00
 ; #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 ; .
 ; #UDGTABLE(default,centre)
-; { #TERRAINJOIN((#PC-$B400)/$0C) }
+; { #PUSHS #POKES$4000,$00,$0600
+; #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+; #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+; #LET(n=(#PC-$B400)/$0C)
+; #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+; #POPS }
 ; UDGTABLE#
 @label=Data_LevelSectionJoins_FourthRow
  $B424 DEFB $00,$15,$04,$00
@@ -8022,7 +8108,12 @@ b$B400 DEFB $2C,$01,$00,$00
 ; #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 ; .
 ; #UDGTABLE(default,centre)
-; { #TERRAINJOIN((#PC-$B400)/$0C) }
+; { #PUSHS #POKES$4000,$00,$0600
+; #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+; #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+; #LET(n=(#PC-$B400)/$0C)
+; #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+; #POPS }
 ; UDGTABLE#
  $B430 DEFB $00,$2B,$01,$00
  $B434 DEFB $00,$2D,$01,$00
@@ -8032,7 +8123,12 @@ b$B400 DEFB $2C,$01,$00,$00
 ; #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 ; .
 ; #UDGTABLE(default,centre)
-; { #TERRAINJOIN((#PC-$B400)/$0C) }
+; { #PUSHS #POKES$4000,$00,$0600
+; #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+; #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+; #LET(n=(#PC-$B400)/$0C)
+; #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+; #POPS }
 ; UDGTABLE#
  $B43C DEFB $00,$28,$0E,$00
  $B440 DEFB $00,$00,$14,$05
@@ -8042,7 +8138,12 @@ b$B400 DEFB $2C,$01,$00,$00
 ; #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 ; .
 ; #UDGTABLE(default,centre)
-; { #TERRAINJOIN((#PC-$B400)/$0C) }
+; { #PUSHS #POKES$4000,$00,$0600
+; #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+; #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+; #LET(n=(#PC-$B400)/$0C)
+; #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+; #POPS }
 ; UDGTABLE#
 @label=Data_LevelSectionJoins_FifthRow
  $B448 DEFB $00,$00,$15,$04
@@ -8053,7 +8154,12 @@ b$B400 DEFB $2C,$01,$00,$00
 ; #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 ; .
 ; #UDGTABLE(default,centre)
-; { #TERRAINJOIN((#PC-$B400)/$0C) }
+; { #PUSHS #POKES$4000,$00,$0600
+; #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+; #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+; #LET(n=(#PC-$B400)/$0C)
+; #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+; #POPS }
 ; UDGTABLE#
  $B454 DEFB $00,$00,$15,$04
  $B458 DEFB $00,$29,$0F,$00
@@ -8063,7 +8169,12 @@ b$B400 DEFB $2C,$01,$00,$00
 ; #MAP((#PC-$B400)/$0C-(#PC-$B400)/$24*$03)(fifth,0:third,1:fourth) row.
 ; .
 ; #UDGTABLE(default,centre)
-; { #TERRAINJOIN((#PC-$B400)/$0C) }
+; { #PUSHS #POKES$4000,$00,$0600
+; #FOR($00,$02)(cc,#FOR($00,$03)(rr,
+; #TERRAINPOKE(#PEEK(#PC+$04*cc+rr),$04*cc,$04*rr,$0C)))
+; #LET(n=(#PC-$B400)/$0C)
+; #UDGARRAY$0C,,$02($4000-$45F8-$08)[$4800-$48BF](level-section-join-#EVAL({n}))
+; #POPS }
 ; UDGTABLE#
  $B460 DEFB $00,$00,$2A,$01
  $B464 DEFB $00,$00,$2D,$01
@@ -8114,16 +8225,15 @@ g$B46C DEFB $49,$47,$48,$49 ; The blocks to place, from left to right.
 ;
 ; .
 ;
-; These attribute bytes are copied to the attribute buffer using #R$6893.
-; The idea is that, #N$0C bytes are copied to represent the speed gauge, but
-; where they start from is determined by a calculation on the speed.
+; #N$0C of these attribute bytes are copied to the attribute buffer to
+; draw the speed gauge, using #R$6893. The speed decides which byte the copy
+; starts from.
 ; .
-; The absolute minimum speed is #N$80 for right movement and #N$7F for left
-; movement, so after the calculation will use a starting address of #N$B4A7 to
-; copy the #N$0C bytes.
+; The slowest speeds are #N$80 for moving right and #N$7F for moving left. These
+; both start from #R$B49C(#N$B4A7).
 ; .
-; The maximum speeds are #N$96 for right movement and #N$69 for left movement,
-; these both use a starting address of #N$B49C to copy the #N$0C bytes.
+; The fastest speeds are #N$96 for moving right and #N$69 for moving left. These
+; both start from the beginning of the table.
 @label=Table_SpeedometerAttributes
 g$B49C DEFB $12      ; Attribute: #COLOUR(#PEEK(#PC)).
  $B49D DEFB $12      ; Attribute: #COLOUR(#PEEK(#PC)).
@@ -9398,30 +9508,42 @@ b$B500 DEFB $00,$00,$00 ; Moving right, from the row below:
                         ; #ROUTES(#PC).
 
 ; Messaging: Game Over
+;
+; Printed in the footer by #R$757E.
 @label=Messaging_GameOver
 t$BA46 DEFM "GAME OVER-PRESS KEY TO TRY AGAIN" ; "#STR(#PC,$04,$20)".
 
 ; Messaging: Demo Mode
+;
+; Printed in the footer by #R$7535, when the game is in demo mode.
 @label=Messaging_DemoMode
 t$BA66 DEFM " DEMO MODE-PRESS A KEY TO PLAY  " ; "#STR(#PC,$04,$20)".
 
 ; Messaging: Out Of Fuel
+;
+; Printed in the footer by #R$763C.
 @label=Messaging_OutOfFuel
 t$BA86 DEFM "          OUT OF FUEL           " ; "#STR(#PC,$04,$20)".
 
 ; Messaging: The Race Is On
+;
+; Printed in the footer by #R$76D7, when the player reaches the
+; ghostrider.
 @label=Messaging_RaceIsOn
 t$BAA6 DEFM "         THE RACE IS ON!        " ; "#STR(#PC,$04,$20)".
 
 ; Messaging: New Code
+;
+; Printed in the footer by #R$76D7, when the player completes a level.
+; #R$ED39 puts the password for the next level into it first.
 @label=Messaging_NewCode
 t$BAC6 DEFM "NEW CODE ABCDE-PRESS KEY TO PLAY" ; "#STR(#PC,$04,$20)".
 
 ; Table: Fuel Gauge Attributes
 ;
 ; #R$763C copies #N$0C of these attributes to the fuel gauge. It starts
-; from #N$BAE6 for a full tank, and moves along by one as each part of the tank
-; empties.
+; from the first one for a full tank, and moves along by one as each part of the
+; tank empties.
 @label=Table_FuelGaugeAttributes
 b$BAE6 DEFB $2D      ; Attribute: #COLOUR(#PEEK(#PC)).
  $BAE7 DEFB $2D      ; Attribute: #COLOUR(#PEEK(#PC)).
@@ -9553,7 +9675,7 @@ b$BB00 DEFB $00,$00,$01,$8F
 ;
 ; .
 ;
-; Level 1.
+; Level #N$01.
 @label=Messaging_TheBouncingHedgehogs
 t$BBA0 DEFB $42         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBA1 DEFM "   THE   " ; {#UDGTABLE(default,centre)
@@ -9561,7 +9683,7 @@ t$BBA0 DEFB $42         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBB3 DEFM "HEDGEHOGS" ; { #FONT$3D00,attr=$42,chars=0(BOUNCING )(level-01-02) }
                         ; { #FONT$3D00,attr=$42,chars=0(HEDGEHOGS)(level-01-03) }
                         ; UDGTABLE#}
-; Level 2.
+; Level #N$02.
 @label=Messaging_TheWilyWallabies
  $BBBC DEFB $45         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBBD DEFM "   THE   " ; {#UDGTABLE(default,centre)
@@ -9569,7 +9691,7 @@ t$BBA0 DEFB $42         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBCF DEFM "WALLABIES" ; { #FONT$3D00,attr=$45,chars=0(  WILY   )(level-02-02) }
                         ; { #FONT$3D00,attr=$45,chars=0(WALLABIES)(level-02-03) }
                         ; UDGTABLE#}
-; Level 3.
+; Level #N$03.
 @label=Messaging_TheKillerBees
  $BBD8 DEFB $46         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBD9 DEFM "   THE   " ; {#UDGTABLE(default,centre)
@@ -9577,7 +9699,7 @@ t$BBA0 DEFB $42         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBEB DEFM "  BEES   " ; { #FONT$3D00,attr=$46,chars=0( KILLER  )(level-03-02) }
                         ; { #FONT$3D00,attr=$46,chars=0(  BEES   )(level-03-03) }
                         ; UDGTABLE#}
-; Level 4.
+; Level #N$04.
 @label=Messaging_AllThatBounces
  $BBF4 DEFB $50         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBF5 DEFM "   ALL   " ; {#UDGTABLE(default,centre)
@@ -9585,7 +9707,7 @@ t$BBA0 DEFB $42         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC07 DEFM " BOUNCES " ; { #FONT$3D00,attr=$50,chars=0(  THAT   )(level-04-02) }
                         ; { #FONT$3D00,attr=$50,chars=0( BOUNCES )(level-04-03) }
                         ; UDGTABLE#}
-; Level 5.
+; Level #N$05.
 @label=Messaging_TheSwarm
  $BC10 DEFB $70         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC11 DEFM "   THE   " ; {#UDGTABLE(default,centre)
@@ -9593,7 +9715,7 @@ t$BBA0 DEFB $42         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC23 DEFM "         " ; { #FONT$3D00,attr=$70,chars=0(  SWARM  )(level-05-02) }
                         ; { #FONT$3D00,attr=$70,chars=0(         )(level-05-03) }
                         ; UDGTABLE#}
-; Level 6.
+; Level #N$06.
 @label=Messaging_SpringAndSting
  $BC2C DEFB $56         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC2D DEFM " SPRING  " ; {#UDGTABLE(default,centre)
@@ -9601,7 +9723,7 @@ t$BBA0 DEFB $42         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC3F DEFM "  STING  " ; { #FONT$3D00,attr=$56,chars=0(   AND   )(level-06-02) }
                         ; { #FONT$3D00,attr=$56,chars=0(  STING  )(level-06-03) }
                         ; UDGTABLE#}
-; Level 7.
+; Level #N$07.
 @label=Messaging_NightmarePark
  $BC48 DEFB $44         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC49 DEFM "NIGHTMARE" ; {#UDGTABLE(default,centre)
@@ -9609,7 +9731,7 @@ t$BBA0 DEFB $42         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC5B DEFM "         " ; { #FONT$3D00,attr=$44,chars=0(  PARK   )(level-07-02) }
                         ; { #FONT$3D00,attr=$44,chars=0(         )(level-07-03) }
                         ; UDGTABLE#}
-; Level 8.
+; Level #N$08.
 @label=Messaging_AbandonAllHope
  $BC64 DEFB $D6         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC65 DEFM " ABANDON " ; {#UDGTABLE(default,centre)
@@ -10569,12 +10691,16 @@ g$BE00 DEFW $D977                           ; #N((#PC-$BE00)/$02):
  $C3D8 DEFB $05,$85,$07,$05,$05,$05,$05,$05
 
 ; Messaging: MPH
+;
+; Printed on the panel by #R$75AA, next to the speedometer.
 @label=Messaging_MPH
 t$C3E0 DEFM "MPH "   ; "#STR(#PC,$04,$04)".
 
 ; Graphics: Up Arrow Head
 ;
-; .
+; The low bytes of the addresses for the left and right sides of this
+; graphic. #R$75AA only uses the first one, as the right side always follows the
+; left side in memory.
 ;
 ; .
 ;
@@ -10586,12 +10712,16 @@ b$C3E4 DEFB $6C      ; See #R$786C.
  $C3E5 DEFB $74      ; See #R$7874.
 
 ; Messaging: Fuel
+;
+; Printed on the panel by #R$75AA, next to the fuel gauge.
 @label=Messaging_Fuel
 t$C3E6 DEFM "FUEL"   ; "#STR(#PC,$04,$04)".
 
 ; Graphics: Arrow Middle
 ;
-; .
+; The low bytes of the addresses for the left and right sides of this
+; graphic. #R$75AA only uses the first one, as the right side always follows the
+; left side in memory.
 ;
 ; .
 ;
@@ -10603,12 +10733,16 @@ b$C3EA DEFB $7C      ; See #R$787C.
  $C3EB DEFB $84      ; See #R$7884.
 
 ; Messaging: RPM
+;
+; Printed on the panel by #R$75AA, next to the rev counter.
 @label=Messaging_RPM
 t$C3EC DEFM "RPM "   ; "#STR(#PC,$04,$04)".
 
 ; Graphics: Down Arrow Head
 ;
-; .
+; The low bytes of the addresses for the left and right sides of this
+; graphic. #R$75AA only uses the first one, as the right side always follows the
+; left side in memory.
 ;
 ; .
 ;
@@ -10620,10 +10754,14 @@ b$C3F0 DEFB $8C      ; See #R$788C.
  $C3F1 DEFB $94      ; See #R$7894.
 
 ; Messaging: Score
+;
+; Printed below the panel by #R$75AA, next to the player's score.
 @label=Messaging_Score
 t$C3F2 DEFM "SCORE-" ; "#STR(#PC,$04,$06)".
 
 ; Messaging: Target
+;
+; Printed below the panel by #R$75AA, next to the high score.
 @label=Messaging_Target
 t$C3F8 DEFM "TARGET-" ; "#STR(#PC,$04,$07)".
  $C3FF DEFM "-"
@@ -14023,7 +14161,7 @@ u$E53C DEFB $78,$78,$78,$78,$78,$78,$78,$78
 ; { #N$03 | #COLOUR$46 }
 ; TABLE#
 ; .
-; Level 1.
+; Level #N$01.
 @label=Table_LevelObjects
 b$E600 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
@@ -14041,7 +14179,7 @@ b$E600 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
  $E638 DEFB $80,$00,$00,$00,$00,$00,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
-; Level 2.
+; Level #N$02.
 @label=Table_LevelObjects_LevelTwo
  $E640 DEFB $44,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
@@ -14059,7 +14197,7 @@ b$E600 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
  $E678 DEFB $80,$00,$00,$00,$00,$00,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
-; Level 3.
+; Level #N$03.
 @label=Table_LevelObjects_LevelThree
  $E680 DEFB $46,$03,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
@@ -14077,7 +14215,7 @@ b$E600 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
  $E6B8 DEFB $80,$00,$00,$00,$00,$00,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
-; Level 4.
+; Level #N$04.
 @label=Table_LevelObjects_LevelFour
  $E6C0 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
@@ -14095,7 +14233,7 @@ b$E600 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
  $E6F8 DEFB $80,$00,$00,$00,$00,$00,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
-; Level 5.
+; Level #N$05.
 @label=Table_LevelObjects_LevelFive
  $E700 DEFB $41,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
@@ -14113,7 +14251,7 @@ b$E600 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
  $E738 DEFB $23,$01,$09,$04,$01,$60,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
-; Level 6.
+; Level #N$06.
 @label=Table_LevelObjects_LevelSix
  $E740 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
@@ -14131,7 +14269,7 @@ b$E600 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
  $E778 DEFB $22,$03,$0A,$04,$01,$60,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
-; Level 7.
+; Level #N$07.
 @label=Table_LevelObjects_LevelSeven
  $E780 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
@@ -14149,7 +14287,7 @@ b$E600 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
  $E7B8 DEFB $21,$02,$03,$04,$01,$60,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
-; Level 8.
+; Level #N$08.
 @label=Table_LevelObjects_LevelEight
  $E7C0 DEFB $41,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
                                             ; #N(#PEEK(#PC+$05)/$20&$03)).
@@ -14171,6 +14309,10 @@ b$E600 DEFB $43,$04,$01,$03,$05,$A0,$00,$00 ; #IF(#PEEK(#PC)&$80)(Not used,Type
 ; Initialise Demo Mode
 ;
 ; Used by the routine at #R$E80E.
+; .
+; Starts demo mode, by changing the control method to #R$73B7. The demo
+; starts on level #N($07), as #R$7200 adds one to #R$7820 (which counts from
+; zero).
 @label=InitialiseDemoMode
 c$E800 LD HL,$73B7   ; {Write #R$73B7 to *#R$782C.
  $E803 LD ($782C),HL ; }
@@ -14181,11 +14323,13 @@ c$E800 LD HL,$73B7   ; {Write #R$73B7 to *#R$782C.
 ; Initialise Game
 ;
 ; Used by the routine at #R$6D1E.
+; .
+; Sets the game up after loading, and then runs the start screen.
 @label=InitialiseGame
 c$E80E LD HL,$FFFF   ; {Set #REGsp to #N$FFFF.
  $E811 LD SP,HL      ; }
  $E812 CALL $6414    ; Call #R$6414.
- $E815 LD HL,$6828   ; {Write #R$6828 to #R$7850.
+ $E815 LD HL,$6828   ; {Write #R$6828 to *#R$7850.
  $E818 LD ($7850),HL ; }
 ; This entry point is used by the routines at #R$73B7 and #R$757E.
 ; .
@@ -14258,6 +14402,8 @@ c$E84D LD ($783E),HL ; Write the objects pointer to *#R$783E.
  $E870 RET           ; Return.
 
 ; Messaging: Welcome
+;
+; Printed on the top row of the start screen by #R$E891.
 @label=Messaging_Welcome
 t$E871 DEFM "WELCOME TO THE WORLD OF WHEELIE!" ; "#STR(#PC,$04,$20)".
 
@@ -14343,13 +14489,13 @@ c$E891 LD HL,$5800   ; Point #REGhl at #N$5800 (attribute buffer).
 ; Unused
 u$E8E0 DEFB $20,$E3,$C9,$00
 
-; Display Pink Footer
+; Display Start Screen Footer
 ;
 ; Used by the routine at #R$E80E.
 ; .
 ; Draws the footer of the start screen in the bottom third of the screen,
 ; using #R$A900.
-@label=DisplayPinkFooter
+@label=DisplayStartScreenFooter
 c$E8E4 LD DE,$5000   ; Point #REGde at #N$5000 (screen buffer).
  $E8E7 LD HL,$A900   ; Point #REGhl at #R$A900.
  $E8EA LD BC,$0800   ; Set a counter in #REGbc of #N($0800,$04,$04) bytes.
@@ -14364,6 +14510,8 @@ c$E8E4 LD DE,$5000   ; Point #REGde at #N$5000 (screen buffer).
 ; Get Kempston Joystick Input
 ;
 ; The input method for a Kempston Joystick, which #R$6B48 jumps to.
+;
+; O:A The player's input, see #R$7828
 @label=KempstonJoystickInput
 c$E8F6 IN A,($1F)    ; Read Kempston Joystick input.
  $E8F8 RET           ; Return.
@@ -14372,23 +14520,26 @@ c$E8F6 IN A,($1F)    ; Read Kempston Joystick input.
 u$E8F9 DEFB $78,$78,$78,$78,$78,$78,$78
 
 ; Messaging: Control Selection
+;
+; Used by #R$EB43, for choosing the controls and for setting user-defined
+; keys.
 @label=Messaging_ControlSelection
-t$E900 DEFM " PRESS TOP ROW FOR STANDARD MODE" ; {Wheelie control selection
- $E920 DEFM "       (SEE INSTRUCTIONS)       " ; page.
- $E940 DEFM " PRESS 2ND ROW FOR THE KEMPSTON " ;
- $E960 DEFM "       JOYSTICK INTERFACE       " ;
- $E980 DEFM " PRESS 3RD ROW FOR AGF INTERFACE" ; }
+t$E900 DEFM " PRESS TOP ROW FOR STANDARD MODE" ; "#STR(#PC,$04,$20)".
+ $E920 DEFM "       (SEE INSTRUCTIONS)       " ; "#STR(#PC,$04,$20)".
+ $E940 DEFM " PRESS 2ND ROW FOR THE KEMPSTON " ; "#STR(#PC,$04,$20)".
+ $E960 DEFM "       JOYSTICK INTERFACE       " ; "#STR(#PC,$04,$20)".
+ $E980 DEFM " PRESS 3RD ROW FOR AGF INTERFACE" ; "#STR(#PC,$04,$20)".
 @label=Messaging_Blank
  $E9A0 DEFM "                                " ; {Empty blanking space.
  $E9C0 DEFM "                                " ; }
  $E9E0 DEFM "PRESS BOTTOM ROW TO SELECT OTHER" ; "#STR(#PC,$04,$20)".
+; Printed above the name of the control which is being set (#R$EA60,
+; #R$EA80, #R$EAA0, #R$EAC0 or #R$EAE0).
 @label=Messaging_ChangeControls
- $EA00 DEFM " PRESS KEY (MOVE JOYSTICK) FOR  " ; Change controls for (#R$EA60,
-                                               ; #R$EA80, #R$EAA0, #R$EAC0,
-                                               ; #R$EAE0).
+ $EA00 DEFM " PRESS KEY (MOVE JOYSTICK) FOR  " ; "#STR(#PC,$04,$20)".
 @label=Messaging_Warning
- $EA20 DEFM " HANDS OFF KEYBOARD (OR JOYSTICK" ; {Warning message.
- $EA40 DEFM "           TO CENTRE)           " ; }
+ $EA20 DEFM " HANDS OFF KEYBOARD (OR JOYSTICK" ; "#STR(#PC,$04,$20)".
+ $EA40 DEFM "           TO CENTRE)           " ; "#STR(#PC,$04,$20)".
 @label=Messaging_Left
  $EA60 DEFM "              LEFT              " ; "#STR(#PC,$04,$20)".
 @label=Messaging_Right
@@ -14614,11 +14765,14 @@ c$EB43 LD HL,$E900     ; Point #REGhl at #R$E900.
 ; Clear Screen And Pause
 ;
 ; Used by the routine at #R$EB43.
+; .
+; Clears the screen and then pauses, before the player chooses their own
+; keys.
 @label=ClearScreen_Pause
 c$EBE3 CALL $749C    ; Call #R$749C.
 ; Continue on to #R$EBE6.
 
-; Long Pause
+; Pause Game
 ;
 ; Used by the routines at #R$E891, #R$EB43, #R$ECAB and #R$ED52.
 ; .
@@ -14637,7 +14791,7 @@ c$EBE6 LD B,$05      ; Set a counter in #REGb of #N$05 countdowns.
                      ; all of them are done.
  $EBF2 RET           ; Return.
 
-; Frame Synchronisation
+; Wait For Next Frame
 ;
 ; Used by the routine at #R$763C.
 ; .
@@ -14660,12 +14814,12 @@ c$EBF3 LD A,($785A)  ; Fetch *#R$785A.
 ; Unused
 u$EBFF DEFB $00
 
-; Frame Synchronisation Check
+; Check For New Frame
 ;
 ; Used by the routine at #R$6D49.
 ; .
 ; Check if this is a new video frame and jump to the game loop if it is.
-@label=FrameSyncCheck
+@label=CheckForNewFrame
 c$EC00 EXX           ; Switch to the shadow registers.
  $EC01 LD C,A        ; Save the #REGa register to #REGc' temporarily.
  $EC02 LD A,($785A)  ; {Compare *#R$785A to *#SKOOLKID$5C78(FRAMES).
@@ -14711,7 +14865,7 @@ c$EC1E LD HL,$785B   ; Point #REGhl at #R$785B.
  $EC27 LDIR          ; Copy the keys.
  $EC29 RET           ; Return.
 
-; Hit Ghostrider Again
+; Handler: Hit Ghostrider Again
 ;
 ; Used by the routine at #R$76D7.
 ; .
@@ -14781,9 +14935,11 @@ c$EC35 DI            ; Disable interrupts, so that they don't upset the timing.
                      ; speaker).
  $EC5C JR $EC37      ; Jump to #R$EC37.
 
-; Sounds: Level Complete
+; Play Level Complete Melody
 ;
 ; Used by the routine at #R$76D7.
+; .
+; Played when the player completes a level.
 ;
 ; .
 ;
@@ -14792,9 +14948,11 @@ c$EC35 DI            ; Disable interrupts, so that they don't upset the timing.
 c$EC5E LD HL,$EEE8   ; Point #REGhl at #R$EEE8.
  $EC61 JR $EC35      ; Jump to #R$EC35.
 
-; Sounds: The Race Is On!
+; Play The Race Is On! Melody
 ;
 ; Used by the routine at #R$76D7.
+; .
+; Played when the player reaches the ghostrider, which starts the race.
 ;
 ; .
 ;
@@ -14803,9 +14961,11 @@ c$EC5E LD HL,$EEE8   ; Point #REGhl at #R$EEE8.
 c$EC63 LD HL,$EF4F   ; Point #REGhl at #R$EF4F.
  $EC66 JR $EC35      ; Jump to #R$EC35.
 
-; Sounds: Ghostrider Has Finished
+; Play Ghostrider Has Finished Melody
 ;
 ; Used by the routine at #R$77E0.
+; .
+; Played when the ghostrider wins the race.
 ;
 ; .
 ;
@@ -14817,9 +14977,14 @@ c$EC68 LD HL,$EFC2   ; Point #REGhl at #R$EFC2.
 ; Unused
 u$EC6D DEFB $00
 
-; Player Typed Input
+; Get Typed Input
 ;
 ; Used by the routine at #R$ECAB.
+; .
+; Waits for the player to press a key, and converts lower case letters to
+; upper case.
+;
+; O:A ASCII code of the key
 @label=PlayerTypedInput
 c$EC6E LD (IY+$07),$00 ; Write #N$00 (cursor type "C", "K" or "L") to
                        ; *#SKOOLKID$5C41(MODE).
@@ -14840,7 +15005,7 @@ c$EC6E LD (IY+$07),$00 ; Write #N$00 (cursor type "C", "K" or "L") to
  $EC84 JR NC,$EC6F     ; #N$80 or higher (anything higher is invalid).}
  $EC86 CP $60          ; {Return if the ASCII value is lower than #N$60.
  $EC88 RET C           ; }
- $EC89 RES 5,A         ; Reset bit 5 of #REGa.
+ $EC89 RES 5,A         ; Convert the letter to upper case.
  $EC8B RET             ; Return.
 
 ; Unused
@@ -15201,28 +15366,39 @@ u$EE09 DEFB $78,$78,$78,$78,$78,$78,$78,$78
  $EE11 DEFB $78,$78,$78
 
 ; Messaging: Code Entry
+;
+; Printed by #R$ECAB, to ask for the password of a level.
 @label=Messaging_CodeEntry
 t$EE14 DEFM "  KEY IN 1ST CHARACTER OF CODE  " ; {#TABLE(default,centre) #FOR$00,$20,$20(n,{ "#STR(#PC+n,$04,$20)"
  $EE34 DEFM "(JUST PRESS 'ENTER' FOR LEVEL 1)" ; }, ) TABLE#}
 
 ; Messaging: Code Mistake
+;
+; Printed by #R$ECAB, when the password doesn't match any of the levels.
 @label=Messaging_Mistake
 t$EE54 DEFM "      MISTAKE - TRY AGAIN       " ; "#STR(#PC,$04,$20)".
 
 ; Messaging: How To Play Wheelie
+;
+; Printed on the top row of the instructions by #R$ED52.
 @label=Messaging_HowToPlay
 t$EE74 DEFM "       HOW TO PLAY WHEELIE      " ; "#STR(#PC,$04,$20)".
 
 ; Messaging: Press Any Key
+;
+; Printed in the footer of the instructions by #R$ED52.
 @label=Messaging_PressAnyKey
 t$EE94 DEFM "  PRESS ANY KEY FOR NEXT PAGE   " ; "#STR(#PC,$04,$20)".
 
 ; Messaging: Code Letter Position
+;
+; Printed by #R$ECAB over the "1ST" in #R$EE14, as each of the other
+; letters is entered.
 @label=Messaging_CodeLetterPosition
-t$EEB4 DEFM "2ND"
- $EEB7 DEFM "3RD"
- $EEBA DEFM "4TH"
- $EEBD DEFM "5TH"
+t$EEB4 DEFM "2ND"    ; "#STR(#PC,$04,$03)".
+ $EEB7 DEFM "3RD"    ; "#STR(#PC,$04,$03)".
+ $EEBA DEFM "4TH"    ; "#STR(#PC,$04,$03)".
+ $EEBD DEFM "5TH"    ; "#STR(#PC,$04,$03)".
 
 ; Messaging: Passwords
 ;
@@ -15357,96 +15533,104 @@ b$EFC2 DEFB $84,$4D,$03
 u$EFFF DEFB $78
 
 ; Messaging: Instructions (Page 1)
+;
+; The first page of instructions, printed by #R$ED52.
 @label=Messaging_Instructions_FirstPage
-t$F000 DEFM "YOU ARE TRAPPED on strange roads" ; {Page 1.
- $F020 DEFM "Your only hope of escape is to  " ;
- $F040 DEFM "find the ghostrider & then beat " ;
- $F060 DEFM "him in a life-or-death race.    " ;
- $F080 DEFM "You start at one end of a system" ;
- $F0A0 DEFM "of roads while the ghostrider   " ;
- $F0C0 DEFM "dozes at the other.To find him  " ;
- $F0E0 DEFM "head right, getting past hazards" ;
- $F100 DEFM "backtracking from dead-ends,and " ;
- $F120 DEFM "avoiding the deadly wildlife.   " ;
- $F140 DEFM "If you reach the ghostrider and " ;
- $F160 DEFM "touch him to wake him,the race  " ;
- $F180 DEFM "back can begin. Touching him    " ;
- $F1A0 DEFM "again is fatal, as is losing the" ;
- $F1C0 DEFM "race, but at least he scares the" ;
- $F1E0 DEFM "wildlife. He does have one small" ;
- $F200 DEFM "advantage-he can go through rock" ;
- $F220 DEFM "If you somehow win you will be  " ;
- $F240 DEFM "given the code to the next level" ;
- $F260 DEFM "for the next time you play.     " ; }
+t$F000 DEFM "YOU ARE TRAPPED on strange roads" ; "#STR(#PC,$04,$20)".
+ $F020 DEFM "Your only hope of escape is to  " ; "#STR(#PC,$04,$20)".
+ $F040 DEFM "find the ghostrider & then beat " ; "#STR(#PC,$04,$20)".
+ $F060 DEFM "him in a life-or-death race.    " ; "#STR(#PC,$04,$20)".
+ $F080 DEFM "You start at one end of a system" ; "#STR(#PC,$04,$20)".
+ $F0A0 DEFM "of roads while the ghostrider   " ; "#STR(#PC,$04,$20)".
+ $F0C0 DEFM "dozes at the other.To find him  " ; "#STR(#PC,$04,$20)".
+ $F0E0 DEFM "head right, getting past hazards" ; "#STR(#PC,$04,$20)".
+ $F100 DEFM "backtracking from dead-ends,and " ; "#STR(#PC,$04,$20)".
+ $F120 DEFM "avoiding the deadly wildlife.   " ; "#STR(#PC,$04,$20)".
+ $F140 DEFM "If you reach the ghostrider and " ; "#STR(#PC,$04,$20)".
+ $F160 DEFM "touch him to wake him,the race  " ; "#STR(#PC,$04,$20)".
+ $F180 DEFM "back can begin. Touching him    " ; "#STR(#PC,$04,$20)".
+ $F1A0 DEFM "again is fatal, as is losing the" ; "#STR(#PC,$04,$20)".
+ $F1C0 DEFM "race, but at least he scares the" ; "#STR(#PC,$04,$20)".
+ $F1E0 DEFM "wildlife. He does have one small" ; "#STR(#PC,$04,$20)".
+ $F200 DEFM "advantage-he can go through rock" ; "#STR(#PC,$04,$20)".
+ $F220 DEFM "If you somehow win you will be  " ; "#STR(#PC,$04,$20)".
+ $F240 DEFM "given the code to the next level" ; "#STR(#PC,$04,$20)".
+ $F260 DEFM "for the next time you play.     " ; "#STR(#PC,$04,$20)".
 
 ; Messaging: Instructions (Page 2)
+;
+; The second page of instructions, printed by #R$ED52.
 @label=Messaging_Instructions_SecondPage
-t$F280 DEFM "INPUT - When WHEELIE is loaded  " ; {Page 2.
- $F2A0 DEFM "it assumes that you are going to" ;
- $F2C0 DEFM "use the keyboard, with different" ;
- $F2E0 DEFM "groups of keys to control the   " ;
- $F300 DEFM "bikers movements.(See next page)" ;
- $F320 DEFM "Using the keyboard like this    " ;
- $F340 DEFM "lets WHEELIE respond to several " ;
- $F360 DEFM "keys at once                    " ;
- $F380 DEFM "                                " ;
- $F3A0 DEFM "You can select specific keys by " ;
- $F3C0 DEFM "changing the joystick/keyboard  " ;
- $F3E0 DEFM "mode. Options exist for Kempston" ;
- $F400 DEFM "& AGF joysticks, but if you have" ;
- $F420 DEFM "a different joystick you can use" ;
- $F440 DEFM "this by selecting the 'OTHER'   " ;
- $F460 DEFM "option and moving the joystick  " ;
- $F480 DEFM "so that WHEELIE can work out    " ;
- $F4A0 DEFM "what keys the joystick is set up" ;
- $F4C0 DEFM "to simulate. Note that FIRE on a" ;
- $F4E0 DEFM "joystick is used as FREEZE      " ; }
+t$F280 DEFM "INPUT - When WHEELIE is loaded  " ; "#STR(#PC,$04,$20)".
+ $F2A0 DEFM "it assumes that you are going to" ; "#STR(#PC,$04,$20)".
+ $F2C0 DEFM "use the keyboard, with different" ; "#STR(#PC,$04,$20)".
+ $F2E0 DEFM "groups of keys to control the   " ; "#STR(#PC,$04,$20)".
+ $F300 DEFM "bikers movements.(See next page)" ; "#STR(#PC,$04,$20)".
+ $F320 DEFM "Using the keyboard like this    " ; "#STR(#PC,$04,$20)".
+ $F340 DEFM "lets WHEELIE respond to several " ; "#STR(#PC,$04,$20)".
+ $F360 DEFM "keys at once                    " ; "#STR(#PC,$04,$20)".
+ $F380 DEFM "                                " ; "#STR(#PC,$04,$20)".
+ $F3A0 DEFM "You can select specific keys by " ; "#STR(#PC,$04,$20)".
+ $F3C0 DEFM "changing the joystick/keyboard  " ; "#STR(#PC,$04,$20)".
+ $F3E0 DEFM "mode. Options exist for Kempston" ; "#STR(#PC,$04,$20)".
+ $F400 DEFM "& AGF joysticks, but if you have" ; "#STR(#PC,$04,$20)".
+ $F420 DEFM "a different joystick you can use" ; "#STR(#PC,$04,$20)".
+ $F440 DEFM "this by selecting the 'OTHER'   " ; "#STR(#PC,$04,$20)".
+ $F460 DEFM "option and moving the joystick  " ; "#STR(#PC,$04,$20)".
+ $F480 DEFM "so that WHEELIE can work out    " ; "#STR(#PC,$04,$20)".
+ $F4A0 DEFM "what keys the joystick is set up" ; "#STR(#PC,$04,$20)".
+ $F4C0 DEFM "to simulate. Note that FIRE on a" ; "#STR(#PC,$04,$20)".
+ $F4E0 DEFM "joystick is used as FREEZE      " ; "#STR(#PC,$04,$20)".
 
 ; Messaging: Instructions (Page 3)
+;
+; The third page of instructions, printed by #R$ED52.
 @label=Messaging_Instructions_ThirdPage
-t$F500 DEFM "          This row = FREEZE     " ; {Page 3.
- $F520 DEFM "                                " ;
- $F540 DEFM "          This row = UP         " ;
- $F560 DEFM "                                " ;
- $F580 DEFM "          This row = DOWN       " ;
- $F5A0 DEFM "                                " ;
- $F5C0 DEFM "          5 keys on left = LEFT " ;
- $F5E0 DEFM "          5 keys on right= RIGHT" ;
- $F600 DEFM "FREEZE - stops wildlife moving  " ;
- $F620 DEFM "for a few seconds to give you a " ;
- $F640 DEFM "better chance of getting past.  " ;
- $F660 DEFM "Sadly it also uses a lot of fuel" ;
- $F680 DEFM "UP/DOwN - takes you up/down at a" ;
- $F6A0 DEFM "junction (otherwise you just go " ;
- $F6C0 DEFM "straight on). Note that it only " ;
- $F6E0 DEFM "works if being used when the    " ;
- $F700 DEFM "front wheel reaches the junction" ;
- $F720 DEFM "LEFT/RIGHT - makes you speed up " ;
- $F740 DEFM "in that direction (or brake if  " ;
- $F760 DEFM "you are going the other way).   " ; }
+t$F500 DEFM "          This row = FREEZE     " ; "#STR(#PC,$04,$20)".
+ $F520 DEFM "                                " ; "#STR(#PC,$04,$20)".
+ $F540 DEFM "          This row = UP         " ; "#STR(#PC,$04,$20)".
+ $F560 DEFM "                                " ; "#STR(#PC,$04,$20)".
+ $F580 DEFM "          This row = DOWN       " ; "#STR(#PC,$04,$20)".
+ $F5A0 DEFM "                                " ; "#STR(#PC,$04,$20)".
+ $F5C0 DEFM "          5 keys on left = LEFT " ; "#STR(#PC,$04,$20)".
+ $F5E0 DEFM "          5 keys on right= RIGHT" ; "#STR(#PC,$04,$20)".
+ $F600 DEFM "FREEZE - stops wildlife moving  " ; "#STR(#PC,$04,$20)".
+ $F620 DEFM "for a few seconds to give you a " ; "#STR(#PC,$04,$20)".
+ $F640 DEFM "better chance of getting past.  " ; "#STR(#PC,$04,$20)".
+ $F660 DEFM "Sadly it also uses a lot of fuel" ; "#STR(#PC,$04,$20)".
+ $F680 DEFM "UP/DOwN - takes you up/down at a" ; "#STR(#PC,$04,$20)".
+ $F6A0 DEFM "junction (otherwise you just go " ; "#STR(#PC,$04,$20)".
+ $F6C0 DEFM "straight on). Note that it only " ; "#STR(#PC,$04,$20)".
+ $F6E0 DEFM "works if being used when the    " ; "#STR(#PC,$04,$20)".
+ $F700 DEFM "front wheel reaches the junction" ; "#STR(#PC,$04,$20)".
+ $F720 DEFM "LEFT/RIGHT - makes you speed up " ; "#STR(#PC,$04,$20)".
+ $F740 DEFM "in that direction (or brake if  " ; "#STR(#PC,$04,$20)".
+ $F760 DEFM "you are going the other way).   " ; "#STR(#PC,$04,$20)".
 
 ; Messaging: Instructions (Page 4)
+;
+; The fourth page of instructions, printed by #R$ED52.
 @label=Messaging_Instructions_FourthPage
-t$F780 DEFM "HUMPS,JUMPS,ICE ETC- To get over" ; {Page 4.
- $F7A0 DEFM "the jumps make sure you're set  " ;
- $F7C0 DEFM "up correctly (don't go too fast " ;
- $F7E0 DEFM "or too slow). You will have to  " ;
- $F800 DEFM "do a wheelie for the humps,avoid" ;
- $F820 DEFM "sliding on the ice, and don't go" ;
- $F840 DEFM "flat out down hills- It hurts!  " ;
- $F860 DEFM "                                " ;
- $F880 DEFM "ANIMALS - Any wildlife you meet " ;
- $F8A0 DEFM "is trained in karate, so don't  " ;
- $F8C0 DEFM "let it touch you                " ;
- $F8E0 DEFM "                                " ;
- $F900 DEFM "WHEELS - Touching a wheel scores" ;
- $F920 DEFM "50 points.Pity they're airborne!" ;
- $F940 DEFM "                                " ;
- $F960 DEFM "FUEL -The faster you go the more" ;
- $F980 DEFM "fuel you use. You can only fill " ;
- $F9A0 DEFM "up once at each 'GAS' station,so" ;
- $F9C0 DEFM "do remember that you have to get" ;
- $F9E0 DEFM "back as well.                   " ; }
+t$F780 DEFM "HUMPS,JUMPS,ICE ETC- To get over" ; "#STR(#PC,$04,$20)".
+ $F7A0 DEFM "the jumps make sure you're set  " ; "#STR(#PC,$04,$20)".
+ $F7C0 DEFM "up correctly (don't go too fast " ; "#STR(#PC,$04,$20)".
+ $F7E0 DEFM "or too slow). You will have to  " ; "#STR(#PC,$04,$20)".
+ $F800 DEFM "do a wheelie for the humps,avoid" ; "#STR(#PC,$04,$20)".
+ $F820 DEFM "sliding on the ice, and don't go" ; "#STR(#PC,$04,$20)".
+ $F840 DEFM "flat out down hills- It hurts!  " ; "#STR(#PC,$04,$20)".
+ $F860 DEFM "                                " ; "#STR(#PC,$04,$20)".
+ $F880 DEFM "ANIMALS - Any wildlife you meet " ; "#STR(#PC,$04,$20)".
+ $F8A0 DEFM "is trained in karate, so don't  " ; "#STR(#PC,$04,$20)".
+ $F8C0 DEFM "let it touch you                " ; "#STR(#PC,$04,$20)".
+ $F8E0 DEFM "                                " ; "#STR(#PC,$04,$20)".
+ $F900 DEFM "WHEELS - Touching a wheel scores" ; "#STR(#PC,$04,$20)".
+ $F920 DEFM "50 points.Pity they're airborne!" ; "#STR(#PC,$04,$20)".
+ $F940 DEFM "                                " ; "#STR(#PC,$04,$20)".
+ $F960 DEFM "FUEL -The faster you go the more" ; "#STR(#PC,$04,$20)".
+ $F980 DEFM "fuel you use. You can only fill " ; "#STR(#PC,$04,$20)".
+ $F9A0 DEFM "up once at each 'GAS' station,so" ; "#STR(#PC,$04,$20)".
+ $F9C0 DEFM "do remember that you have to get" ; "#STR(#PC,$04,$20)".
+ $F9E0 DEFM "back as well.                   " ; "#STR(#PC,$04,$20)".
 
 ; Objects
 ;

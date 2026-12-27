@@ -15,13 +15,13 @@ to browse the latest release:
 To build the current development version of the disassembly, first obtain
 [SkoolKit](https://github.com/skoolkid/skoolkit). Then:
 
-    $ skool2html.py -H sources/wheelie.skool
+    $ skool2html.py -H sources/whl.skool
 
 This builds the hexadecimal version. For decimal, use `-D` instead of `-H`.
 
 To build an assembly language source file that can be fed to an assembler:
 
-    $ skool2asm.py -H sources/wheelie.skool > wheelie.asm
+    $ skool2asm.py -H sources/whl.skool > whl.asm
 
 Disclaimer
 ----------
