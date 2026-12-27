@@ -8315,13 +8315,19 @@ t $F000 Messaging: Instructions (Page 1)
 @ $F000 label=Messaging_Instructions_FirstPage
 D $F000 The first page of instructions, printed by #R$ED52.
   $F000,$20 "#STR(#PC,$04,$20)".
-L $F000,$20,$14
+L $F000,$20,$02
+  $F040,$20 "#STR(#PC,$04,$14)#CHR$26#STR(#PC+$15,$04,$0B)".
+  $F060,$20 "#STR(#PC,$04,$20)".
+L $F060,$20,$11
 
 t $F280 Messaging: Instructions (Page 2)
 @ $F280 label=Messaging_Instructions_SecondPage
 D $F280 The second page of instructions, printed by #R$ED52.
   $F280,$20 "#STR(#PC,$04,$20)".
-L $F280,$20,$14
+L $F280,$20,$0C
+  $F400,$20 "#CHR$26#STR(#PC+$01,$04,$1F)".
+  $F420,$20 "#STR(#PC,$04,$20)".
+L $F420,$20,$07
 
 t $F500 Messaging: Instructions (Page 3)
 @ $F500 label=Messaging_Instructions_ThirdPage
