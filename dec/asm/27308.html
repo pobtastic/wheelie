@@ -103,6 +103,9 @@ Next: <a href="27434.html">27434</a>
 <div class="paragraph">
 Used by the routine at <a href="27648.html">Game_Loop</a>.
 </div>
+<div class="paragraph">
+Moves the player one step to the left through the terrain. <a href="27136.html">MovePlayerRight</a> does the same for moving right.
+</div>
 </div>
 </td>
 </tr>
@@ -296,7 +299,7 @@ Both directions meet here to set the new speed.
 <td class="asm-label">TurnAround_SetSpeed</td>
 <td class="address-2"><span id="27360"></span>27360</td>
 <td class="instruction">LD HL,30753</td>
-<td class="comment-1" rowspan="6">Write the new speed to <a href="30753.html">LastSpeed</a>, <a href="30754.html">Speed</a> and <a href="30755.html">TargetSpeed</a>.</td>
+<td class="comment-1" rowspan="6">Write the new speed to *<a href="30753.html">LastSpeed</a>, *<a href="30754.html">Speed</a> and *<a href="30755.html">TargetSpeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -571,7 +574,7 @@ Next: <a href="27434.html">27434</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

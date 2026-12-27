@@ -116,7 +116,7 @@ Starts the crash for riding into a wall.
 <td class="asm-label"></td>
 <td class="address-1"><span id="28493"></span>28493</td>
 <td class="instruction">LD A,(30754)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="28490.html#28502">HitWallMovingRight</a> if the player is moving right (bit 7 of *<a href="30754.html">Speed</a> is set).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="28490.html#28502">HitWall_StoreSequence</a> if the player is moving right (bit 7 of *<a href="30754.html">Speed</a> is set).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -126,7 +126,7 @@ Starts the crash for riding into a wall.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28498"></span>28498</td>
-<td class="instruction">JR NZ,<a href="28490.html#28502">HitWallMovingRight</a></td>
+<td class="instruction">JR NZ,<a href="28490.html#28502">HitWall_StoreSequence</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -145,7 +145,7 @@ Start the crash.
 </td>
 </tr>
 <tr>
-<td class="asm-label">HitWallMovingRight</td>
+<td class="asm-label">HitWall_StoreSequence</td>
 <td class="address-2"><span id="28502"></span>28502</td>
 <td class="instruction">LD (30778),HL</td>
 <td class="comment-1" rowspan="1">Write the crash sequence to *<a href="30778.html">CrashSequence_Pointer</a>.</td>
@@ -180,7 +180,7 @@ Next: <a href="28511.html">28511</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

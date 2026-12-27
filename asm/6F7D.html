@@ -215,8 +215,8 @@ Starts the crash for riding into a hump, unless the player is doing a wheelie.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6f90"></span>6F90</td>
-<td class="instruction">JR Z,<a href="6F7D.html#6f94">HitHumpMovingRight</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6F7D.html#6f94">HitHumpMovingRight</a> if the player is moving right.</td>
+<td class="instruction">JR Z,<a href="6F7D.html#6f94">HitHump_StoreSequence</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6F7D.html#6f94">HitHump_StoreSequence</a> if the player is moving right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -235,7 +235,7 @@ Start the crash.
 </td>
 </tr>
 <tr>
-<td class="asm-label">HitHumpMovingRight</td>
+<td class="asm-label">HitHump_StoreSequence</td>
 <td class="address-2"><span id="6f94"></span>6F94</td>
 <td class="instruction">LD ($783A),HL</td>
 <td class="comment-1" rowspan="1">Write the crash sequence to *<a href="783A.html">CrashSequence_Pointer</a>.</td>
@@ -259,7 +259,7 @@ Next: <a href="6F98.html">6F98</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

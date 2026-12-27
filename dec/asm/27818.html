@@ -95,7 +95,7 @@ Next: <a href="27934.html">27934</a>
 </td>
 </tr>
 </table>
-<div class="description">27818: Game Initialisation</div>
+<div class="description">27818: Start New Game</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -110,7 +110,7 @@ Resets everything for a new game, builds the level, and draws the playarea.
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameInitialisation</td>
+<td class="asm-label">StartNewGame</td>
 <td class="address-2"><span id="27818"></span>27818</td>
 <td class="instruction">CALL <a href="30122.html">PrintGameDisplay</a></td>
 <td class="comment-1" rowspan="1">Call <a href="30122.html">PrintGameDisplay</a>.</td>
@@ -227,7 +227,7 @@ Write 128 to <a href="30753.html">LastSpeed</a>, <a href="30754.html">Speed</a> 
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 3 speeds.</td>
 </tr>
 <tr>
-<td class="asm-label">GameInitialisation_SpeedLoop</td>
+<td class="asm-label">StartNewGame_SpeedLoop</td>
 <td class="address-2"><span id="27852"></span>27852</td>
 <td class="instruction">LD (HL),128</td>
 <td class="comment-1" rowspan="1">Set this speed to 128.</td>
@@ -241,8 +241,8 @@ Write 128 to <a href="30753.html">LastSpeed</a>, <a href="30754.html">Speed</a> 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27855"></span>27855</td>
-<td class="instruction">DJNZ <a href="27818.html#27852">GameInitialisation_SpeedLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="27818.html#27852">GameInitialisation_SpeedLoop</a> until all of the speeds are set.</td>
+<td class="instruction">DJNZ <a href="27818.html#27852">StartNewGame_SpeedLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="27818.html#27852">StartNewGame_SpeedLoop</a> until all of the speeds are set.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -261,7 +261,7 @@ Write 0 to <a href="30756.html">DrawSpritesFlag</a>, <a href="30757.html">Sprite
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 8 states.</td>
 </tr>
 <tr>
-<td class="asm-label">GameInitialisation_ClearLoop</td>
+<td class="asm-label">StartNewGame_ClearLoop</td>
 <td class="address-2"><span id="27859"></span>27859</td>
 <td class="instruction">LD (HL),0</td>
 <td class="comment-1" rowspan="1">Clear this state.</td>
@@ -275,8 +275,8 @@ Write 0 to <a href="30756.html">DrawSpritesFlag</a>, <a href="30757.html">Sprite
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27862"></span>27862</td>
-<td class="instruction">DJNZ <a href="27818.html#27859">GameInitialisation_ClearLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="27818.html#27859">GameInitialisation_ClearLoop</a> until all of the states are clear.</td>
+<td class="instruction">DJNZ <a href="27818.html#27859">StartNewGame_ClearLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="27818.html#27859">StartNewGame_ClearLoop</a> until all of the states are clear.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -394,7 +394,7 @@ See <a href="59392.html">InitialiseDemoMode</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="27891"></span>27891</td>
 <td class="instruction">LD A,(30765)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="27818.html#27921">GameInitialisation_DrawPlayarea</a> if the game is not in "demo mode" (the high-order byte of <a href="30764.html">ControlMethod_Pointer</a> does not contain <a href="29623.html">115</a>).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="27818.html#27921">StartNewGame_DrawPlayarea</a> if the game is not in "demo mode" (the high-order byte of <a href="30764.html">ControlMethod_Pointer</a> does not contain <a href="29623.html">115</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -404,7 +404,7 @@ See <a href="59392.html">InitialiseDemoMode</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27896"></span>27896</td>
-<td class="instruction">JR NZ,<a href="27818.html#27921">GameInitialisation_DrawPlayarea</a></td>
+<td class="instruction">JR NZ,<a href="27818.html#27921">StartNewGame_DrawPlayarea</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -423,7 +423,7 @@ Demo mode starts further along the level. Move left from column 224 until there'
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="40448.html#41440">LevelBuffer_DemoStart</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">GameInitialisation_DemoStartLoop</td>
+<td class="asm-label">StartNewGame_DemoStartLoop</td>
 <td class="address-2"><span id="27901"></span>27901</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="1">Fetch the terrain block.</td>
@@ -438,34 +438,34 @@ Demo mode starts further along the level. Move left from column 224 until there'
 <td class="asm-label"></td>
 <td class="address-1"><span id="27903"></span>27903</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="27818.html#27914">GameInitialisation_StoreDemoStart</a> if this is block 1.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="27818.html#27914">StartNewGame_StoreDemoStart</a> if this is block 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27904"></span>27904</td>
-<td class="instruction">JR Z,<a href="27818.html#27914">GameInitialisation_StoreDemoStart</a></td>
+<td class="instruction">JR Z,<a href="27818.html#27914">StartNewGame_StoreDemoStart</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27906"></span>27906</td>
 <td class="instruction">CP 49</td>
-<td class="comment-1" rowspan="2">Jump back to <a href="27818.html#27901">GameInitialisation_DemoStartLoop</a> to try again if this is block 50 or higher.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="27818.html#27901">StartNewGame_DemoStartLoop</a> to try again if this is block 50 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27908"></span>27908</td>
-<td class="instruction">JR NC,<a href="27818.html#27901">GameInitialisation_DemoStartLoop</a></td>
+<td class="instruction">JR NC,<a href="27818.html#27901">StartNewGame_DemoStartLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27910"></span>27910</td>
 <td class="instruction">CP 45</td>
-<td class="comment-1" rowspan="2">Jump back to <a href="27818.html#27901">GameInitialisation_DemoStartLoop</a> to try again if this is lower than block 46.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="27818.html#27901">StartNewGame_DemoStartLoop</a> to try again if this is lower than block 46.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27912"></span>27912</td>
-<td class="instruction">JR C,<a href="27818.html#27901">GameInitialisation_DemoStartLoop</a></td>
+<td class="instruction">JR C,<a href="27818.html#27901">StartNewGame_DemoStartLoop</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -478,7 +478,7 @@ This is where the player starts.
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameInitialisation_StoreDemoStart</td>
+<td class="asm-label">StartNewGame_StoreDemoStart</td>
 <td class="address-2"><span id="27914"></span>27914</td>
 <td class="instruction">LD A,L</td>
 <td class="comment-1" rowspan="2">Set <span class="register">A</span> to the column of this block, as <span class="register">L</span> has already moved past it.</td>
@@ -516,7 +516,7 @@ Draw the playarea.
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameInitialisation_DrawPlayarea</td>
+<td class="asm-label">StartNewGame_DrawPlayarea</td>
 <td class="address-2"><span id="27921"></span>27921</td>
 <td class="instruction">LD H,158</td>
 <td class="comment-1" rowspan="1">Set <span class="register">H</span> to the first row of the level, <a href="40448.html">158</a>.</td>
@@ -547,7 +547,7 @@ Everything is ready, so start the game on the next frame.
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameInitialisation_StartGame</td>
+<td class="asm-label">StartNewGame_StartGame</td>
 <td class="address-2"><span id="27927"></span>27927</td>
 <td class="instruction">LD A,(23672)</td>
 <td class="comment-1" rowspan="2">Set <span class="register">A</span> to the value which *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a> will have when the next frame starts.</td>
@@ -576,7 +576,7 @@ Next: <a href="27934.html">27934</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

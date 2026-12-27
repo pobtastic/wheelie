@@ -103,6 +103,9 @@ Next: <a href="29870.html">29870</a>
 <div class="paragraph">
 Used by the routines at <a href="30031.html">InitialiseNewGame</a>, <a href="30122.html">PrintGameDisplay</a> and <a href="59537.html">DisplayStartScreen</a>.
 </div>
+<div class="paragraph">
+Prints one of the game's own characters, and moves the screen position right by one column. This always switches back to the normal registers when it finishes.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -110,7 +113,11 @@ Used by the routines at <a href="30031.html">InitialiseNewGame</a>, <a href="301
 </tr>
 <tr>
 <td class="register">L</td>
-<td class="register-desc">The low-order byte to point to a UDG address</td>
+<td class="register-desc">Low byte of the address of the graphic</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Screen buffer address to print to</td>
 </tr>
 </table>
 </td>
@@ -120,7 +127,7 @@ Used by the routines at <a href="30031.html">InitialiseNewGame</a>, <a href="301
 <span id="29866"></span>
 <div class="comments">
 <div class="paragraph">
-Set the high-order byte value for the UDG address.
+All of these graphics are stored in the same page.
 </div>
 </div>
 </td>
@@ -150,7 +157,7 @@ Next: <a href="29870.html">29870</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

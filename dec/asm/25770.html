@@ -95,7 +95,7 @@ Next: <a href="25853.html">25853</a>
 </td>
 </tr>
 </table>
-<div class="description">25770: Level Object Placement And Special Terrain Generation</div>
+<div class="description">25770: Place Level Objects</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -103,21 +103,14 @@ Next: <a href="25853.html">25853</a>
 <div class="paragraph">
 Used by the routine at <a href="25856.html">InitialiseLevel</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="25770"></span>
-<div class="comments">
 <div class="paragraph">
-Search the level buffer for special terrain markers (50) and replace with objects/ terrain.
+Replaces each special terrain marker (50) in the level buffer with an object from <a href="46188.html">Data_TerrainObject_Hump</a>, picked at random.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">ObjectPlacement_SpecialTerrain</td>
+<td class="asm-label">PlaceLevelObjects</td>
 <td class="address-2"><span id="25770"></span>25770</td>
 <td class="instruction">LD HL,40448</td>
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="40448.html">LevelBuffer</a>.</td>
@@ -129,7 +122,7 @@ Search the level buffer for special terrain markers (50) and replace with object
 <td class="comment-1" rowspan="1">Set the length of the level buffer in <span class="register">BC</span> (2560 bytes).</td>
 </tr>
 <tr>
-<td class="asm-label">ObjectPlacement_SpecialTerrain_Loop</td>
+<td class="asm-label">PlaceLevelObjects_Loop</td>
 <td class="address-2"><span id="25776"></span>25776</td>
 <td class="instruction">LD A,50</td>
 <td class="comment-1" rowspan="2">Search for the next 50 marker in the level buffer.</td>
@@ -419,7 +412,7 @@ Check if the object has a vertical component.
 <td class="asm-label"></td>
 <td class="address-1"><span id="25820"></span>25820</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="25770.html#25849">ObjectPlacement_SpecialTerrain_Next</a> if the current data byte is zero (no vertical component).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="25770.html#25849">PlaceLevelObjects_Next</a> if the current data byte is zero (no vertical component).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -429,7 +422,7 @@ Check if the object has a vertical component.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25822"></span>25822</td>
-<td class="instruction">JR Z,<a href="25770.html#25849">ObjectPlacement_SpecialTerrain_Next</a></td>
+<td class="instruction">JR Z,<a href="25770.html#25849">PlaceLevelObjects_Next</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -540,8 +533,8 @@ Place the block.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25842"></span>25842</td>
-<td class="instruction">JR <a href="25770.html#25849">ObjectPlacement_SpecialTerrain_Next</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="25770.html#25849">ObjectPlacement_SpecialTerrain_Next</a>.</td>
+<td class="instruction">JR <a href="25770.html#25849">PlaceLevelObjects_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="25770.html#25849">PlaceLevelObjects_Next</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -582,7 +575,7 @@ Continue searching for the next terrain markers.
 </td>
 </tr>
 <tr>
-<td class="asm-label">ObjectPlacement_SpecialTerrain_Next</td>
+<td class="asm-label">PlaceLevelObjects_Next</td>
 <td class="address-2"><span id="25849"></span>25849</td>
 <td class="instruction">POP BC</td>
 <td class="comment-1" rowspan="2">Restore the buffer counter and level buffer position from the stack.</td>
@@ -595,8 +588,8 @@ Continue searching for the next terrain markers.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="25851"></span>25851</td>
-<td class="instruction">JR <a href="25770.html#25776">ObjectPlacement_SpecialTerrain_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="25770.html#25776">ObjectPlacement_SpecialTerrain_Loop</a>.</td>
+<td class="instruction">JR <a href="25770.html#25776">PlaceLevelObjects_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="25770.html#25776">PlaceLevelObjects_Loop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -611,7 +604,7 @@ Next: <a href="25853.html">25853</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

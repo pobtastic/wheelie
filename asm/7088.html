@@ -95,13 +95,16 @@ Next: <a href="709D.html">709D</a>
 </td>
 </tr>
 </table>
-<div class="description">7088: Contextual Random Number</div>
+<div class="description">7088: Get Contextual Random Number</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="64AA.html">ObjectPlacement_SpecialTerrain</a>.
+Used by the routine at <a href="64AA.html">PlaceLevelObjects</a>.
+</div>
+<div class="paragraph">
+Limits the choice of random number to 00 or 01 for the second row of a level section. Every other row can have any number.
 </div>
 </div>
 <table class="input">
@@ -110,7 +113,7 @@ Used by the routine at <a href="64AA.html">ObjectPlacement_SpecialTerrain</a>.
 </tr>
 <tr>
 <td class="register">H</td>
-<td class="register-desc">Seed value</td>
+<td class="register-desc">Row in the level buffer (the high byte of the level position)</td>
 </tr>
 </table>
 <table class="output">
@@ -140,13 +143,13 @@ Used by the routine at <a href="64AA.html">ObjectPlacement_SpecialTerrain</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="708c"></span>708C</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1">Get the seed number.</td>
+<td class="comment-1" rowspan="1">Fetch the row.</td>
 </tr>
 <tr>
-<td class="asm-label">CheckSeedNumber</td>
+<td class="asm-label">ContextualRandomNumber_TestRow</td>
 <td class="address-2"><span id="708d"></span>708D</td>
 <td class="instruction">CP $9F</td>
-<td class="comment-1" rowspan="2">Jump to <a href="7088.html#709b">ReturnFullValue</a> if the seed number in <span class="register">H</span> is lower than 9F.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="7088.html#709b">ReturnFullValue</a> if the row is lower than 9F.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -157,14 +160,14 @@ Used by the routine at <a href="64AA.html">ObjectPlacement_SpecialTerrain</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7091"></span>7091</td>
 <td class="instruction">JR Z,<a href="7088.html#7097">ReturnBoolean</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="7088.html#7097">ReturnBoolean</a> if the seed number in <span class="register">H</span> is equal to 9F.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="7088.html#7097">ReturnBoolean</a> if the row is equal to 9F.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="7093"></span>
 <div class="comments">
 <div class="paragraph">
-Else, subtract 05 and loop back to try again.
+Each section is 05 rows tall, so take this off and try again. The second row of any section ends up as 9F.
 </div>
 </div>
 </td>
@@ -173,13 +176,13 @@ Else, subtract 05 and loop back to try again.
 <td class="asm-label"></td>
 <td class="address-1"><span id="7093"></span>7093</td>
 <td class="instruction">SUB $05</td>
-<td class="comment-1" rowspan="1">Subtract 05 from the seed number.</td>
+<td class="comment-1" rowspan="1">Subtract 05 from the row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="7095"></span>7095</td>
-<td class="instruction">JR <a href="7088.html#708d">CheckSeedNumber</a></td>
-<td class="comment-1" rowspan="1">Jump back to <a href="7088.html#708d">CheckSeedNumber</a>.</td>
+<td class="instruction">JR <a href="7088.html#708d">ContextualRandomNumber_TestRow</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="7088.html#708d">ContextualRandomNumber_TestRow</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -244,7 +247,7 @@ Next: <a href="709D.html">709D</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

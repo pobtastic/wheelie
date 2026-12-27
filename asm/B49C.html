@@ -81,7 +81,7 @@
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -111,13 +111,13 @@ Used by the routine at <a href="6880.html">DisplaySpeedometer</a>.
 <span id="b49c"></span>
 <div class="comments">
 <div class="paragraph">
-These attribute bytes are copied to the attribute buffer using <a href="6893.html">CopyTwelveBytes</a>. The idea is that, 0C bytes are copied to represent the speed gauge, but where they start from is determined by a calculation on the speed.
+0C of these attribute bytes are copied to the attribute buffer to draw the speed gauge, using <a href="6893.html">UpdateGauge</a>. The speed decides which byte the copy starts from.
 </div>
 <div class="paragraph">
-The absolute minimum speed is 80 for right movement and 7F for left movement, so after the calculation will use a starting address of B4A7 to copy the 0C bytes.
+The slowest speeds are 80 for moving right and 7F for moving left. These both start from <a href="B49C.html">B4A7</a>.
 </div>
 <div class="paragraph">
-The maximum speeds are 96 for right movement and 69 for left movement, these both use a starting address of B49C to copy the 0C bytes.
+The fastest speeds are 96 for moving right and 69 for moving left. These both start from the beginning of the table.
 </div>
 </div>
 </td>
@@ -273,7 +273,7 @@ Next: <a href="B4B3.html">B4B3</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

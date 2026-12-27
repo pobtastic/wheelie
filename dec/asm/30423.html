@@ -107,6 +107,27 @@ Used by the routines at <a href="29038.html">DrawObjects</a> and <a href="29457.
 Draws an object, the ghostrider or the finish flag, and then checks if the player has hit it. The colour it was drawn with decides what happens next.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Sprite ID</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Object colour</td>
+</tr>
+<tr>
+<td class="register">D</td>
+<td class="register-desc">Sprite row</td>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Sprite column</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
@@ -676,7 +697,7 @@ Flash between the player and what they hit. <a href="60458.html">HitGhostriderAg
 <span id="30562"></span>
 <div class="comments">
 <div class="paragraph">
-Show just the player, with a red border and a low noise.
+Show just the player, with the border set to RED and a low noise.
 </div>
 </div>
 </td>
@@ -696,8 +717,8 @@ Show just the player, with a red border and a low noise.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30566"></span>30566</td>
-<td class="instruction">CALL <a href="27437.html">Handler_PlayerSprite</a></td>
-<td class="comment-1" rowspan="1">Call <a href="27437.html">Handler_PlayerSprite</a>.</td>
+<td class="instruction">CALL <a href="27437.html">DrawPlayerSprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="27437.html">DrawPlayerSprite</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -781,7 +802,7 @@ Show just the player, with a red border and a low noise.
 <span id="30590"></span>
 <div class="comments">
 <div class="paragraph">
-Show just the object which was hit, with a yellow border and a higher noise.
+Show just the object which was hit, with the border set to YELLOW and a higher noise.
 </div>
 </div>
 </td>
@@ -1131,7 +1152,7 @@ Next: <a href="30683.html">30683</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

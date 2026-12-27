@@ -14,17 +14,33 @@ footer {
 }
 
 .level-map-viewer {
-  width: 100%;
-  height: 70vh;
-  min-height: 320px;
+  overflow: auto;
   background: #000;
+}
+.level-map-active {
+  width: 100%;
+  /* Each level is 160 pixels high, so this shows it at twice the size. */
+  height: 320px;
+  overflow: hidden;
   border: 1px solid #444;
 }
 .level-map-viewer canvas {
   image-rendering: pixelated;
 }
-.level-map-viewer .navigator {
-  border: 1px solid #666 !important;
+.level-map-row {
+  position: relative;
+  overflow: hidden;
+  margin-top: 4px;
+  background-color: #000;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  touch-action: none;
+}
+.level-map-marker {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #f00;
+  pointer-events: none;
 }
 .level-map-hint {
   margin-top: 0.5em;

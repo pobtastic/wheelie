@@ -86,22 +86,210 @@
 <td class="page-header">Level Map</td>
 </tr>
 </table>
-<p>
-An example of each level, with the objects in their starting positions. The
-levels don't have a fixed layout: <a href="../asm/6500.html">InitialiseLevel</a> builds a new one each time, so these
-won't match a real game.
-</p>
-<p>
-Every level has 0C sections. The first and last are always the same, and
-the 0A in between are picked at random from the ones on the
-<a href="locations.html">Level Sections</a> page. The obstacles are picked at
-random by <a href="../asm/64AA.html">ObjectPlacement_SpecialTerrain</a>. The level number only changes the name and the objects,
-which come from <a href="../asm/E600.html">Table_LevelObjects</a>.
-</p>
-<div class="level-map-viewer" id="level-map-viewer"></div>
-<p class="level-map-hint">Drag to move. Scroll or pinch to zoom.</p>
+<ul class="contents">
+<li><a href="#about">How The Levels Are Made</a></li>
+<li><a href="#level-1">Level 01</a></li>
+<li><a href="#level-2">Level 02</a></li>
+<li><a href="#level-3">Level 03</a></li>
+<li><a href="#level-4">Level 04</a></li>
+<li><a href="#level-5">Level 05</a></li>
+<li><a href="#level-6">Level 06</a></li>
+<li><a href="#level-7">Level 07</a></li>
+<li><a href="#level-8">Level 08</a></li>
+</ul>
+<div><span id="about"></span></div>
+<div class="box box-1">
+<div class="box-title">How The Levels Are Made</div>
+<div class="paragraph">
+The pictures below are an example of each level, with the objects in their
+starting positions. The levels don't have a fixed layout: <a href="../asm/6500.html">InitialiseLevel</a> builds a new
+one each time, so these won't match a real game.
+</div>
+<div class="paragraph">
+Every level has 0C sections. The first and last are always the same, and the
+0A in between are picked at random from the ones on the
+<a href="locations.html">Level Sections</a> page. The
+<a href="graphics.html#obstacles">obstacles</a> are picked at random by <a href="../asm/64AA.html">PlaceLevelObjects</a>. The level
+number only changes the name and the objects.
+</div>
+</div>
+<div><span id="level-1"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 01</div>
+<div class="paragraph">
+"THE BOUNCING HEDGEHOGS". The name is at <a href="../asm/BBA0.html">Messaging_TheBouncingHedgehogs</a>, and the objects are at
+<a href="../asm/E600.html">Table_LevelObjects</a>.
+</div>
+<div class="paragraph">
+Objects:
+<ul class="">
+<li><a href="graphics.html#wheel">wheels</a></li>
+<li><a href="graphics.html#hedgehogs">hedgehogs</a></li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="level-map-viewer">
+<img alt="Level 1" src="../images/levels/level-1.png" />
+</div>
+<p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
+on a Mac) and scroll to zoom.</p>
+</div>
+</div>
+<div><span id="level-2"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 02</div>
+<div class="paragraph">
+"THE WILY WALLABIES". The name is at <a href="../asm/BBA0.html#bbbc">Messaging_TheWilyWallabies</a>, and the objects are at <a href="../asm/E600.html#e640">Table_LevelObjects_LevelTwo</a>.
+</div>
+<div class="paragraph">
+Objects:
+<ul class="">
+<li><a href="graphics.html#wheel">wheels</a></li>
+<li><a href="graphics.html#wallabies">wallabies</a></li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="level-map-viewer">
+<img alt="Level 2" src="../images/levels/level-2.png" />
+</div>
+<p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
+on a Mac) and scroll to zoom.</p>
+</div>
+</div>
+<div><span id="level-3"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 03</div>
+<div class="paragraph">
+"THE KILLER BEES". The name is at <a href="../asm/BBA0.html#bbd8">Messaging_TheKillerBees</a>, and the objects are at <a href="../asm/E600.html#e680">Table_LevelObjects_LevelThree</a>.
+</div>
+<div class="paragraph">
+Objects:
+<ul class="">
+<li><a href="graphics.html#wheel">wheels</a></li>
+<li><a href="graphics.html#bees">bees</a></li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="level-map-viewer">
+<img alt="Level 3" src="../images/levels/level-3.png" />
+</div>
+<p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
+on a Mac) and scroll to zoom.</p>
+</div>
+</div>
+<div><span id="level-4"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 04</div>
+<div class="paragraph">
+"ALL THAT BOUNCES". The name is at <a href="../asm/BBA0.html#bbf4">Messaging_AllThatBounces</a>, and the objects are at <a href="../asm/E600.html#e6c0">Table_LevelObjects_LevelFour</a>.
+</div>
+<div class="paragraph">
+Objects:
+<ul class="">
+<li><a href="graphics.html#wheel">wheels</a></li>
+<li><a href="graphics.html#hedgehogs">hedgehogs</a></li>
+<li><a href="graphics.html#wallabies">wallabies</a></li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="level-map-viewer">
+<img alt="Level 4" src="../images/levels/level-4.png" />
+</div>
+<p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
+on a Mac) and scroll to zoom.</p>
+</div>
+</div>
+<div><span id="level-5"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 05</div>
+<div class="paragraph">
+"THE SWARM". The name is at <a href="../asm/BBA0.html#bc10">Messaging_TheSwarm</a>, and the objects are at <a href="../asm/E600.html#e700">Table_LevelObjects_LevelFive</a>.
+</div>
+<div class="paragraph">
+Objects:
+<ul class="">
+<li><a href="graphics.html#wheel">wheels</a></li>
+<li><a href="graphics.html#bees">bees</a></li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="level-map-viewer">
+<img alt="Level 5" src="../images/levels/level-5.png" />
+</div>
+<p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
+on a Mac) and scroll to zoom.</p>
+</div>
+</div>
+<div><span id="level-6"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 06</div>
+<div class="paragraph">
+"SPRING AND STING". The name is at <a href="../asm/BBA0.html#bc2c">Messaging_SpringAndSting</a>, and the objects are at <a href="../asm/E600.html#e740">Table_LevelObjects_LevelSix</a>.
+</div>
+<div class="paragraph">
+Objects:
+<ul class="">
+<li><a href="graphics.html#wheel">wheels</a></li>
+<li><a href="graphics.html#wallabies">wallabies</a></li>
+<li><a href="graphics.html#bees">bees</a></li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="level-map-viewer">
+<img alt="Level 6" src="../images/levels/level-6.png" />
+</div>
+<p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
+on a Mac) and scroll to zoom.</p>
+</div>
+</div>
+<div><span id="level-7"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 07</div>
+<div class="paragraph">
+"NIGHTMARE PARK". The name is at <a href="../asm/BBA0.html#bc48">Messaging_NightmarePark</a>, and the objects are at <a href="../asm/E600.html#e780">Table_LevelObjects_LevelSeven</a>.
+</div>
+<div class="paragraph">
+Objects:
+<ul class="">
+<li><a href="graphics.html#wheel">wheels</a></li>
+<li><a href="graphics.html#hedgehogs">hedgehogs</a></li>
+<li><a href="graphics.html#wallabies">wallabies</a></li>
+<li><a href="graphics.html#bees">bees</a></li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="level-map-viewer">
+<img alt="Level 7" src="../images/levels/level-7.png" />
+</div>
+<p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
+on a Mac) and scroll to zoom.</p>
+</div>
+</div>
+<div><span id="level-8"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 08</div>
+<div class="paragraph">
+"ABANDON ALL HOPE!". The name is at <a href="../asm/BBA0.html#bc64">Messaging_AbandonAllHope</a>, and the objects are at <a href="../asm/E600.html#e7c0">Table_LevelObjects_LevelEight</a>.
+</div>
+<div class="paragraph">
+Objects:
+<ul class="">
+<li><a href="graphics.html#wheel">wheels</a></li>
+<li><a href="graphics.html#hedgehogs">hedgehogs</a></li>
+<li><a href="graphics.html#wallabies">wallabies</a></li>
+<li><a href="graphics.html#bees">bees</a></li>
+</ul>
+</div>
+<div class="paragraph">
+<div class="level-map-viewer">
+<img alt="Level 8" src="../images/levels/level-8.png" />
+</div>
+<p class="level-map-hint">Drag to move. Double-click, pinch or hold Ctrl (Cmd
+on a Mac) and scroll to zoom.</p>
+</div>
+</div>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

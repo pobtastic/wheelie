@@ -101,7 +101,7 @@ Next: <a href="74C2.html">74C2</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="74D3.html">Print_Loop</a>.
+Used by the routine at <a href="74D3.html">PrintString</a>.
 </div>
 <div class="paragraph">
 Prints one character, and moves the screen position right by one column. This always switches back to the normal registers when it finishes.
@@ -132,7 +132,7 @@ Prints one character, and moves the screen position right by one column. This al
 <td class="asm-label"></td>
 <td class="address-1"><span id="74af"></span>74AF</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="5">Point <span class="register">HL'</span> at the character in the ZX Spectrum ROM font, which is 3C00 + (character * 08).</td>
+<td class="comment-1" rowspan="5">Point <span class="register">HL'</span> at the character in the <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/3D00.html">ZX Spectrum ROM font</a>, which is 3C00 + (character * 08).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -180,7 +180,7 @@ This entry point is used by the routine at <a href="74AA.html">PrintGraphic</a>.
 <td class="comment-1" rowspan="1">Keep a copy of the high byte of the screen position in <span class="register">C'</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintUDGG_Loop</td>
+<td class="asm-label">PrintUDG_Loop</td>
 <td class="address-2"><span id="74b8"></span>74B8</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="2">Copy this line of the character to the screen buffer.</td>
@@ -205,8 +205,8 @@ This entry point is used by the routine at <a href="74AA.html">PrintGraphic</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="74bc"></span>74BC</td>
-<td class="instruction">DJNZ <a href="74AE.html#74b8">PrintUDGG_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="74AE.html#74b8">PrintUDGG_Loop</a> until the whole character has been printed.</td>
+<td class="instruction">DJNZ <a href="74AE.html#74b8">PrintUDG_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="74AE.html#74b8">PrintUDG_Loop</a> until the whole character has been printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -245,7 +245,7 @@ Next: <a href="74C2.html">74C2</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

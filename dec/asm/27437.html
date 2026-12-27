@@ -95,7 +95,7 @@ Next: <a href="27460.html">27460</a>
 </td>
 </tr>
 </table>
-<div class="description">27437: Handler: Player Sprite</div>
+<div class="description">27437: Draw Player Sprite</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -103,11 +103,14 @@ Next: <a href="27460.html">27460</a>
 <div class="paragraph">
 Used by the routines at <a href="28184.html">Handler_PlayerCrash</a>, <a href="29457.html">DrawSprites</a>, <a href="30268.html">Handler_Fuel</a> and <a href="30423.html">Handler_Objects</a>.
 </div>
+<div class="paragraph">
+Draws the player in the middle of the playarea, a few columns further right when they're moving left.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PlayerSprite</td>
+<td class="asm-label">DrawPlayerSprite</td>
 <td class="address-2"><span id="27437"></span>27437</td>
 <td class="instruction">LD A,(30754)</td>
 <td class="comment-1" rowspan="1">Fetch the speed from *<a href="30754.html">Speed</a>.</td>
@@ -116,7 +119,7 @@ Used by the routines at <a href="28184.html">Handler_PlayerCrash</a>, <a href="2
 <td class="asm-label"></td>
 <td class="address-1"><span id="27440"></span>27440</td>
 <td class="instruction">LD E,13</td>
-<td class="comment-1" rowspan="1">Set the sprite offset in <span class="register">E</span> (13 bytes).</td>
+<td class="comment-1" rowspan="1">Set the screen column in <span class="register">E</span> to 13.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -128,13 +131,13 @@ Used by the routines at <a href="28184.html">Handler_PlayerCrash</a>, <a href="2
 <td class="asm-label"></td>
 <td class="address-1"><span id="27444"></span>27444</td>
 <td class="instruction">JR NZ,<a href="27437.html#27448">SetPlayerSpriteDirection</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="27437.html#27448">SetPlayerSpriteDirection</a> if the player is moving forwards.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="27437.html#27448">SetPlayerSpriteDirection</a> if the player is moving right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27446"></span>27446</td>
 <td class="instruction">LD E,18</td>
-<td class="comment-1" rowspan="1">Set an alternate sprite offset for the left-facing sprite (18 bytes).</td>
+<td class="comment-1" rowspan="1">Use column 18 instead, as the player is moving left.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -150,13 +153,13 @@ Draw the player's sprite.
 <td class="asm-label">SetPlayerSpriteDirection</td>
 <td class="address-2"><span id="27448"></span>27448</td>
 <td class="instruction">LD C,7</td>
-<td class="comment-1" rowspan="1">Set WHITE to <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">C</span> to INK: WHITE, PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27450"></span>27450</td>
 <td class="instruction">LD HL,30771</td>
-<td class="comment-1" rowspan="2">Fetch <a href="30771.html">PlayerPosition_Y</a> in <span class="register">D</span>.</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="30771.html">PlayerPosition_Y</a> into <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -167,7 +170,7 @@ Draw the player's sprite.
 <td class="asm-label"></td>
 <td class="address-1"><span id="27454"></span>27454</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="2">Fetch <a href="30772.html">PlayerSpriteID</a> in <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Fetch *<a href="30772.html">PlayerSpriteID</a> into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -199,7 +202,7 @@ Next: <a href="27460.html">27460</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

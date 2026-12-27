@@ -103,6 +103,9 @@ Next: <a href="6D49.html">6D49</a>
 <div class="paragraph">
 Used by the routine at <a href="6B4C.html">Handler_PlayerMovement</a>.
 </div>
+<div class="paragraph">
+Updates the rev counter on the panel. The revs depend on the player's speed, and are higher while accelerating.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -235,8 +238,8 @@ Use this position for both the rev counter and the engine sound.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="6d46"></span>6D46</td>
-<td class="instruction">JP <a href="6893.html">CopyTwelveBytes</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="6893.html">CopyTwelveBytes</a> to copy the attributes to the screen.</td>
+<td class="instruction">JP <a href="6893.html">UpdateGauge</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="6893.html">UpdateGauge</a> to copy the attributes to the screen.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -251,7 +254,7 @@ Next: <a href="6D49.html">6D49</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

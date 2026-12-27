@@ -95,7 +95,7 @@ Next: <a href="7167.html">7167</a>
 </td>
 </tr>
 </table>
-<div class="description">7161: Check Demo Mode</div>
+<div class="description">7161: Restart After Out Of Fuel</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -103,11 +103,14 @@ Next: <a href="7167.html">7167</a>
 <div class="paragraph">
 Used by the routine at <a href="763C.html">Handler_Fuel</a>.
 </div>
+<div class="paragraph">
+Replaces the "out of fuel" message in the footer (with the demo mode message, or nothing in a normal game), and then restarts the player.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Check_DemoMode</td>
+<td class="asm-label">RestartAfterOutOfFuel</td>
 <td class="address-2"><span id="7161"></span>7161</td>
 <td class="instruction">CALL <a href="7535.html">PrintDemoMode</a></td>
 <td class="comment-1" rowspan="1">Call <a href="7535.html">PrintDemoMode</a>.</td>
@@ -131,7 +134,7 @@ Next: <a href="7167.html">7167</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

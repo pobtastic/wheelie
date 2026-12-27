@@ -81,7 +81,7 @@
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -111,13 +111,13 @@ Used by the routine at <a href="26752.html">DisplaySpeedometer</a>.
 <span id="46236"></span>
 <div class="comments">
 <div class="paragraph">
-These attribute bytes are copied to the attribute buffer using <a href="26771.html">CopyTwelveBytes</a>. The idea is that, 12 bytes are copied to represent the speed gauge, but where they start from is determined by a calculation on the speed.
+12 of these attribute bytes are copied to the attribute buffer to draw the speed gauge, using <a href="26771.html">UpdateGauge</a>. The speed decides which byte the copy starts from.
 </div>
 <div class="paragraph">
-The absolute minimum speed is 128 for right movement and 127 for left movement, so after the calculation will use a starting address of 46247 to copy the 12 bytes.
+The slowest speeds are 128 for moving right and 127 for moving left. These both start from <a href="46236.html">46247</a>.
 </div>
 <div class="paragraph">
-The maximum speeds are 150 for right movement and 105 for left movement, these both use a starting address of 46236 to copy the 12 bytes.
+The fastest speeds are 150 for moving right and 105 for moving left. These both start from the beginning of the table.
 </div>
 </div>
 </td>
@@ -273,7 +273,7 @@ Next: <a href="46259.html">46259</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

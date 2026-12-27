@@ -101,7 +101,7 @@ Next: <a href="27016.html">27016</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="27437.html">Handler_PlayerSprite</a> and <a href="30423.html">Handler_Objects</a>.
+Used by the routines at <a href="27437.html">DrawPlayerSprite</a> and <a href="30423.html">Handler_Objects</a>.
 </div>
 <div class="paragraph">
 Draws a sprite from its ID, saving the background beneath it so that <a href="26797.html">RemoveSprites</a> can put it back later.
@@ -345,7 +345,7 @@ Move to the start of this column.
 </td>
 </tr>
 <tr>
-<td class="asm-label">ProcessNextFrame</td>
+<td class="asm-label">DrawSpriteObject_ColumnLoop</td>
 <td class="address-2"><span id="26953"></span>26953</td>
 <td class="instruction">INC BC</td>
 <td class="comment-1" rowspan="1">Move to the row offset.</td>
@@ -408,18 +408,18 @@ Check if this block is on the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="26960"></span>26960</td>
 <td class="instruction">CP 16</td>
-<td class="comment-1" rowspan="2">Jump to <a href="26924.html#26969">SkipToNextFrame</a> if the row is 16 or higher.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="26924.html#26969">DrawSpriteObject_SkipBlock</a> if the row is 16 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26962"></span>26962</td>
-<td class="instruction">JR NC,<a href="26924.html#26969">SkipToNextFrame</a></td>
+<td class="instruction">JR NC,<a href="26924.html#26969">DrawSpriteObject_SkipBlock</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26964"></span>26964</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="26924.html#26990">DrawVisibleFrame</a> if the column is lower than 32.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="26924.html#26990">DrawSpriteObject_DrawBlock</a> if the column is lower than 32.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -429,7 +429,7 @@ Check if this block is on the screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26967"></span>26967</td>
-<td class="instruction">JR C,<a href="26924.html#26990">DrawVisibleFrame</a></td>
+<td class="instruction">JR C,<a href="26924.html#26990">DrawSpriteObject_DrawBlock</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -442,7 +442,7 @@ The block is off the screen, so skip it.
 </td>
 </tr>
 <tr>
-<td class="asm-label">SkipToNextFrame</td>
+<td class="asm-label">DrawSpriteObject_SkipBlock</td>
 <td class="address-2"><span id="26969"></span>26969</td>
 <td class="instruction">LD HL,8</td>
 <td class="comment-1" rowspan="4">Move past the 0008 bytes of pixel data for this block.</td>
@@ -473,7 +473,7 @@ Check for the end of the column (255).
 </td>
 </tr>
 <tr>
-<td class="asm-label">CheckNextFrame</td>
+<td class="asm-label">DrawSpriteObject_TestTerminator</td>
 <td class="address-2"><span id="26975"></span>26975</td>
 <td class="instruction">LD A,(BC)</td>
 <td class="comment-1" rowspan="2">Set the zero flag if this is the end of the column.</td>
@@ -521,12 +521,12 @@ The column is finished, so check for the end of the sprite (128).
 <td class="asm-label"></td>
 <td class="address-1"><span id="26983"></span>26983</td>
 <td class="instruction">CP 128</td>
-<td class="comment-1" rowspan="2">Jump back to <a href="26924.html#26953">ProcessNextFrame</a> if this isn't the end of the sprite.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="26924.html#26953">DrawSpriteObject_ColumnLoop</a> if this isn't the end of the sprite.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="26985"></span>26985</td>
-<td class="instruction">JR NZ,<a href="26924.html#26953">ProcessNextFrame</a></td>
+<td class="instruction">JR NZ,<a href="26924.html#26953">DrawSpriteObject_ColumnLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -545,7 +545,7 @@ The block is on the screen, so draw it. First, convert the row and column into a
 </td>
 </tr>
 <tr>
-<td class="asm-label">DrawVisibleFrame</td>
+<td class="asm-label">DrawSpriteObject_DrawBlock</td>
 <td class="address-2"><span id="26990"></span>26990</td>
 <td class="instruction">LD A,D</td>
 <td class="comment-1" rowspan="2">Add the row to the high byte of the screen buffer.</td>
@@ -636,14 +636,14 @@ Draw all 8 pixel lines of the block, and then colour it in.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27011"></span>27011</td>
-<td class="instruction">CALL <a href="26896.html">ScreenBufferToAttributeBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="26896.html">ScreenBufferToAttributeBuffer</a>.</td>
+<td class="instruction">CALL <a href="26896.html">ConvertScreenAddress</a></td>
+<td class="comment-1" rowspan="1">Call <a href="26896.html">ConvertScreenAddress</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="27014"></span>27014</td>
-<td class="instruction">JR <a href="26924.html#26975">CheckNextFrame</a></td>
-<td class="comment-1" rowspan="1">Jump back to <a href="26924.html#26975">CheckNextFrame</a>.</td>
+<td class="instruction">JR <a href="26924.html#26975">DrawSpriteObject_TestTerminator</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="26924.html#26975">DrawSpriteObject_TestTerminator</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -658,7 +658,7 @@ Next: <a href="27016.html">27016</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>

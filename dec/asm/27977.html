@@ -104,7 +104,7 @@ Next: <a href="28054.html">28054</a>
 Used by the routines at <a href="27308.html">MovePlayerLeft</a> and <a href="30423.html">Handler_Objects</a>.
 </div>
 <div class="paragraph">
-Fills the rest of the frame with sound. This doesn't return, because <a href="60416.html">FrameSyncCheck</a> jumps to the game loop as soon as the next frame starts.
+Fills the rest of the frame with sound. This doesn't return, because <a href="60416.html">CheckForNewFrame</a> jumps to the game loop as soon as the next frame starts.
 </div>
 </div>
 </td>
@@ -133,7 +133,7 @@ Fills the rest of the frame with sound. This doesn't return, because <a href="60
 This entry point is used by the routines at <a href="27648.html">Game_Loop</a>, <a href="28184.html">Handler_PlayerCrash</a> and <a href="30268.html">Handler_Fuel</a>.
 </div>
 <div class="paragraph">
-Pick between noise and the engine. Whichever it is plays in an endless loop, which only stops when <a href="60416.html">FrameSyncCheck</a> finds that the next frame has started.
+Pick between noise and the engine. Whichever it is plays in an endless loop, which only stops when <a href="60416.html">CheckForNewFrame</a> finds that the next frame has started.
 </div>
 </div>
 </td>
@@ -268,8 +268,8 @@ Each note is a length, followed by a delay which sets the pitch.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28012"></span>28012</td>
-<td class="instruction">CALL <a href="60416.html">FrameSyncCheck</a></td>
-<td class="comment-1" rowspan="1">Call <a href="60416.html">FrameSyncCheck</a>.</td>
+<td class="instruction">CALL <a href="60416.html">CheckForNewFrame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="60416.html">CheckForNewFrame</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -410,8 +410,8 @@ Flip the speaker once for each delay.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="28043"></span>28043</td>
-<td class="instruction">CALL <a href="60416.html">FrameSyncCheck</a></td>
-<td class="comment-1" rowspan="1">Call <a href="60416.html">FrameSyncCheck</a>.</td>
+<td class="instruction">CALL <a href="60416.html">CheckForNewFrame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="60416.html">CheckForNewFrame</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -455,7 +455,7 @@ Next: <a href="28054.html">28054</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly (work in progress) 20261223</div>
+<div class="release">Wheelie RAM disassembly 20261223</div>
 <div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
