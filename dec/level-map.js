@@ -1,4 +1,4 @@
-// Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+// Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 (function () {
   // The levels are very wide, so the overview is split into rows.
   var OVERVIEW_ROWS = 2;

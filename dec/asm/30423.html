@@ -9,8 +9,8 @@
 <meta property="og:description" content="Wheelie: Routine at 30423. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
-<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/30423.html" />
-<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/asm/30423.html" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/wheelie/asm/76D7.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/wheelie/asm/76D7.html" />
 <meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
@@ -40,7 +40,7 @@
 "name": "Wheelie",
 "gamePlatform": "ZX Spectrum"
 }
-,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/30423.html"
+,"url": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/76D7.html"
 ,"image": "https://skoolkit.arcadegeek.co.uk/wheelie/images/logo.png"
 },
 {
@@ -62,7 +62,7 @@
 "@type": "ListItem",
 "position": 3,
 "name": "Routine at 30423"
-,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/30423.html"
+,"item": "https://skoolkit.arcadegeek.co.uk/wheelie/asm/76D7.html"
 }
 ]
 }
@@ -269,7 +269,7 @@ The player has hit the ghostrider. The first time starts the race, but hitting i
 <td class="asm-label"></td>
 <td class="address-1"><span id="30449"></span>30449</td>
 <td class="instruction">LD HL,30784</td>
-<td class="comment-1" rowspan="4">Jump to <a href="60458.html">HitGhostriderAgain</a> if *<a href="30784.html">RaceFlag</a> is not zero.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="60458.html">Handler_HitGhostriderAgain</a> if *<a href="30784.html">RaceFlag</a> is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -284,7 +284,7 @@ The player has hit the ghostrider. The first time starts the race, but hitting i
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="30454"></span>30454</td>
-<td class="instruction">JP NZ,<a href="60458.html">HitGhostriderAgain</a></td>
+<td class="instruction">JP NZ,<a href="60458.html">Handler_HitGhostriderAgain</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -667,10 +667,10 @@ The player has crashed. Remove all the objects in this part of the level, and th
 <span id="30559"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="60458.html">HitGhostriderAgain</a>.
+This entry point is used by the routine at <a href="60458.html">Handler_HitGhostriderAgain</a>.
 </div>
 <div class="paragraph">
-Flash between the player and what they hit. <a href="60458.html">HitGhostriderAgain</a> also jumps here, but with <span class="register">HL</span> pointing to the race flag.
+Flash between the player and what they hit. <a href="60458.html">Handler_HitGhostriderAgain</a> also jumps here, but with <span class="register">HL</span> pointing to the race flag.
 </div>
 <div class="paragraph">
 <audio controls="" src="../../audio/crash.wav">
@@ -748,7 +748,7 @@ Show just the player, with the border set to RED and a low noise.
 <td class="asm-label"></td>
 <td class="address-1"><span id="30578"></span>30578</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip the speaker (bit 4) on/ off.</td>
+<td class="comment-1" rowspan="1">Flip the speaker (bit 4) on/off.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -847,7 +847,7 @@ Show just the object which was hit, with the border set to YELLOW and a higher n
 <td class="asm-label"></td>
 <td class="address-1"><span id="30605"></span>30605</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip the speaker (bit 4) on/ off.</td>
+<td class="comment-1" rowspan="1">Flip the speaker (bit 4) on/off.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1152,8 +1152,8 @@ Next: <a href="30683.html">30683</a>
 </tr>
 </table>
 <footer>
-<div class="release">Wheelie RAM disassembly 20261223</div>
-<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Wheelie RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1983 Microsphere<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/wheelie/">Source code</a>.</div>
 <div><a href="../../asm/76D7.html">Switch to hexadecimal</a>.</div>
