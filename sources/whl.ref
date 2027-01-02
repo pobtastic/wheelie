@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 ;
 ; SkoolKit ref file for Wheelie
@@ -17,8 +17,8 @@ HtmlWriterClass=:whl.WheelieHtmlWriter
 [Game]
 Game=Wheelie
 Logo=#LOGO0,0(logo)
-Release=Wheelie RAM disassembly 20261223
-Copyright=&#169; 1983 Microsphere<br />&#169; 2026 ArcadeGeek LTD.
+Release=Wheelie RAM disassembly 20270102
+Copyright=&#169; 1983 Microsphere<br />&#169; 2027 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/wheelie/
 Canonical=https://skoolkit.arcadegeek.co.uk/wheelie/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/wheelie/
@@ -75,7 +75,9 @@ Locations=graphics/locations.html
 Sounds=sound/sounds.html
 
 [Titles+]
+Asm-g=Game Status Buffer entry at {entry[address]}
 GameStatusBuffer=Game Status Buffer
+GraphicGlitches=Graphic Glitches
 LevelMap=Level Map
 Locations=Level Sections
 MemoryMap=Memory Map
@@ -213,42 +215,42 @@ LIST#
 ; display file as workspace (with the attributes at $4800). Only every other
 ; pixel line is drawn, as in the game, and the colours follow the rules at $6700.
 #DEF(#TERRAINPOKE(n,x,y,w)
-  #FOR(0,3)(ii,#FOR(0,3)(jj,
-    #LET(pp=#PEEK($8000+32*$n+8*ii+4+jj))
-    #POKES($4800+($y+jj)*$w+$x+ii,#IF({pp}<15||{pp}>143)(4,#IF({pp}<61)(5,#IF({pp}<81)(6,#IF({pp}<111)(2,3)))))
-    #FOR(0,3)(kk,#POKES($4000+8*(($y+jj)*$w+$x+ii)+2*kk,(#PEEK($7C00+4*#PEEK($8000+32*$n+8*ii+jj)+kk)&15)*16+(#PEEK($7C00+4*{pp}+kk)&15))))))
+  #FOR($00,$03)(ii,#FOR($00,$03)(jj,
+    #LET(pp=#PEEK($8000+$20*$n+$08*ii+$04+jj))
+    #POKES($4800+($y+jj)*$w+$x+ii,#IF({pp}<$0F||{pp}>$8F)($04,#IF({pp}<$3D)($05,#IF({pp}<$51)($06,#IF({pp}<$6F)($02,$03)))))
+    #FOR($00,$03)(kk,#POKES($4000+$08*(($y+jj)*$w+$x+ii)+$02*kk,(#PEEK($7C00+$04*#PEEK($8000+$20*$n+$08*ii+jj)+kk)&$0F)*$10+(#PEEK($7C00+$04*{pp}+kk)&$0F))))))
 
 ; A single terrain pattern: four pixels wide, using every other pixel line.
 #DEF(#TERRAINPATTERN(n,ink)
-  #PUSHS #POKES$4000,0,8
-  #FOR(0,3)(kk,#POKES($4000+2*kk,(#PEEK($7C00+4*$n+kk)&15)*16))
-  #UDGARRAY1,$ink,4($4000){0,0,16,32}(terrain-pattern-$n) #POPS)
+  #PUSHS #POKES$4000,$00,$08
+  #FOR($00,$03)(kk,#POKES($4000+$02*kk,(#PEEK($7C00+$04*$n+kk)&$0F)*$10))
+  #UDGARRAY$01,$ink,$04($4000){$00,$00,$10,$20}(terrain-pattern-$n) #POPS)
 
 ; A single terrain block.
 #DEF(#TERRAIN(n)
-  #PUSHS #POKES$4000,0,128 #TERRAINPOKE($n,0,0,4)
-  #UDGARRAY4,scale=2($4000-$4078-8)[$4800-$480F-1](terrain-$n) #POPS)
+  #PUSHS #POKES$4000,$00,$80 #TERRAINPOKE($n,$00,$00,$04)
+  #UDGARRAY$04,scale=$02($4000-$4078-$08)[$4800-$480F-$01](terrain-$n) #POPS)
 
 ; A sprite, drawn by the game's own routine at $692C on an empty screen. The
 ; picture is the w x h character area at x,y.
 #DEF(#SPRITE(id,ink,row,x,y,w,h)(fname)
-  #PUSHS #POKES$4000,0,6912
-  #SIM(start=$6B40,stop=$6B43,a=$id,bc=$ink,de=$row*256+12,sp=$5FF0)
-  #SCR4,$x,$y,$w,$h($fname) #POPS)
+  #PUSHS #POKES$4000,$00,$1B00
+  #SIM(start=$6B40,stop=$6B43,a=$id,bc=$ink,de=$row*$0100+$0C,sp=$5FF0)
+  #SCR$04,$x,$y,$w,$h($fname) #POPS)
 
 ; One bounce of an object, following the rules at $716E. The height is in half
 ; rows, and odd heights use the sprite which is drawn half a row higher.
 #DEF(#BOUNCE(id,ink,bee,x,y,w,h)(fname)
-  #FOR(0,13)(qq,
-    #LET(d=13-qq)
-    #IF($bee)(#LET(up=#IF({d}<6)({d},({d}&3)+2)),#LET(up=#IF({d}<8)({d},14-{d})))
-    #SPRITE($id+2*({up}&1),$ink,8-{up}/2,$x,$y,$w,$h)(*$fname-qq))
-  #FRAMES#((#FOR(0,13)||qq|$fname-qq,8|;||))($fname))
+  #FOR($00,$0D)(qq,
+    #LET(d=$0D-qq)
+    #IF($bee)(#LET(up=#IF({d}<$06)({d},({d}&$03)+$02)),#LET(up=#IF({d}<$08)({d},$0E-{d})))
+    #SPRITE($id+$02*({up}&$01),$ink,$08-{up}/$02,$x,$y,$w,$h)(*$fname-qq))
+  #FRAMES#((#FOR($00,$0D)||qq|$fname-qq,$08|;||))($fname))
 
 ; One of the terrain objects at $B46C, with solid ground on either side of the
 ; blocks on the row below.
 #DEF(#TERRAINOBJECT(addr,rows)(fname)
-  #PUSHS #POKES$4000,0,1024
-  #FOR(0,3)(cc,#TERRAINPOKE(#PEEK($addr+cc),4*cc,0,16))
-  #IF($rows>1)(#FOR(0,3)(cc,#TERRAINPOKE(#IF(cc==1||cc==2)(#PEEK($addr+3+cc),0),4*cc,4,16)))
-  #UDGARRAY16,scale=2($4000-($4000+128*($rows*4-1)+120)-8)[$4800-($4800+64*$rows-1)-1]($fname) #POPS)
+  #PUSHS #POKES$4000,$00,$0400
+  #FOR($00,$03)(cc,#TERRAINPOKE(#PEEK($addr+cc),$04*cc,$00,$10))
+  #IF($rows>$01)(#FOR($00,$03)(cc,#TERRAINPOKE(#IF(cc==$01||cc==$02)(#PEEK($addr+$03+cc),$00),$04*cc,$04,$10)))
+  #UDGARRAY$10,scale=$02($4000-($4000+$80*($rows*$04-$01)+$78)-$08)[$4800-($4800+$40*$rows-$01)-$01]($fname) #POPS)

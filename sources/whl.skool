@@ -3,13 +3,13 @@
 @set-handle-unsupported-macros=1
 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
-@expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK: #MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER: #MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-@expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
-@expand=#DEF(#IMG()(path,alt) #HTML(<img alt="$alt" src="../#IF({vars[pub]}>2)(../)images/$path.png"/>))
-@expand=#DEF(#CRASHSTEP(addr,start,col,x,y,w,h)#LET(move=#PEEK($addr+1))#LET(row=6)#FOR($start,$addr,2)(p,#LET(row={row}+(#PEEK(p+1)&64)/64-(#PEEK(p+1)&128)/128))Sprite #N(#PEEK($addr)), with a delay of #N({move}&15).#IF({move}&128)( Moves up one row.)#IF({move}&64)( Moves down one row.)#IF({move}&32)( Scrolls the playarea left.)#IF({move}&16)( Scrolls the playarea right.) #UDGTABLE(default,centre) { #PUSHS #POKES16384,0,6912 #SIM(start=27456,stop=27459,a=#PEEK($addr),bc=7,de={row}*256+$col,sp=24560)#SCR2,$x,$y,$w,$h(crash-$addr*) #POPS } UDGTABLE#)
-@expand=#DEF(#CRASHANIMATION(start,steps)#FRAMES#((#FOR($start,$start+$steps*2-2,2)||p|crash-p,#EVAL((#PEEK(p+1)&15)*2+2)|;||))(crash-$start-animation))
-@expand=#DEF(#ROUTE(n)#R(47872+$n*4)(#N$n)#LET(exit=#PEEK(47874+$n*4))#IF({exit}&128)( (up a row))#IF({exit}&64)( (down a row)))
-@expand=#DEF(#ROUTES(addr)#LET(down=#PEEK($addr))#LET(ahead=#PEEK($addr+1))#LET(up=#PEEK($addr+2))#IF({down}=={ahead}&&{ahead}=={up})(always #ROUTE({ahead}),down for #ROUTE({down}); neither for #ROUTE({ahead}); up for #ROUTE({up})))
+@expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK: #MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER: #MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+@expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+@expand=#DEF(#IMG()(path,alt) #HTML(<img alt="$alt" src="../#IF({vars[pub]}>$02)(../)images/$path.png"/>))
+@expand=#DEF(#CRASHSTEP(addr,start,col,x,y,w,h)#LET(move=#PEEK($addr+$01))#LET(row=$06)#FOR($start,$addr,$02)(p,#LET(row={row}+(#PEEK(p+$01)&$40)/$40-(#PEEK(p+$01)&$80)/$80))Sprite #N(#PEEK($addr)), with a delay of #N({move}&$0F).#IF({move}&$80)( Moves up one row.)#IF({move}&$40)( Moves down one row.)#IF({move}&$20)( Scrolls the playarea left.)#IF({move}&$10)( Scrolls the playarea right.) #UDGTABLE(default,centre) { #PUSHS #POKES$4000,$00,$1B00 #SIM(start=$6B40,stop=$6B43,a=#PEEK($addr),bc=$07,de={row}*$0100+$col,sp=$5FF0)#SCR$02,$x,$y,$w,$h(crash-$addr*) #POPS } UDGTABLE#)
+@expand=#DEF(#CRASHANIMATION(start,steps)#FRAMES#((#FOR($start,$start+$steps*$02-$02,$02)||p|crash-p,#EVAL((#PEEK(p+$01)&$0F)*$02+$02)|;||))(crash-$start-animation))
+@expand=#DEF(#ROUTE(n)#R($BB00+$n*$04)(#N$n)#LET(exit=#PEEK($BB02+$n*$04))#IF({exit}&$80)( (up a row))#IF({exit}&$40)( (down a row)))
+@expand=#DEF(#ROUTES(addr)#LET(down=#PEEK($addr))#LET(ahead=#PEEK($addr+$01))#LET(up=#PEEK($addr+$02))#IF({down}=={ahead}&&{ahead}=={up})(always #ROUTE({ahead}),down for #ROUTE({down}); neither for #ROUTE({ahead}); up for #ROUTE({up})))
 
 ; Loading Screen
 ;
@@ -731,7 +731,7 @@ c$64AA LD HL,$9E00   ; Point #REGhl at #R$9E00.
  $64C3 AND %00000111 ; Keep only bits 0-2.
  $64C5 CP E          ; {Jump to #R$64F4 if this is lower than the chance of
  $64C6 JR C,$64F4    ; simple terrain.}
-; Generate terrain/ object from the data table.
+; Generate terrain/object from the data table.
 ; .
 ; This part of the routine takes a random number between #N$00-#N$07 and
 ; uses it to fetch terrain data:
@@ -3286,7 +3286,7 @@ c$6E18 CALL $68AD    ; Call #R$68AD.
 @label=PlayAudioDead
 *$6EB8 OUT ($FE),A   ; Set the border colour and send the speaker bit to the
                      ; speaker.
- $6EBA XOR %00010000 ; Flip the speaker (bit 4) on/ off.
+ $6EBA XOR %00010000 ; Flip the speaker (bit 4) on/off.
  $6EBC LD B,D        ; Copy the delay into #REGb.
 @label=AudioDead_Loop
 *$6EBD DJNZ $6EBD    ; Keep looping back to #R$6EBD until the delay is over.
@@ -4114,8 +4114,8 @@ u$71F8 DEFB $00,$00,$00,$00,$00,$00,$00,$00
 ; Moves to the next level, and places all of its objects at random.
 @label=InitialiseNewLevel
 c$7200 LD HL,$7820   ; Point #REGhl at #R$7820.
- $7203 LD A,(HL)     ; {Jump to #R$720A if the current level is equal to #N$07. After level
- $7204 CP $07        ; #N$07 the game just repeats this level.
+ $7203 LD A,(HL)     ; {Jump to #R$720A if this is already the last level, which the game
+ $7204 CP $07        ; just repeats. The levels count from zero, so #N$07 is level #N$08.
  $7206 JR Z,$720A    ; }
 ; Increments both #R$7820 and #REGa as we use this as an offset for
 ; pointing to the level data.
@@ -4493,7 +4493,7 @@ u$7390 DEFB $00,$00,$00,$00,$00,$00
 ; position in the level.
 @label=SetObjectRows
 c$7396 LD HL,$FA47   ; Point #REGhl at the high byte of the first object's level
-                     ; position, #R$FA00(#N$FA47).
+                     ; position, #R$FA40(#N$FA47).
  $7399 LD B,$50      ; Set a counter in #REGb for #N$50 objects.
 ; Work out the row for this object.
 @label=SetObjectRows_Loop
@@ -4731,7 +4731,7 @@ c$7420 LD HL,($7844) ; Fetch the score from *#R$7844.
 ; be #SKOOLKID$3D00,$3D89(#N$3D89).
 ; .
 ; This calculation avoids the whitespace at the top and bottom of the ROM
-; character; in the code below you'll see it only copies #N$06 bytes/ lines.
+; character; in the code below you'll see it only copies #N$06 bytes/lines.
 @label=PrintScoreDigit_Loop
 *$7470 LD A,(BC)     ; Fetch the score digit value.
  $7471 ADD A,A       ; {Point #REGhl' at the second line of this digit in the
@@ -5019,7 +5019,7 @@ c$7535 LD A,($782D)  ; {Jump to #R$7544 if the game is not in "demo mode" (the h
  $753A JR NZ,$7544   ; }
 ; Print the "#STR($BA66,$03,$20)" messaging in the footer.
 ; .
-; #HTML(#FONT$3D00,attr=$82,chars=0(DEMO MODE-PRESS A KEY TO
+; #HTML(#FONT$3D00,attr=$82,chars=$00(DEMO MODE-PRESS A KEY TO
 ; PLAY)(demo-mode))
  $753C LD A,$82      ; Set #REGa to #COLOUR$82.
  $753E LD HL,$BA66   ; Point #REGhl at #R$BA66.
@@ -5117,7 +5117,7 @@ c$757E CALL $7420    ; Call #R$7420.
  $7596 CALL $7434    ; Call #R$7434.
 ; Print the "#STR($BA46,$03,$20)" messaging in the footer.
 ; .
-; #HTML(#FONT$3D00,attr=$84,chars=0(GAME OVER-PRESS KEY TO TRY
+; #HTML(#FONT$3D00,attr=$84,chars=$00(GAME OVER-PRESS KEY TO TRY
 ; AGAIN)(game-over))
 @label=Print_GameOver
 *$7599 LD A,$84      ; Set #REGa to #COLOUR$84.
@@ -5297,7 +5297,7 @@ c$763C CALL $7420    ; Call #R$7420.
  $766D CALL $6B2D    ; Call #R$6B2D.
 ; Print the "#STR($BA86,$03,$20)" messaging in the footer.
 ; .
-; #HTML(#FONT$3D00,attr=$A9,chars=0(OUT OF FUEL)(out-of-fuel))
+; #HTML(#FONT$3D00,attr=$A9,chars=$00(OUT OF FUEL)(out-of-fuel))
  $7670 LD A,$A9      ; Set #REGa to #COLOUR$A9.
  $7672 LD HL,$BA86   ; Point #REGhl at #R$BA86.
  $7675 CALL $74C3    ; Call #R$74C3.
@@ -5430,7 +5430,7 @@ c$76D7 CALL $692C    ; Call #R$692C.
  $7706 LD ($7844),HL ; }
 ; Print the "#STR($BAA6,$03,$20)" messaging in the footer.
 ; .
-; #HTML(#FONT$3D00,attr=$96,chars=0(THE RACE IS ON!)(race-is-on))
+; #HTML(#FONT$3D00,attr=$96,chars=$00(THE RACE IS ON!)(race-is-on))
  $7709 LD A,$96      ; Set #REGa to #COLOUR$96.
  $770B LD HL,$BAA6   ; Point #REGhl at #R$BAA6.
  $770E CALL $74C3    ; Call #R$74C3.
@@ -5515,7 +5515,7 @@ c$76D7 CALL $692C    ; Call #R$692C.
  $776E LD A,$02      ; Set the border to #INK$02.
 @label=Crash_LowNoiseLoop
 *$7770 OUT ($FE),A   ; Send #REGa to the speaker (port #N$FE).
- $7772 XOR %00010000 ; Flip the speaker (bit 4) on/ off.
+ $7772 XOR %00010000 ; Flip the speaker (bit 4) on/off.
  $7774 LD D,A        ; Keep the speaker and border value in #REGd.
  $7775 LD B,C        ; Copy the delay into #REGb.
 @label=Crash_LowNoiseDelayLoop
@@ -5534,7 +5534,7 @@ c$76D7 CALL $692C    ; Call #R$692C.
  $7789 LD A,$06      ; Set the border to #INK$06.
 @label=Crash_HighNoiseLoop
 *$778B OUT ($FE),A   ; Send #REGa to the speaker (port #N$FE).
- $778D XOR %00010000 ; Flip the speaker (bit 4) on/ off.
+ $778D XOR %00010000 ; Flip the speaker (bit 4) on/off.
  $778F LD D,A        ; Keep the speaker and border value in #REGd.
  $7790 LD B,C        ; Copy the delay into #REGb.
 @label=Crash_HighNoiseDelayLoop
@@ -5576,7 +5576,7 @@ c$76D7 CALL $692C    ; Call #R$692C.
  $77C1 CALL $ED39    ; Call #R$ED39.
 ; Print the "#STR($BAC6,$03,$20)" messaging in the footer.
 ; .
-; #HTML(#FONT$3D00,attr=$9F,chars=0(NEW CODE ABCDE-PRESS KEY TO
+; #HTML(#FONT$3D00,attr=$9F,chars=$00(NEW CODE ABCDE-PRESS KEY TO
 ; PLAY)(new-code))
  $77C4 LD A,$9F      ; Set #REGa to #COLOUR$9F.
  $77C6 LD HL,$BAC6   ; Point #REGhl at #R$BAC6.
@@ -5601,7 +5601,7 @@ u$77DB DEFB $00,$00,$00,$00,$00
 ; Used by the routine at #R$72C3.
 ; .
 ; The ghostrider won the race, so the game is over.
-@label=GhostriderFinished
+@label=Handler_GhostriderFinished
 c$77E0 NOP           ; {No operation.
  $77E1 NOP           ;
  $77E2 NOP           ;
@@ -5610,7 +5610,7 @@ c$77E0 NOP           ; {No operation.
  $77E5 NOP           ; }
 ; Print the "#STR($78AC,$03,$20)" messaging in the footer.
 ; .
-; #HTML(#FONT$3D00,attr=$87,chars=0(THE GHOSTRIDER HAS
+; #HTML(#FONT$3D00,attr=$87,chars=$00(THE GHOSTRIDER HAS
 ; FINISHED)(ghostrider-finished))
  $77E6 LD A,$87      ; Set #REGa to #COLOUR$87.
  $77E8 LD HL,$78AC   ; Point #REGhl at #R$78AC.
@@ -6058,10 +6058,10 @@ b$78CC DEFB $10,$03,$16,$04,$28,$04,$1E,$06
 ; the middle two columns of the copy.
 @label=Graphics_Carousel
 b$78E0 DEFB $00,$55,$00,$00 ; {#UDGTABLE
- $78E4 DEFB $00,$00,$00,$00 ; { #UDGARRAY4,attr=$06,scale=$04,step=$04((#PC)-(#PC+$1C)-$01-$20)(carousel) }
- $78E8 DEFB $01,$00,$41,$40 ; UDGTABLE#
- $78EC DEFB $00,$00,$00,$00 ;
- $78F0 DEFB $04,$00,$14,$10 ;
+ $78E4 DEFB $00,$00,$00,$00 ; {
+ $78E8 DEFB $01,$00,$41,$40 ; #UDGARRAY$04,attr=$06,scale=$04,step=$04((#PC)-(#PC+$1C)-$01-$20)(carousel)
+ $78EC DEFB $00,$00,$00,$00 ; }
+ $78F0 DEFB $04,$00,$14,$10 ; UDGTABLE#
  $78F4 DEFB $00,$00,$00,$00 ;
  $78F8 DEFB $01,$55,$41,$40 ;
  $78FC DEFB $00,$00,$00,$00 ; }
@@ -9679,65 +9679,65 @@ b$BB00 DEFB $00,$00,$01,$8F
 @label=Messaging_TheBouncingHedgehogs
 t$BBA0 DEFB $42         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBA1 DEFM "   THE   " ; {#UDGTABLE(default,centre)
- $BBAA DEFM "BOUNCING " ; { #FONT$3D00,attr=$42,chars=0(   THE   )(level-01-01) }
- $BBB3 DEFM "HEDGEHOGS" ; { #FONT$3D00,attr=$42,chars=0(BOUNCING )(level-01-02) }
-                        ; { #FONT$3D00,attr=$42,chars=0(HEDGEHOGS)(level-01-03) }
+ $BBAA DEFM "BOUNCING " ; { #FONT$3D00,attr=$42,chars=$00(   THE   )(level-01-01) }
+ $BBB3 DEFM "HEDGEHOGS" ; { #FONT$3D00,attr=$42,chars=$00(BOUNCING )(level-01-02) }
+                        ; { #FONT$3D00,attr=$42,chars=$00(HEDGEHOGS)(level-01-03) }
                         ; UDGTABLE#}
 ; Level #N$02.
 @label=Messaging_TheWilyWallabies
  $BBBC DEFB $45         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBBD DEFM "   THE   " ; {#UDGTABLE(default,centre)
- $BBC6 DEFM "  WILY   " ; { #FONT$3D00,attr=$45,chars=0(   THE   )(level-02-01) }
- $BBCF DEFM "WALLABIES" ; { #FONT$3D00,attr=$45,chars=0(  WILY   )(level-02-02) }
-                        ; { #FONT$3D00,attr=$45,chars=0(WALLABIES)(level-02-03) }
+ $BBC6 DEFM "  WILY   " ; { #FONT$3D00,attr=$45,chars=$00(   THE   )(level-02-01) }
+ $BBCF DEFM "WALLABIES" ; { #FONT$3D00,attr=$45,chars=$00(  WILY   )(level-02-02) }
+                        ; { #FONT$3D00,attr=$45,chars=$00(WALLABIES)(level-02-03) }
                         ; UDGTABLE#}
 ; Level #N$03.
 @label=Messaging_TheKillerBees
  $BBD8 DEFB $46         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBD9 DEFM "   THE   " ; {#UDGTABLE(default,centre)
- $BBE2 DEFM " KILLER  " ; { #FONT$3D00,attr=$46,chars=0(   THE   )(level-03-01) }
- $BBEB DEFM "  BEES   " ; { #FONT$3D00,attr=$46,chars=0( KILLER  )(level-03-02) }
-                        ; { #FONT$3D00,attr=$46,chars=0(  BEES   )(level-03-03) }
+ $BBE2 DEFM " KILLER  " ; { #FONT$3D00,attr=$46,chars=$00(   THE   )(level-03-01) }
+ $BBEB DEFM "  BEES   " ; { #FONT$3D00,attr=$46,chars=$00( KILLER  )(level-03-02) }
+                        ; { #FONT$3D00,attr=$46,chars=$00(  BEES   )(level-03-03) }
                         ; UDGTABLE#}
 ; Level #N$04.
 @label=Messaging_AllThatBounces
  $BBF4 DEFB $50         ; Attribute #COLOUR(#PEEK(#PC)).
  $BBF5 DEFM "   ALL   " ; {#UDGTABLE(default,centre)
- $BBFE DEFM "  THAT   " ; { #FONT$3D00,attr=$50,chars=0(   ALL   )(level-04-01) }
- $BC07 DEFM " BOUNCES " ; { #FONT$3D00,attr=$50,chars=0(  THAT   )(level-04-02) }
-                        ; { #FONT$3D00,attr=$50,chars=0( BOUNCES )(level-04-03) }
+ $BBFE DEFM "  THAT   " ; { #FONT$3D00,attr=$50,chars=$00(   ALL   )(level-04-01) }
+ $BC07 DEFM " BOUNCES " ; { #FONT$3D00,attr=$50,chars=$00(  THAT   )(level-04-02) }
+                        ; { #FONT$3D00,attr=$50,chars=$00( BOUNCES )(level-04-03) }
                         ; UDGTABLE#}
 ; Level #N$05.
 @label=Messaging_TheSwarm
  $BC10 DEFB $70         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC11 DEFM "   THE   " ; {#UDGTABLE(default,centre)
- $BC1A DEFM "  SWARM  " ; { #FONT$3D00,attr=$70,chars=0(   THE   )(level-05-01) }
- $BC23 DEFM "         " ; { #FONT$3D00,attr=$70,chars=0(  SWARM  )(level-05-02) }
-                        ; { #FONT$3D00,attr=$70,chars=0(         )(level-05-03) }
+ $BC1A DEFM "  SWARM  " ; { #FONT$3D00,attr=$70,chars=$00(   THE   )(level-05-01) }
+ $BC23 DEFM "         " ; { #FONT$3D00,attr=$70,chars=$00(  SWARM  )(level-05-02) }
+                        ; { #FONT$3D00,attr=$70,chars=$00(         )(level-05-03) }
                         ; UDGTABLE#}
 ; Level #N$06.
 @label=Messaging_SpringAndSting
  $BC2C DEFB $56         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC2D DEFM " SPRING  " ; {#UDGTABLE(default,centre)
- $BC36 DEFM "   AND   " ; { #FONT$3D00,attr=$56,chars=0( SPRING  )(level-06-01) }
- $BC3F DEFM "  STING  " ; { #FONT$3D00,attr=$56,chars=0(   AND   )(level-06-02) }
-                        ; { #FONT$3D00,attr=$56,chars=0(  STING  )(level-06-03) }
+ $BC36 DEFM "   AND   " ; { #FONT$3D00,attr=$56,chars=$00( SPRING  )(level-06-01) }
+ $BC3F DEFM "  STING  " ; { #FONT$3D00,attr=$56,chars=$00(   AND   )(level-06-02) }
+                        ; { #FONT$3D00,attr=$56,chars=$00(  STING  )(level-06-03) }
                         ; UDGTABLE#}
 ; Level #N$07.
 @label=Messaging_NightmarePark
  $BC48 DEFB $44         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC49 DEFM "NIGHTMARE" ; {#UDGTABLE(default,centre)
- $BC52 DEFM "  PARK   " ; { #FONT$3D00,attr=$44,chars=0(NIGHTMARE)(level-07-01) }
- $BC5B DEFM "         " ; { #FONT$3D00,attr=$44,chars=0(  PARK   )(level-07-02) }
-                        ; { #FONT$3D00,attr=$44,chars=0(         )(level-07-03) }
+ $BC52 DEFM "  PARK   " ; { #FONT$3D00,attr=$44,chars=$00(NIGHTMARE)(level-07-01) }
+ $BC5B DEFM "         " ; { #FONT$3D00,attr=$44,chars=$00(  PARK   )(level-07-02) }
+                        ; { #FONT$3D00,attr=$44,chars=$00(         )(level-07-03) }
                         ; UDGTABLE#}
 ; Level #N$08.
 @label=Messaging_AbandonAllHope
  $BC64 DEFB $D6         ; Attribute #COLOUR(#PEEK(#PC)).
  $BC65 DEFM " ABANDON " ; {#UDGTABLE(default,centre)
- $BC6E DEFM "   ALL   " ; { #FONT$3D00,attr=$D6,chars=0( ABANDON )(level-08-01) }
- $BC77 DEFM "  HOPE!  " ; { #FONT$3D00,attr=$D6,chars=0(   ALL   )(level-08-02) }
-                        ; { #FONT$3D00,attr=$D6,chars=0(  HOPE!  )(level-08-03) }
+ $BC6E DEFM "   ALL   " ; { #FONT$3D00,attr=$D6,chars=$00( ABANDON )(level-08-01) }
+ $BC77 DEFM "  HOPE!  " ; { #FONT$3D00,attr=$D6,chars=$00(   ALL   )(level-08-02) }
+                        ; { #FONT$3D00,attr=$D6,chars=$00(  HOPE!  )(level-08-03) }
                         ; UDGTABLE#}
 
 ; Crash Sequence: Hit Wall
@@ -10696,7 +10696,7 @@ g$BE00 DEFW $D977                           ; #N((#PC-$BE00)/$02):
 @label=Messaging_MPH
 t$C3E0 DEFM "MPH "   ; "#STR(#PC,$04,$04)".
 
-; Graphics: Up Arrow Head
+; Pointer: Up Arrow Head
 ;
 ; The low bytes of the addresses for the left and right sides of this
 ; graphic. #R$75AA only uses the first one, as the right side always follows the
@@ -10707,7 +10707,7 @@ t$C3E0 DEFM "MPH "   ; "#STR(#PC,$04,$04)".
 ; #UDGTABLE(default,centre)
 ; { #UDGARRAY$02,attr=$06,scale=$04,step=$01($786C-$7874-$08)(up-arrow-head) }
 ; UDGTABLE#
-@label=Graphics_UpArrowHead
+@label=UpArrowHead_Pointer
 b$C3E4 DEFB $6C      ; See #R$786C.
  $C3E5 DEFB $74      ; See #R$7874.
 
@@ -10717,7 +10717,7 @@ b$C3E4 DEFB $6C      ; See #R$786C.
 @label=Messaging_Fuel
 t$C3E6 DEFM "FUEL"   ; "#STR(#PC,$04,$04)".
 
-; Graphics: Arrow Middle
+; Pointer: Arrow Middle
 ;
 ; The low bytes of the addresses for the left and right sides of this
 ; graphic. #R$75AA only uses the first one, as the right side always follows the
@@ -10728,7 +10728,7 @@ t$C3E6 DEFM "FUEL"   ; "#STR(#PC,$04,$04)".
 ; #UDGTABLE(default,centre)
 ; { #UDGARRAY$02,attr=$06,scale=$04,step=$01($787C-$7884-$08)(arrow-middle) }
 ; UDGTABLE#
-@label=Graphics_ArrowMiddle
+@label=ArrowMiddle_Pointer
 b$C3EA DEFB $7C      ; See #R$787C.
  $C3EB DEFB $84      ; See #R$7884.
 
@@ -10738,7 +10738,7 @@ b$C3EA DEFB $7C      ; See #R$787C.
 @label=Messaging_RPM
 t$C3EC DEFM "RPM "   ; "#STR(#PC,$04,$04)".
 
-; Graphics: Down Arrow Head
+; Pointer: Down Arrow Head
 ;
 ; The low bytes of the addresses for the left and right sides of this
 ; graphic. #R$75AA only uses the first one, as the right side always follows the
@@ -10749,7 +10749,7 @@ t$C3EC DEFM "RPM "   ; "#STR(#PC,$04,$04)".
 ; #UDGTABLE(default,centre)
 ; { #UDGARRAY$02,attr=$06,scale=$04,step=$01($788C-$7894-$08)(down-arrow-head) }
 ; UDGTABLE#
-@label=Graphics_DownArrowHead
+@label=DownArrowHead_Pointer
 b$C3F0 DEFB $8C      ; See #R$788C.
  $C3F1 DEFB $94      ; See #R$7894.
 
@@ -14656,7 +14656,7 @@ c$EB43 LD HL,$E900     ; Point #REGhl at #R$E900.
 *$EB5E CALL $6828      ; Call #R$6828.
  $EB61 AND A           ; {Jump to #R$EB5E until any key is pressed.
  $EB62 JR Z,$EB5E      ; }
-; Test if "keyboard/ standard" control has been selected.
+; Test if "keyboard/standard" control has been selected.
  $EB64 LD HL,$6828     ; Point #REGhl at #R$6828.
  $EB67 BIT 4,A         ; {Jump to #R$EB6F if a key from the top row has not
  $EB69 JR Z,$EB6F      ; been pressed.}
@@ -14677,7 +14677,7 @@ c$EB43 LD HL,$E900     ; Point #REGhl at #R$E900.
  $EB7E JP NZ,$EC1E     ; pressed.}
  $EB81 NOP             ; {No operation.
  $EB82 NOP             ; }
-; Ask the user to set user-defined keys.
+; Ask the player to set user-defined keys.
 ; .
 ; #PUSHS #UDGTABLE(default,centre) {
 ; #SIM(start=$749C,stop=$74A8)#SIM(start=$EB86,stop=$EBB3)
@@ -14697,7 +14697,7 @@ c$EB43 LD HL,$E900     ; Point #REGhl at #R$E900.
  $EB90 EXX             ; Switch to the shadow registers.
  $EB91 LD D,$48        ; Set #REGd' to #N$48.
  $EB93 EXX             ; Switch back to the normal registers.
-; Loop through each control and allow the user to set it.
+; Loop through each control and allow the player to set it.
  $EB94 LD B,$05        ; Set a counter in #REGb for #N$05 controls.
  $EB96 LD HL,$EA60     ; Point #REGhl at #R$EA60, which is followed by the names of the other
                        ; controls.
@@ -14731,13 +14731,13 @@ c$EB43 LD HL,$E900     ; Point #REGhl at #R$E900.
 *$EBC0 RST $38         ; Call #SKOOLKID$0038(MASK_INT) to read the keyboard.
  $EBC1 BIT 5,(HL)      ; {Jump to #R$EBC0 until any key is pressed.
  $EBC3 JR Z,$EBC0      ; }
-; Fetch the user keypress.
+; Fetch the player's keypress.
  $EBC5 LD A,($5C08)    ; Fetch the key from *#SKOOLKID$5C08(LAST_K).
  $EBC8 LD (DE),A       ; Write the keypress to the current position in
                        ; *#R$7853.
- $EBC9 INC E           ; Move onto the next control key.
-; Warn the user that we debounce using pauses rather than wait for the key
-; to be released.
+ $EBC9 INC E           ; Move on to the next control key.
+; Warn the player that we debounce using pauses rather than wait for the
+; key to be released.
 ; .
 ; #PUSHS #UDGTABLE(default,centre) {
 ; #SIM(start=$749C,stop=$74A8)#SIM(start=$EB86,stop=$EBB3)#SIM(start=$EBCA,stop=$EBD6)
@@ -14871,7 +14871,7 @@ c$EC1E LD HL,$785B   ; Point #REGhl at #R$785B.
 ; .
 ; The player hit the ghostrider after the race had already started. This
 ; leaves them with their last life, and then makes them crash.
-@label=HitGhostriderAgain
+@label=Handler_HitGhostriderAgain
 c$EC2A LD HL,$7839   ; {Write #N$01 to *#R$7839.
  $EC2D LD (HL),$01   ; }
 ; The crash marks whatever #REGhl points to as removed. There is no object
@@ -15124,7 +15124,7 @@ c$ECAB LD HL,$0A23   ; {Set *#SKOOLKID$5C09(REPDEL) to #N$23 and *#SKOOLKID$5C0A
  $ED0E INC E         ; Move on to the next letter of the input.
  $ED0F CP (HL)       ; {Jump to #R$ED1D if this isn't the same as the letter in the
  $ED10 JR NZ,$ED1D   ; password.}
-; There's a match, move onto the next letter of this password.
+; There's a match, move on to the next letter of this password.
  $ED12 INC HL        ; Move on to the next letter of the password.
  $ED13 DJNZ $ED0D    ; Decrease the letter counter by one and loop back to #R$ED0D until
                      ; every letter has been checked.
@@ -15136,8 +15136,8 @@ c$ECAB LD HL,$0A23   ; {Set *#SKOOLKID$5C09(REPDEL) to #N$23 and *#SKOOLKID$5C0A
  $ED17 SUB C         ; }
  $ED18 LD ($7820),A  ; Write this to *#R$7820.
  $ED1B JR $ECD2      ; Jump to #R$ECD2.
-; This password didn't match, so skip the rest of its letters to move onto
-; the next one.
+; This password didn't match, so skip the rest of its letters to move on
+; to the next one.
 @label=NextPassword
 *$ED1D INC HL        ; Move on to the next letter of the password.
  $ED1E DJNZ $ED1D    ; Decrease the letter counter by one and loop back to #R$ED1D until
@@ -15423,111 +15423,203 @@ t$EEE3 DEFM "HRME2"  ; "#STR(#PC,$04,$05)".
 ;
 ; Played by #R$EC5E.
 @label=MelodyData_LevelComplete
-b$EEE8 DEFB $78,$B0,$01
- $EEEB DEFB $6A,$E5,$01
- $EEEE DEFB $5E,$21,$02
- $EEF1 DEFB $59,$41,$02
- $EEF4 DEFB $78,$B0,$01
- $EEF7 DEFB $6A,$E5,$01
- $EEFA DEFB $5E,$21,$02
- $EEFD DEFB $59,$41,$02
- $EF00 DEFB $59,$41,$02
- $EF03 DEFB $5E,$21,$02
- $EF06 DEFB $59,$41,$02
- $EF09 DEFB $4F,$88,$02
- $EF0C DEFB $6A,$E5,$01
- $EF0F DEFB $5E,$21,$02
- $EF12 DEFB $54,$63,$02
- $EF15 DEFB $4F,$88,$02
- $EF18 DEFB $78,$B0,$01
- $EF1B DEFB $6A,$E5,$01
- $EF1E DEFB $5E,$21,$02
- $EF21 DEFB $59,$D5,$04
- $EF24 DEFB $78,$9F,$03
- $EF27 DEFB $01,$01,$00
- $EF2A DEFB $01,$01,$00
- $EF2D DEFB $01,$01,$00
- $EF30 DEFB $01,$01,$00
- $EF33 DEFB $01,$01,$00
- $EF36 DEFB $01,$01,$00
- $EF39 DEFB $01,$01,$00
- $EF3C DEFB $01,$01,$00
- $EF3F DEFB $59,$41,$02
- $EF42 DEFB $5E,$21,$02
- $EF45 DEFB $59,$41,$02
- $EF48 DEFB $4F,$6D,$05
- $EF4B DEFB $6A,$00,$0F
- $EF4E DEFB $FF         ; Terminator.
+b$EEE8 DEFB $78
+ $EEE9 DEFW $01B0
+ $EEEB DEFB $6A
+ $EEEC DEFW $01E5
+ $EEEE DEFB $5E
+ $EEEF DEFW $0221
+ $EEF1 DEFB $59
+ $EEF2 DEFW $0241
+ $EEF4 DEFB $78
+ $EEF5 DEFW $01B0
+ $EEF7 DEFB $6A
+ $EEF8 DEFW $01E5
+ $EEFA DEFB $5E
+ $EEFB DEFW $0221
+ $EEFD DEFB $59
+ $EEFE DEFW $0241
+ $EF00 DEFB $59
+ $EF01 DEFW $0241
+ $EF03 DEFB $5E
+ $EF04 DEFW $0221
+ $EF06 DEFB $59
+ $EF07 DEFW $0241
+ $EF09 DEFB $4F
+ $EF0A DEFW $0288
+ $EF0C DEFB $6A
+ $EF0D DEFW $01E5
+ $EF0F DEFB $5E
+ $EF10 DEFW $0221
+ $EF12 DEFB $54
+ $EF13 DEFW $0263
+ $EF15 DEFB $4F
+ $EF16 DEFW $0288
+ $EF18 DEFB $78
+ $EF19 DEFW $01B0
+ $EF1B DEFB $6A
+ $EF1C DEFW $01E5
+ $EF1E DEFB $5E
+ $EF1F DEFW $0221
+ $EF21 DEFB $59
+ $EF22 DEFW $04D5
+ $EF24 DEFB $78
+ $EF25 DEFW $039F
+ $EF27 DEFB $01
+ $EF28 DEFW $0001
+ $EF2A DEFB $01
+ $EF2B DEFW $0001
+ $EF2D DEFB $01
+ $EF2E DEFW $0001
+ $EF30 DEFB $01
+ $EF31 DEFW $0001
+ $EF33 DEFB $01
+ $EF34 DEFW $0001
+ $EF36 DEFB $01
+ $EF37 DEFW $0001
+ $EF39 DEFB $01
+ $EF3A DEFW $0001
+ $EF3C DEFB $01
+ $EF3D DEFW $0001
+ $EF3F DEFB $59
+ $EF40 DEFW $0241
+ $EF42 DEFB $5E
+ $EF43 DEFW $0221
+ $EF45 DEFB $59
+ $EF46 DEFW $0241
+ $EF48 DEFB $4F
+ $EF49 DEFW $056D
+ $EF4B DEFB $6A
+ $EF4C DEFW $0F00
+ $EF4E DEFB $FF      ; Terminator.
 
 ; Melody Data: "The Race Is On!"
 ;
 ; Played by #R$EC63.
 @label=MelodyData_RaceIsOn
-b$EF4F DEFB $F0,$5E,$00
- $EF52 DEFB $E2,$E9,$00
- $EF55 DEFB $01,$01,$00
- $EF58 DEFB $01,$01,$00
- $EF5B DEFB $01,$01,$00
- $EF5E DEFB $01,$01,$00
- $EF61 DEFB $6F,$C8,$00
- $EF64 DEFB $6F,$D2,$01
- $EF67 DEFB $01,$01,$00
- $EF6A DEFB $01,$01,$00
- $EF6D DEFB $01,$01,$00
- $EF70 DEFB $01,$01,$00
- $EF73 DEFB $C9,$70,$00
- $EF76 DEFB $BE,$15,$01
- $EF79 DEFB $01,$01,$00
- $EF7C DEFB $01,$01,$00
- $EF7F DEFB $01,$01,$00
- $EF82 DEFB $01,$01,$00
- $EF85 DEFB $5D,$ED,$00
- $EF88 DEFB $5D,$2B,$02
- $EF8B DEFB $01,$01,$00
- $EF8E DEFB $01,$01,$00
- $EF91 DEFB $01,$01,$00
- $EF94 DEFB $01,$01,$00
- $EF97 DEFB $F0,$5E,$00
- $EF9A DEFB $E2,$E9,$00
- $EF9D DEFB $01,$01,$00
- $EFA0 DEFB $01,$01,$00
- $EFA3 DEFB $01,$01,$00
- $EFA6 DEFB $01,$01,$00
- $EFA9 DEFB $C9,$70,$00
- $EFAC DEFB $BE,$15,$01
- $EFAF DEFB $01,$01,$00
- $EFB2 DEFB $01,$01,$00
- $EFB5 DEFB $01,$01,$00
- $EFB8 DEFB $01,$01,$00
- $EFBB DEFB $8D,$9E,$00
- $EFBE DEFB $96,$00,$0F
- $EFC1 DEFB $FF         ; Terminator.
+b$EF4F DEFB $F0
+ $EF50 DEFW $005E
+ $EF52 DEFB $E2
+ $EF53 DEFW $00E9
+ $EF55 DEFB $01
+ $EF56 DEFW $0001
+ $EF58 DEFB $01
+ $EF59 DEFW $0001
+ $EF5B DEFB $01
+ $EF5C DEFW $0001
+ $EF5E DEFB $01
+ $EF5F DEFW $0001
+ $EF61 DEFB $6F
+ $EF62 DEFW $00C8
+ $EF64 DEFB $6F
+ $EF65 DEFW $01D2
+ $EF67 DEFB $01
+ $EF68 DEFW $0001
+ $EF6A DEFB $01
+ $EF6B DEFW $0001
+ $EF6D DEFB $01
+ $EF6E DEFW $0001
+ $EF70 DEFB $01
+ $EF71 DEFW $0001
+ $EF73 DEFB $C9
+ $EF74 DEFW $0070
+ $EF76 DEFB $BE
+ $EF77 DEFW $0115
+ $EF79 DEFB $01
+ $EF7A DEFW $0001
+ $EF7C DEFB $01
+ $EF7D DEFW $0001
+ $EF7F DEFB $01
+ $EF80 DEFW $0001
+ $EF82 DEFB $01
+ $EF83 DEFW $0001
+ $EF85 DEFB $5D
+ $EF86 DEFW $00ED
+ $EF88 DEFB $5D
+ $EF89 DEFW $022B
+ $EF8B DEFB $01
+ $EF8C DEFW $0001
+ $EF8E DEFB $01
+ $EF8F DEFW $0001
+ $EF91 DEFB $01
+ $EF92 DEFW $0001
+ $EF94 DEFB $01
+ $EF95 DEFW $0001
+ $EF97 DEFB $F0
+ $EF98 DEFW $005E
+ $EF9A DEFB $E2
+ $EF9B DEFW $00E9
+ $EF9D DEFB $01
+ $EF9E DEFW $0001
+ $EFA0 DEFB $01
+ $EFA1 DEFW $0001
+ $EFA3 DEFB $01
+ $EFA4 DEFW $0001
+ $EFA6 DEFB $01
+ $EFA7 DEFW $0001
+ $EFA9 DEFB $C9
+ $EFAA DEFW $0070
+ $EFAC DEFB $BE
+ $EFAD DEFW $0115
+ $EFAF DEFB $01
+ $EFB0 DEFW $0001
+ $EFB2 DEFB $01
+ $EFB3 DEFW $0001
+ $EFB5 DEFB $01
+ $EFB6 DEFW $0001
+ $EFB8 DEFB $01
+ $EFB9 DEFW $0001
+ $EFBB DEFB $8D
+ $EFBC DEFW $009E
+ $EFBE DEFB $96
+ $EFBF DEFW $0F00
+ $EFC1 DEFB $FF      ; Terminator.
 
 ; Melody Data: "Ghostrider Has Finished"
 ;
 ; Played by #R$EC68.
 @label=MelodyData_GhostriderFinished
-b$EFC2 DEFB $84,$4D,$03
- $EFC5 DEFB $9E,$C7,$02
- $EFC8 DEFB $75,$B5,$03
- $EFCB DEFB $84,$4D,$03
- $EFCE DEFB $9E,$C7,$02
- $EFD1 DEFB $75,$B5,$03
- $EFD4 DEFB $84,$4D,$03
- $EFD7 DEFB $9E,$C7,$02
- $EFDA DEFB $75,$B5,$03
- $EFDD DEFB $84,$4D,$03
- $EFE0 DEFB $9E,$C7,$02
- $EFE3 DEFB $75,$B5,$03
- $EFE6 DEFB $84,$59,$0A
- $EFE9 DEFB $84,$59,$0A
- $EFEC DEFB $84,$4D,$03
- $EFEF DEFB $9E,$C7,$02
- $EFF2 DEFB $75,$B5,$03
- $EFF5 DEFB $84,$4D,$03
- $EFF8 DEFB $9E,$C7,$02
- $EFFB DEFB $C8,$F6,$0D
- $EFFE DEFB $FF         ; Terminator.
+b$EFC2 DEFB $84
+ $EFC3 DEFW $034D
+ $EFC5 DEFB $9E
+ $EFC6 DEFW $02C7
+ $EFC8 DEFB $75
+ $EFC9 DEFW $03B5
+ $EFCB DEFB $84
+ $EFCC DEFW $034D
+ $EFCE DEFB $9E
+ $EFCF DEFW $02C7
+ $EFD1 DEFB $75
+ $EFD2 DEFW $03B5
+ $EFD4 DEFB $84
+ $EFD5 DEFW $034D
+ $EFD7 DEFB $9E
+ $EFD8 DEFW $02C7
+ $EFDA DEFB $75
+ $EFDB DEFW $03B5
+ $EFDD DEFB $84
+ $EFDE DEFW $034D
+ $EFE0 DEFB $9E
+ $EFE1 DEFW $02C7
+ $EFE3 DEFB $75
+ $EFE4 DEFW $03B5
+ $EFE6 DEFB $84
+ $EFE7 DEFW $0A59
+ $EFE9 DEFB $84
+ $EFEA DEFW $0A59
+ $EFEC DEFB $84
+ $EFED DEFW $034D
+ $EFEF DEFB $9E
+ $EFF0 DEFW $02C7
+ $EFF2 DEFB $75
+ $EFF3 DEFW $03B5
+ $EFF5 DEFB $84
+ $EFF6 DEFW $034D
+ $EFF8 DEFB $9E
+ $EFF9 DEFW $02C7
+ $EFFB DEFB $C8
+ $EFFC DEFW $0DF6
+ $EFFE DEFB $FF      ; Terminator.
 
 ; Unused
 u$EFFF DEFB $78

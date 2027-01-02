@@ -1,4 +1,4 @@
-# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+# Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 """HtmlWriter helpers for Wheelie: pictures of the levels and their sections.
 
 There's no fixed map of a level, as $6500 picks the sections at random. The

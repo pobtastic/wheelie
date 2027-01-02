@@ -1,4 +1,4 @@
-; Copyright Microsphere 1983, 2026 ArcadeGeek LTD.
+; Copyright Microsphere 1983, 2027 ArcadeGeek LTD.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g.
 ; Print_HighScore_Loop.
 
@@ -7,13 +7,13 @@
 > $4000 @set-handle-unsupported-macros=1
 > $4000 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
 > $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
-> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK: #MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER: #MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
-> $4000 @expand=#DEF(#IMG()(path,alt) #HTML(<img alt="$alt" src="../#IF({vars[pub]}>2)(../)images/$path.png"/>))
-> $4000 @expand=#DEF(#CRASHSTEP(addr,start,col,x,y,w,h)#LET(move=#PEEK($addr+1))#LET(row=6)#FOR($start,$addr,2)(p,#LET(row={row}+(#PEEK(p+1)&64)/64-(#PEEK(p+1)&128)/128))Sprite #N(#PEEK($addr)), with a delay of #N({move}&15).#IF({move}&128)( Moves up one row.)#IF({move}&64)( Moves down one row.)#IF({move}&32)( Scrolls the playarea left.)#IF({move}&16)( Scrolls the playarea right.) #UDGTABLE(default,centre) { #PUSHS #POKES16384,0,6912 #SIM(start=27456,stop=27459,a=#PEEK($addr),bc=7,de={row}*256+$col,sp=24560)#SCR2,$x,$y,$w,$h(crash-$addr*) #POPS } UDGTABLE#)
-> $4000 @expand=#DEF(#CRASHANIMATION(start,steps)#FRAMES#((#FOR($start,$start+$steps*2-2,2)||p|crash-p,#EVAL((#PEEK(p+1)&15)*2+2)|;||))(crash-$start-animation))
-> $4000 @expand=#DEF(#ROUTE(n)#R(47872+$n*4)(#N$n)#LET(exit=#PEEK(47874+$n*4))#IF({exit}&128)( (up a row))#IF({exit}&64)( (down a row)))
-> $4000 @expand=#DEF(#ROUTES(addr)#LET(down=#PEEK($addr))#LET(ahead=#PEEK($addr+1))#LET(up=#PEEK($addr+2))#IF({down}=={ahead}&&{ahead}=={up})(always #ROUTE({ahead}),down for #ROUTE({down}); neither for #ROUTE({ahead}); up for #ROUTE({up})))
+> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK: #MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER: #MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#IMG()(path,alt) #HTML(<img alt="$alt" src="../#IF({vars[pub]}>$02)(../)images/$path.png"/>))
+> $4000 @expand=#DEF(#CRASHSTEP(addr,start,col,x,y,w,h)#LET(move=#PEEK($addr+$01))#LET(row=$06)#FOR($start,$addr,$02)(p,#LET(row={row}+(#PEEK(p+$01)&$40)/$40-(#PEEK(p+$01)&$80)/$80))Sprite #N(#PEEK($addr)), with a delay of #N({move}&$0F).#IF({move}&$80)( Moves up one row.)#IF({move}&$40)( Moves down one row.)#IF({move}&$20)( Scrolls the playarea left.)#IF({move}&$10)( Scrolls the playarea right.) #UDGTABLE(default,centre) { #PUSHS #POKES$4000,$00,$1B00 #SIM(start=$6B40,stop=$6B43,a=#PEEK($addr),bc=$07,de={row}*$0100+$col,sp=$5FF0)#SCR$02,$x,$y,$w,$h(crash-$addr*) #POPS } UDGTABLE#)
+> $4000 @expand=#DEF(#CRASHANIMATION(start,steps)#FRAMES#((#FOR($start,$start+$steps*$02-$02,$02)||p|crash-p,#EVAL((#PEEK(p+$01)&$0F)*$02+$02)|;||))(crash-$start-animation))
+> $4000 @expand=#DEF(#ROUTE(n)#R($BB00+$n*$04)(#N$n)#LET(exit=#PEEK($BB02+$n*$04))#IF({exit}&$80)( (up a row))#IF({exit}&$40)( (down a row)))
+> $4000 @expand=#DEF(#ROUTES(addr)#LET(down=#PEEK($addr))#LET(ahead=#PEEK($addr+$01))#LET(up=#PEEK($addr+$02))#IF({down}=={ahead}&&{ahead}=={up})(always #ROUTE({ahead}),down for #ROUTE({down}); neither for #ROUTE({ahead}); up for #ROUTE({up})))
 
 b $4000 Loading Screen
 @ $4000 label=Loading
@@ -235,7 +235,7 @@ N $64C0 This picks between an object and simple terrain at random, but simple
   $64C0,$03 Call #R$6400.
   $64C3,$02,b$01 Keep only bits 0-2.
   $64C5,$03 Jump to #R$64F4 if this is lower than the chance of simple terrain.
-N $64C8 Generate terrain/ object from the data table.
+N $64C8 Generate terrain/object from the data table.
 N $64C8 This part of the routine takes a random number between #N$00-#N$07 and
 . uses it to fetch terrain data:
 .
@@ -1995,7 +1995,7 @@ N $6EB8 The delay gets shorter after every flip of the speaker, so the pitch
 . rises.
 @ $6EB8 label=PlayAudioDead
   $6EB8,$02 Set the border colour and send the speaker bit to the speaker.
-  $6EBA,$02,b$01 Flip the speaker (bit 4) on/ off.
+  $6EBA,$02,b$01 Flip the speaker (bit 4) on/off.
   $6EBC,$01 Copy the delay into #REGb.
 @ $6EBD label=AudioDead_Loop
   $6EBD,$02 Keep looping back to #R$6EBD until the delay is over.
@@ -2584,8 +2584,8 @@ c $7200 Initialise New Level
 @ $7200 label=InitialiseNewLevel
 D $7200 Moves to the next level, and places all of its objects at random.
   $7200,$03 Point #REGhl at #R$7820.
-  $7203,$05 Jump to #R$720A if the current level is equal to #N$07. After level
-. #N$07 the game just repeats this level.
+  $7203,$05 Jump to #R$720A if this is already the last level, which the game
+. just repeats. The levels count from zero, so #N$07 is level #N$08.
 N $7208 Increments both #R$7820 and #REGa as we use this as an offset for
 . pointing to the level data.
   $7208,$01 Move to the next level.
@@ -2881,7 +2881,7 @@ c $7396 Set Object Rows
 D $7396 Works out the starting row on the screen for each object, from its
 . position in the level.
   $7396,$03 Point #REGhl at the high byte of the first object's level
-. position, #R$FA00(#N$FA47).
+. position, #R$FA40(#N$FA47).
   $7399,$02 Set a counter in #REGb for #N$50 objects.
 N $739B Work out the row for this object.
 @ $739B label=SetObjectRows_Loop
@@ -3066,7 +3066,7 @@ N $746C Print the five digits.
 N $7470 Work out the ZX Spectrum ROM font location of the digit, e.g. "1" would
 . be #SKOOLKID$3D00,$3D89(#N$3D89).
 N $7470 This calculation avoids the whitespace at the top and bottom of the ROM
-. character; in the code below you'll see it only copies #N$06 bytes/ lines.
+. character; in the code below you'll see it only copies #N$06 bytes/lines.
 @ $7470 label=PrintScoreDigit_Loop
   $7470,$01 Fetch the score digit value.
   $7471,$08 Point #REGhl' at the second line of this digit in the
@@ -3258,7 +3258,7 @@ D $7535 Shows the demo mode message in the footer, or clears the footer if this
   $7535,$07 Jump to #R$7544 if the game is not in "demo mode" (the high-order
 . byte of #R$782C does not contain #R$73B7(#N$73)).
 N $753C Print the "#STR($BA66,$03,$20)" messaging in the footer.
-N $753C #HTML(#FONT$3D00,attr=$82,chars=0(DEMO MODE-PRESS A KEY TO
+N $753C #HTML(#FONT$3D00,attr=$82,chars=$00(DEMO MODE-PRESS A KEY TO
 . PLAY)(demo-mode))
   $753C,$02 Set #REGa to #COLOUR$82.
   $753E,$03 Point #REGhl at #R$BA66.
@@ -3340,7 +3340,7 @@ N $758D This is a new high score!
   $7595,$01 Switch back to the normal registers.
   $7596,$03 Call #R$7434.
 N $7599 Print the "#STR($BA46,$03,$20)" messaging in the footer.
-N $7599 #HTML(#FONT$3D00,attr=$84,chars=0(GAME OVER-PRESS KEY TO TRY
+N $7599 #HTML(#FONT$3D00,attr=$84,chars=$00(GAME OVER-PRESS KEY TO TRY
 . AGAIN)(game-over))
 @ $7599 label=Print_GameOver
   $7599,$02 Set #REGa to #COLOUR$84.
@@ -3487,7 +3487,7 @@ N $766A Draw the player.
   $766A,$03 Write the sprite ID to *#R$7834.
   $766D,$03 Call #R$6B2D.
 N $7670 Print the "#STR($BA86,$03,$20)" messaging in the footer.
-N $7670 #HTML(#FONT$3D00,attr=$A9,chars=0(OUT OF FUEL)(out-of-fuel))
+N $7670 #HTML(#FONT$3D00,attr=$A9,chars=$00(OUT OF FUEL)(out-of-fuel))
   $7670,$02 Set #REGa to #COLOUR$A9.
   $7672,$03 Point #REGhl at #R$BA86.
   $7675,$03 Call #R$74C3.
@@ -3586,7 +3586,7 @@ N $76F1 The player has hit the ghostrider. The first time starts the race, but
   $76FE,$01 No operation.
   $76FF,$0A Add #N$01F4 to *#R$7844.
 N $7709 Print the "#STR($BAA6,$03,$20)" messaging in the footer.
-N $7709 #HTML(#FONT$3D00,attr=$96,chars=0(THE RACE IS ON!)(race-is-on))
+N $7709 #HTML(#FONT$3D00,attr=$96,chars=$00(THE RACE IS ON!)(race-is-on))
   $7709,$02 Set #REGa to #COLOUR$96.
   $770B,$03 Point #REGhl at #R$BAA6.
   $770E,$03 Call #R$74C3.
@@ -3649,7 +3649,7 @@ N $7762 Show just the player, with the border set to #INK$02 and a low noise.
   $776E,$02 Set the border to #INK$02.
 @ $7770 label=Crash_LowNoiseLoop
   $7770,$02 Send #REGa to the speaker (port #N$FE).
-  $7772,$02,b$01 Flip the speaker (bit 4) on/ off.
+  $7772,$02,b$01 Flip the speaker (bit 4) on/off.
   $7774,$01 Keep the speaker and border value in #REGd.
   $7775,$01 Copy the delay into #REGb.
 @ $7776 label=Crash_LowNoiseDelayLoop
@@ -3667,7 +3667,7 @@ N $777E Show just the object which was hit, with the border set to #INK$06 and
   $7789,$02 Set the border to #INK$06.
 @ $778B label=Crash_HighNoiseLoop
   $778B,$02 Send #REGa to the speaker (port #N$FE).
-  $778D,$02,b$01 Flip the speaker (bit 4) on/ off.
+  $778D,$02,b$01 Flip the speaker (bit 4) on/off.
   $778F,$01 Keep the speaker and border value in #REGd.
   $7790,$01 Copy the delay into #REGb.
 @ $7791 label=Crash_HighNoiseDelayLoop
@@ -3695,7 +3695,7 @@ N $77A2 The player reached the finish flag before the ghostrider, which
   $77BC,$05 Write #N$05 to *#R$7839.
   $77C1,$03 Call #R$ED39.
 N $77C4 Print the "#STR($BAC6,$03,$20)" messaging in the footer.
-N $77C4 #HTML(#FONT$3D00,attr=$9F,chars=0(NEW CODE ABCDE-PRESS KEY TO
+N $77C4 #HTML(#FONT$3D00,attr=$9F,chars=$00(NEW CODE ABCDE-PRESS KEY TO
 . PLAY)(new-code))
   $77C4,$02 Set #REGa to #COLOUR$9F.
   $77C6,$03 Point #REGhl at #R$BAC6.
@@ -3713,11 +3713,11 @@ N $77CF Wait for the player to be ready for the next level.
 u $77DB
 
 c $77E0 Handler: Ghostrider Finished
-@ $77E0 label=GhostriderFinished
+@ $77E0 label=Handler_GhostriderFinished
 D $77E0 The ghostrider won the race, so the game is over.
   $77E0,$06 No operation.
 N $77E6 Print the "#STR($78AC,$03,$20)" messaging in the footer.
-N $77E6 #HTML(#FONT$3D00,attr=$87,chars=0(THE GHOSTRIDER HAS
+N $77E6 #HTML(#FONT$3D00,attr=$87,chars=$00(THE GHOSTRIDER HAS
 . FINISHED)(ghostrider-finished))
   $77E6,$02 Set #REGa to #COLOUR$87.
   $77E8,$03 Point #REGhl at #R$78AC.
@@ -4087,7 +4087,9 @@ b $78E0 Graphics: Carousel
 D $78E0 #R$6E18 copies this to the screen, and then makes it spin by rotating
 . the middle two columns of the copy.
   $78E0,$20,$04 #UDGTABLE
-. { #UDGARRAY4,attr=$06,scale=$04,step=$04((#PC)-(#PC+$1C)-$01-$20)(carousel) }
+. {
+. #UDGARRAY$04,attr=$06,scale=$04,step=$04((#PC)-(#PC+$1C)-$01-$20)(carousel)
+. }
 . UDGTABLE#
 
 b $7900 Table: Random Numbers
@@ -4472,65 +4474,65 @@ D $BBA0 Printed by #R$74DC.
 N $BBA0 Level #N$01.
 B $BBA0,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BBA1,$1B,$09 #UDGTABLE(default,centre)
-. { #FONT$3D00,attr=$42,chars=0(   THE   )(level-01-01) }
-. { #FONT$3D00,attr=$42,chars=0(BOUNCING )(level-01-02) }
-. { #FONT$3D00,attr=$42,chars=0(HEDGEHOGS)(level-01-03) }
+. { #FONT$3D00,attr=$42,chars=$00(   THE   )(level-01-01) }
+. { #FONT$3D00,attr=$42,chars=$00(BOUNCING )(level-01-02) }
+. { #FONT$3D00,attr=$42,chars=$00(HEDGEHOGS)(level-01-03) }
 . UDGTABLE#
 N $BBBC Level #N$02.
 @ $BBBC label=Messaging_TheWilyWallabies
 B $BBBC,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BBBD,$1B,$09 #UDGTABLE(default,centre)
-. { #FONT$3D00,attr=$45,chars=0(   THE   )(level-02-01) }
-. { #FONT$3D00,attr=$45,chars=0(  WILY   )(level-02-02) }
-. { #FONT$3D00,attr=$45,chars=0(WALLABIES)(level-02-03) }
+. { #FONT$3D00,attr=$45,chars=$00(   THE   )(level-02-01) }
+. { #FONT$3D00,attr=$45,chars=$00(  WILY   )(level-02-02) }
+. { #FONT$3D00,attr=$45,chars=$00(WALLABIES)(level-02-03) }
 . UDGTABLE#
 N $BBD8 Level #N$03.
 @ $BBD8 label=Messaging_TheKillerBees
 B $BBD8,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BBD9,$1B,$09 #UDGTABLE(default,centre)
-. { #FONT$3D00,attr=$46,chars=0(   THE   )(level-03-01) }
-. { #FONT$3D00,attr=$46,chars=0( KILLER  )(level-03-02) }
-. { #FONT$3D00,attr=$46,chars=0(  BEES   )(level-03-03) }
+. { #FONT$3D00,attr=$46,chars=$00(   THE   )(level-03-01) }
+. { #FONT$3D00,attr=$46,chars=$00( KILLER  )(level-03-02) }
+. { #FONT$3D00,attr=$46,chars=$00(  BEES   )(level-03-03) }
 . UDGTABLE#
 N $BBF4 Level #N$04.
 @ $BBF4 label=Messaging_AllThatBounces
 B $BBF4,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BBF5,$1B,$09 #UDGTABLE(default,centre)
-. { #FONT$3D00,attr=$50,chars=0(   ALL   )(level-04-01) }
-. { #FONT$3D00,attr=$50,chars=0(  THAT   )(level-04-02) }
-. { #FONT$3D00,attr=$50,chars=0( BOUNCES )(level-04-03) }
+. { #FONT$3D00,attr=$50,chars=$00(   ALL   )(level-04-01) }
+. { #FONT$3D00,attr=$50,chars=$00(  THAT   )(level-04-02) }
+. { #FONT$3D00,attr=$50,chars=$00( BOUNCES )(level-04-03) }
 . UDGTABLE#
 N $BC10 Level #N$05.
 @ $BC10 label=Messaging_TheSwarm
 B $BC10,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BC11,$1B,$09 #UDGTABLE(default,centre)
-. { #FONT$3D00,attr=$70,chars=0(   THE   )(level-05-01) }
-. { #FONT$3D00,attr=$70,chars=0(  SWARM  )(level-05-02) }
-. { #FONT$3D00,attr=$70,chars=0(         )(level-05-03) }
+. { #FONT$3D00,attr=$70,chars=$00(   THE   )(level-05-01) }
+. { #FONT$3D00,attr=$70,chars=$00(  SWARM  )(level-05-02) }
+. { #FONT$3D00,attr=$70,chars=$00(         )(level-05-03) }
 . UDGTABLE#
 N $BC2C Level #N$06.
 @ $BC2C label=Messaging_SpringAndSting
 B $BC2C,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BC2D,$1B,$09 #UDGTABLE(default,centre)
-. { #FONT$3D00,attr=$56,chars=0( SPRING  )(level-06-01) }
-. { #FONT$3D00,attr=$56,chars=0(   AND   )(level-06-02) }
-. { #FONT$3D00,attr=$56,chars=0(  STING  )(level-06-03) }
+. { #FONT$3D00,attr=$56,chars=$00( SPRING  )(level-06-01) }
+. { #FONT$3D00,attr=$56,chars=$00(   AND   )(level-06-02) }
+. { #FONT$3D00,attr=$56,chars=$00(  STING  )(level-06-03) }
 . UDGTABLE#
 N $BC48 Level #N$07.
 @ $BC48 label=Messaging_NightmarePark
 B $BC48,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BC49,$1B,$09 #UDGTABLE(default,centre)
-. { #FONT$3D00,attr=$44,chars=0(NIGHTMARE)(level-07-01) }
-. { #FONT$3D00,attr=$44,chars=0(  PARK   )(level-07-02) }
-. { #FONT$3D00,attr=$44,chars=0(         )(level-07-03) }
+. { #FONT$3D00,attr=$44,chars=$00(NIGHTMARE)(level-07-01) }
+. { #FONT$3D00,attr=$44,chars=$00(  PARK   )(level-07-02) }
+. { #FONT$3D00,attr=$44,chars=$00(         )(level-07-03) }
 . UDGTABLE#
 N $BC64 Level #N$08.
 @ $BC64 label=Messaging_AbandonAllHope
 B $BC64,$01 Attribute #COLOUR(#PEEK(#PC)).
   $BC65,$1B,$09 #UDGTABLE(default,centre)
-. { #FONT$3D00,attr=$D6,chars=0( ABANDON )(level-08-01) }
-. { #FONT$3D00,attr=$D6,chars=0(   ALL   )(level-08-02) }
-. { #FONT$3D00,attr=$D6,chars=0(  HOPE!  )(level-08-03) }
+. { #FONT$3D00,attr=$D6,chars=$00( ABANDON )(level-08-01) }
+. { #FONT$3D00,attr=$D6,chars=$00(   ALL   )(level-08-02) }
+. { #FONT$3D00,attr=$D6,chars=$00(  HOPE!  )(level-08-03) }
 . UDGTABLE#
 
 b $BC80 Crash Sequence: Hit Wall
@@ -4694,8 +4696,8 @@ t $C3E0 Messaging: MPH
 D $C3E0 Printed on the panel by #R$75AA, next to the speedometer.
   $C3E0,$04 "#STR(#PC,$04,$04)".
 
-b $C3E4 Graphics: Up Arrow Head
-@ $C3E4 label=Graphics_UpArrowHead
+b $C3E4 Pointer: Up Arrow Head
+@ $C3E4 label=UpArrowHead_Pointer
 D $C3E4 The low bytes of the addresses for the left and right sides of this
 . graphic. #R$75AA only uses the first one, as the right side always follows the
 . left side in memory.
@@ -4710,8 +4712,8 @@ t $C3E6 Messaging: Fuel
 D $C3E6 Printed on the panel by #R$75AA, next to the fuel gauge.
   $C3E6,$04 "#STR(#PC,$04,$04)".
 
-b $C3EA Graphics: Arrow Middle
-@ $C3EA label=Graphics_ArrowMiddle
+b $C3EA Pointer: Arrow Middle
+@ $C3EA label=ArrowMiddle_Pointer
 D $C3EA The low bytes of the addresses for the left and right sides of this
 . graphic. #R$75AA only uses the first one, as the right side always follows the
 . left side in memory.
@@ -4726,8 +4728,8 @@ t $C3EC Messaging: RPM
 D $C3EC Printed on the panel by #R$75AA, next to the rev counter.
   $C3EC,$04 "#STR(#PC,$04,$04)".
 
-b $C3F0 Graphics: Down Arrow Head
-@ $C3F0 label=Graphics_DownArrowHead
+b $C3F0 Pointer: Down Arrow Head
+@ $C3F0 label=DownArrowHead_Pointer
 D $C3F0 The low bytes of the addresses for the left and right sides of this
 . graphic. #R$75AA only uses the first one, as the right side always follows the
 . left side in memory.
@@ -7683,7 +7685,7 @@ N $EB5E Get input from the keyboard.
 @ $EB5E label=ChangeControls_InputLoop
   $EB5E,$03 Call #R$6828.
   $EB61,$03 Jump to #R$EB5E until any key is pressed.
-N $EB64 Test if "keyboard/ standard" control has been selected.
+N $EB64 Test if "keyboard/standard" control has been selected.
   $EB64,$03 Point #REGhl at #R$6828.
   $EB67,$04 Jump to #R$EB6F if a key from the top row has not been pressed.
 N $EB6B Store the control method which the player selected.
@@ -7699,7 +7701,7 @@ N $EB76 Handle both AGF interface and "other" (user defined keys) selections.
   $EB76,$06 Write #R$EB00 to *#R$7850.
   $EB7C,$05 Jump to #R$EC1E if a key from the third row has been pressed.
   $EB81,$02 No operation.
-N $EB83 Ask the user to set user-defined keys.
+N $EB83 Ask the player to set user-defined keys.
 N $EB83 #PUSHS #UDGTABLE(default,centre) {
 . #SIM(start=$749C,stop=$74A8)#SIM(start=$EB86,stop=$EBB3)
 . #SCR$02(user-defined-left)
@@ -7718,7 +7720,7 @@ N $EB90 The text goes in the middle third of the screen, so set the high byte of
   $EB90,$01 Switch to the shadow registers.
   $EB91,$02 Set #REGd' to #N$48.
   $EB93,$01 Switch back to the normal registers.
-N $EB94 Loop through each control and allow the user to set it.
+N $EB94 Loop through each control and allow the player to set it.
   $EB94,$02 Set a counter in #REGb for #N$05 controls.
   $EB96,$03 Point #REGhl at #R$EA60, which is followed by the names of the other
 . controls.
@@ -7747,12 +7749,12 @@ N $EBB3 Use the keyboard routine in the ROM to wait for a keypress.
 @ $EBC0 label=UserDefinedControls_InputLoop
   $EBC0,$01 Call #SKOOLKID$0038(MASK_INT) to read the keyboard.
   $EBC1,$04 Jump to #R$EBC0 until any key is pressed.
-N $EBC5 Fetch the user keypress.
+N $EBC5 Fetch the player's keypress.
   $EBC5,$03 Fetch the key from *#SKOOLKID$5C08(LAST_K).
   $EBC8,$01 Write the keypress to the current position in *#R$7853.
-  $EBC9,$01 Move onto the next control key.
-N $EBCA Warn the user that we debounce using pauses rather than wait for the key
-. to be released.
+  $EBC9,$01 Move on to the next control key.
+N $EBCA Warn the player that we debounce using pauses rather than wait for the
+. key to be released.
 N $EBCA #PUSHS #UDGTABLE(default,centre) {
 . #SIM(start=$749C,stop=$74A8)#SIM(start=$EB86,stop=$EBB3)#SIM(start=$EBCA,stop=$EBD6)
 . #SCR$02(user-defined-warning)
@@ -7849,7 +7851,7 @@ D $EC1E Sets the player's keys to the ones which the AGF interface sends.
   $EC29,$01 Return.
 
 c $EC2A Handler: Hit Ghostrider Again
-@ $EC2A label=HitGhostriderAgain
+@ $EC2A label=Handler_HitGhostriderAgain
 D $EC2A The player hit the ghostrider after the race had already started. This
 . leaves them with their last life, and then makes them crash.
   $EC2A,$05 Write #N$01 to *#R$7839.
@@ -8051,7 +8053,7 @@ N $ED09 Compare the input to this password.
   $ED0E,$01 Move on to the next letter of the input.
   $ED0F,$03 Jump to #R$ED1D if this isn't the same as the letter in the
 . password.
-N $ED12 There's a match, move onto the next letter of this password.
+N $ED12 There's a match, move on to the next letter of this password.
   $ED12,$01 Move on to the next letter of the password.
   $ED13,$02 Decrease the letter counter by one and loop back to #R$ED0D until
 . every letter has been checked.
@@ -8062,8 +8064,8 @@ N $ED15 Success! This password is a match! The passwords are in level order
   $ED15,$03 Set #REGa to #N$07 minus the password counter.
   $ED18,$03 Write this to *#R$7820.
   $ED1B,$02 Jump to #R$ECD2.
-N $ED1D This password didn't match, so skip the rest of its letters to move onto
-. the next one.
+N $ED1D This password didn't match, so skip the rest of its letters to move on
+. to the next one.
 @ $ED1D label=NextPassword
   $ED1D,$01 Move on to the next letter of the password.
   $ED1E,$02 Decrease the letter counter by one and loop back to #R$ED1D until
@@ -8294,19 +8296,25 @@ D $EEE3 #R$ED39 shows this after completing the last level. It is the same as
 b $EEE8 Melody Data: "Level Complete"
 @ $EEE8 label=MelodyData_LevelComplete
 D $EEE8 Played by #R$EC5E.
-  $EEE8,$66,$03
+  $EEE8,$01
+W $EEE9,$02
+L $EEE8,$03,$22
   $EF4E,$01 Terminator.
 
 b $EF4F Melody Data: "The Race Is On!"
 @ $EF4F label=MelodyData_RaceIsOn
 D $EF4F Played by #R$EC63.
-  $EF4F,$72,$03
+  $EF4F,$01
+W $EF50,$02
+L $EF4F,$03,$26
   $EFC1,$01 Terminator.
 
 b $EFC2 Melody Data: "Ghostrider Has Finished"
 @ $EFC2 label=MelodyData_GhostriderFinished
 D $EFC2 Played by #R$EC68.
-  $EFC2,$3C,$03
+  $EFC2,$01
+W $EFC3,$02
+L $EFC2,$03,$14
   $EFFE,$01 Terminator.
 
 u $EFFF
